@@ -28,3 +28,4 @@
 - Se fijó la suite antes de evaluar: 20 regresiones, 100 casos nuevos variados y cinco controles negativos. Resultado: 120/120 positivos dentro de 2 mm y 0/5 recogidas en los negativos. Máximo de los cien casos nuevos: 0,26618 mm aproximadamente.
 - Se verificó la GUI mejorada con Intel UHD 620 y se guardó una animación en `results/precision-v2/demo.gif`. El usuario preguntó por los vídeos y se le facilitaron los enlaces locales a los GIF.
 - Se creó `RUTA_APENDICECTOMIA.md`, con exposición supervisada de un apéndice sintético como próximo hito y recursos de tejido deformable y percepción identificados. No se ha implementado anatomía ni descargado ningún conjunto de vídeos clínicos.
+- Se subió la mejora v2 a `main`, commit `ddd9485`, y se verificó igualdad del hash local y remoto. Se actualizaron el estado y la guía de acceso a las animaciones.

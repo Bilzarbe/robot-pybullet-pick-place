@@ -14,7 +14,7 @@ La motivación a largo plazo es investigar automatización quirúrgica. La fase 
 
 **Primer prototipo dVRK operativo.** Python 3.11.15 está instalado en `.tools/python`, con entorno `.venv`, PyBullet 3.2.7 y Pillow 11.3.0. La compilación terminó correctamente. Se verificaron la física en CPU, la ventana nativa OpenGL con la gráfica Intel y el agarre por contacto sin uniones artificiales al objeto.
 
-GitHub: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), privado y vinculado como `origin`. Código, modelo, resultados y documentación subidos a `main`. Primera versión comprobada: `42a3d3b`; se verificó que el commit remoto coincidía con el local y que el repositorio seguía privado. Los commits posteriores de documentación no cambian la física de esa versión.
+GitHub: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), privado y vinculado como `origin`. Código, modelo, resultados y documentación subidos a `main`. La versión v2 comprobada es `ddd9485`: se verificó el mismo hash local y remoto después de subirla. Primera versión histórica: `42a3d3b`. Los commits posteriores de cierre de documentación no modifican el controlador probado.
 
 Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. La escena principal es `src/dvrk_pick_place.py`. El comando de arranque está en `README.md`; `iniciar.ps1` ya apunta al dVRK. La pinza cartesiana anterior se conserva como referencia en `src/pick_place.py`.
 
@@ -32,7 +32,7 @@ La GUI v2 también pasó la comprobación de precisión en la gráfica Intel. An
 
 - dVRK PSM a escala 1:1, cubo de 4 mm y 1 g y base de destino de 18 mm.
 - **20/20 tareas completadas:** objeto elevado por las mordazas, transportado, apoyado, totalmente dentro de la base y liberado de forma estable.
-- **9/20 con error inferior a 2 mm.** Error medio de 1,56 mm y máximo de 2,95 mm. La precisión consistente de 2 mm sigue pendiente.
+- **9/20 con error inferior a 2 mm en aquella versión.** Error medio de 1,56 mm y máximo de 2,95 mm. Ese resultado ha sido superado por la validación v2.
 - **0/3 recogidas con las mordazas abiertas:** control negativo correcto.
 - GUI con Intel UHD 620: tarea completada; 9,8 segundos simulados en 15,15 segundos reales después de preparar la escena. El modo gráfico es más lento que tiempo real en esta prueba.
 - Lote sin ventana: 196 segundos simulados en 34,93 segundos reales.
@@ -43,14 +43,14 @@ Modelo externo: `assets/dvrk_psm/`, SurRoL commit `a903fa6de40b41e1cad12ddd2d4a6
 
 ## Próximo paso exacto
 
-La validación de precisión v2 ha terminado. Queda cerrar su subida y comprobar que el commit remoto coincide con el local. Después, el siguiente desarrollo funcional es la exposición supervisada de un modelo anatómico sintético: [RUTA_APENDICECTOMIA.md](RUTA_APENDICECTOMIA.md).
+La validación de precisión v2 y su subida a GitHub han terminado. El siguiente desarrollo funcional propuesto es la exposición supervisada de un modelo anatómico sintético: [RUTA_APENDICECTOMIA.md](RUTA_APENDICECTOMIA.md).
 
 1. Conservar el cubo como regresión del control. La meta de 2 mm está superada en esta prueba finita y condiciones declaradas, sin extender el resultado a tejido o hardware.
 2. Especificar con asesoramiento quirúrgico estructuras, instrumento, agarres permitidos y zona que se desea exponer de un apéndice sintético.
 3. Probar un tejido deformable pequeño y medir estabilidad y carga de CPU/memoria; evaluar PyBullet y SOFA/LapGym antes de integrar la anatomía.
 4. Incorporar métricas de visibilidad, fuerzas, deformación, contactos, autorización y parada supervisada. La anatomía, percepción y el tejido no están implementados todavía.
 
-No se necesita información adicional del usuario para retomar la mejora. Si más adelante quiere un Xi, Si o da Vinci 5 concreto, habrá que fijar ese modelo y comprobar sus datos; el dVRK clásico es la elección de esta fase.
+Se puede retomar el estudio técnico de tejido deformable con esta documentación. La definición anatómica y los criterios con significado clínico necesitan revisión especializada. Si más adelante se quiere un Xi, Si o da Vinci 5 concreto, habrá que fijar ese modelo y comprobar sus datos; el dVRK clásico es la elección de esta fase.
 
 ## Cómo continuar en otra sesión
 

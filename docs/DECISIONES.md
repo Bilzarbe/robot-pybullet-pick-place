@@ -30,7 +30,7 @@ La tarea principal usa un cubo de 4 mm y 1 g, adecuado al tamaño del instrument
 
 ## 2026-12-09: distinguir colocación y precisión
 
-La primera evaluación dVRK exigía 2 mm de error como condición única. Todas las colocaciones de aquel lote quedaron sobre la base, pero 7 no cumplieron ese límite. Se separó el éxito de la tarea básica (objeto entero dentro de la base, estable y liberado, con error inferior a 6 mm) de la meta adicional de precisión de 2 mm. Esta última sigue pendiente y se informa explícitamente en todos los JSON. No se usa el 20/20 de la tarea para afirmar 20/20 de precisión.
+La primera evaluación dVRK exigía 2 mm de error como condición única. Todas las colocaciones de aquel lote quedaron sobre la base, pero 7 no cumplieron ese límite. Se separó el éxito de la tarea básica (objeto entero dentro de la base, estable y liberado, con error inferior a 6 mm) de la meta adicional de precisión de 2 mm. En esa primera versión, la precisión quedó pendiente; se informa explícitamente en todos los JSON. No se usa el 20/20 de la tarea para afirmar 20/20 de precisión. La mejora v2 posterior superó su suite estricta.
 
 ## 2026-12-09: corregir el contacto y validar condiciones nuevas
 
