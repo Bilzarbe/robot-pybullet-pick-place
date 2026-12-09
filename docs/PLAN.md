@@ -38,12 +38,17 @@ Una vez superada esta suite, conservar el cubo como regresión del control y pas
 Objetivo siguiente: sujetar un apéndice sintético deformable y moverlo hasta exponer una región a una cámara virtual, con supervisión. Especificación y recursos: [RUTA_APENDICECTOMIA.md](RUTA_APENDICECTOMIA.md).
 
 - [ ] Definir anatomía, instrumento, zonas protegidas y agarres con un especialista.
-- [ ] Probar un tejido pequeño y medir estabilidad y carga del portátil; evaluar PyBullet y SOFA/LapGym.
-- [ ] Crear escena sintética de ciego y apéndice, con propiedades declaradas.
-- [ ] Medir visibilidad, fuerzas, deformación, contactos y pérdidas de agarre.
-- [ ] Añadir autorización, parada y devolución del control.
+- [x] Probar un fantoma masa-muelles en PyBullet; ejecutar y registrar sus tiempos en el portátil.
+- [x] Crear escena esquemática de ciego y apéndice, con propiedades declaradas y núcleo distal macizo.
+- [x] Medir visibilidad, fuerzas, deformación, contactos y pérdidas de agarre.
+- [x] Añadir autorización, pausa y parada bloqueada; comprobar S en la ventana nativa.
+- [x] Validar once comprobaciones de referencia y nueve del controlador adaptable.
+- [x] Comprobar cambio de dirección ante el obstáculo invertido y dos geometrías nuevas tras las correcciones.
+- [ ] Sustituir el núcleo macizo por agarre blando validado y calibrar el material.
+- [ ] Evaluar otro motor de deformación si aporta contacto y rendimiento adecuados; SOFA/LapGym no se ha instalado.
+- [ ] Desarrollar recuperación y liberación supervisadas tras una parada.
 
-No se han implementado todavía anatomía ni tejido deformable. Sus propiedades requieren una validación independiente del ensayo del cubo.
+Hay un fantoma híbrido deformable y un PSM activo. La anatomía, las propiedades materiales y el contacto no están validados clínicamente. La configuración de referencia Xi tiene cuatro funciones documentadas; faltan los otros brazos operativos, cámara ECM, puertos y herramientas específicas.
 
 ## Hito 5: percepción o aprendizaje
 

@@ -40,4 +40,20 @@ La validación se fijó en veinte regresiones, cien casos independientes con con
 
 ## 2026-12-09: siguiente capacidad centrada en apendicectomía
 
-El usuario recordó que el objetivo es una operación de apendicitis. Tras cerrar el umbral del cubo, se conservará como regresión y se priorizará la exposición supervisada de un apéndice sintético deformable. Se medirán fuerzas, deformación y visibilidad, y se evaluarán recursos de percepción y simulación ya identificados. La ruta está en `RUTA_APENDICECTOMIA.md`; es una propuesta de desarrollo, aún sin anatomía implementada.
+El usuario recordó que el objetivo es una operación de apendicitis. Tras cerrar el umbral del cubo, se conservó como regresión y se priorizó la exposición supervisada de un apéndice sintético deformable. La ruta está en `RUTA_APENDICECTOMIA.md`; entonces era una propuesta. Ahora hay un fantoma esquemático y supervisor, con los límites descritos en `APENDICE_SINTETICO.md`.
+
+## 2026-12-09: fantoma híbrido y fuerzas observables
+
+Se eligió una superficie de masas y muelles sobre partículas con contacto rígido para poder leer fuerzas normales y de rozamiento del motor. El primer agarre directo de partículas perdió el tejido. Se incorporó un núcleo distal macizo conectado por muelles: las mordazas lo sujetan por fricción, sin unirlo al robot. Se declara como aproximación pendiente de sustituir por contacto blando validado. La referencia se guardó con once comprobaciones superadas en `10c9bcd`.
+
+## 2026-12-09: realimentación y separación de casos
+
+El usuario pidió que la tarea respondiera a situaciones diversas. Se sustituyó el destino fijo de tracción por acciones cortas elegidas según la geometría observada, la visibilidad y las restricciones. Los primeros casos girados fallaron: uno perdió el agarre y otro solo ofrecía visibilidad transitoria. Se alineó la pinza con el núcleo y se añadió estabilización antes del mantenimiento. No se rebajaron los criterios ni se unió el fantoma al instrumento.
+
+Las cuatro geometrías utilizadas para esa corrección se consideran regresión. Después se fijaron otras dos, que pasaron sin ajustar el controlador a sus resultados. Se agregaron tres controles negativos o de parada. Se conservan los fallos iniciales y se evita atribuir generalización universal a los nueve casos.
+
+## 2026-12-09: interfaz de operador y plataforma de referencia
+
+Los atajos internos de Bullet interceptaban la tecla S. La interfaz soportada los desactiva y se comprobó la parada mediante entrada de teclado en la ventana nativa. El cierre de ventana se distingue de la parada bloqueada. El arranque predeterminado abre esta interfaz y espera autorización con A.
+
+Se documentó Xi como referencia de cuatro funciones, pero el modelo mecánico activo sigue siendo un PSM clásico. No se dibujan brazos inactivos para dar una falsa impresión de coordinación; cámara ECM, otros instrumentos, puertos y anatomía validada quedan como trabajo explícito.

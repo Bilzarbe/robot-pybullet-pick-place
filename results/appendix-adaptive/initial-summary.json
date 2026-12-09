@@ -1,0 +1,192 @@
+{
+  "measured_at_utc": "2026-12-09T20:24:27.191554+00:00",
+  "expected_cases": 7,
+  "completed": true,
+  "all_passed": false,
+  "cases": {
+    "nominal": {
+      "passed": true,
+      "task_success": true,
+      "state": "COMPLETED",
+      "stop_reason": null,
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 3,
+      "first_delta_m": [
+        -7.115049923167188e-05,
+        0.0019987340009263574,
+        0.0015
+      ],
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 1.0,
+      "peak_traction_n": 0.050353790521761733,
+      "peak_axial_strain": 0.23691462419390552,
+      "report": "nominal.json"
+    },
+    "mirrored-obstacle": {
+      "passed": true,
+      "task_success": true,
+      "state": "COMPLETED",
+      "stop_reason": null,
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": 1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 8,
+      "first_delta_m": [
+        7.115049923167188e-05,
+        -0.0019987340009263574,
+        0.0015
+      ],
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.96,
+      "peak_traction_n": 0.050353790521761733,
+      "peak_axial_strain": 0.23691462419390552,
+      "report": "mirrored-obstacle.json"
+    },
+    "rotated-positive": {
+      "passed": false,
+      "task_success": false,
+      "state": "STOPPED",
+      "stop_reason": "grasp_lost",
+      "scenario": {
+        "yaw_deg": 30,
+        "translate_x_m": 0.001,
+        "translate_y_m": -0.001,
+        "target_along_m": 0.002,
+        "target_across_m": -0.0008,
+        "protected_side": 1,
+        "camera_offset_x_m": 0.006,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 4,
+      "first_delta_m": [
+        0.0010082412930001875,
+        -0.0017272664806246057,
+        0.0015
+      ],
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.4,
+      "peak_traction_n": 0.01018667475316464,
+      "peak_axial_strain": 0.2448350251095861,
+      "report": "rotated-positive.json"
+    },
+    "rotated-negative": {
+      "passed": false,
+      "task_success": false,
+      "state": "COMPLETED",
+      "stop_reason": null,
+      "scenario": {
+        "yaw_deg": -25,
+        "translate_x_m": -0.001,
+        "translate_y_m": 0.001,
+        "target_along_m": -0.002,
+        "target_across_m": 0.0008,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": -0.006
+      },
+      "action_count": 5,
+      "first_delta_m": [
+        0.0007760995095037772,
+        0.0018432768515195966,
+        0.0015
+      ],
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.52,
+      "peak_traction_n": 0.02058890850614475,
+      "peak_axial_strain": 0.2467187862201563,
+      "report": "rotated-negative.json"
+    },
+    "operator-stop": {
+      "passed": true,
+      "task_success": false,
+      "state": "STOPPED",
+      "stop_reason": "scripted_operator_stop",
+      "scenario": {
+        "yaw_deg": -20,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": 1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 2,
+      "first_delta_m": [
+        -0.0005164399385099031,
+        -0.0019321722981949325,
+        0.0015
+      ],
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.0,
+      "peak_traction_n": 0.03452567065097989,
+      "peak_axial_strain": 0.11233744283057057,
+      "report": "operator-stop.json"
+    },
+    "no-grip": {
+      "passed": true,
+      "task_success": false,
+      "state": "STOPPED",
+      "stop_reason": "grasp_not_established",
+      "scenario": {
+        "yaw_deg": 25,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 0,
+      "first_delta_m": null,
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.0,
+      "peak_traction_n": 0.0008083678160125013,
+      "peak_axial_strain": 0.013635530081143488,
+      "report": "no-grip.json"
+    },
+    "outside-domain": {
+      "passed": true,
+      "task_success": false,
+      "state": "STOPPED",
+      "stop_reason": "outside_synthetic_domain",
+      "scenario": {
+        "yaw_deg": 60,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "action_count": 0,
+      "first_delta_m": null,
+      "initial_visible_fraction": 0.0,
+      "final_visible_fraction": 0.0,
+      "peak_traction_n": 0,
+      "peak_axial_strain": 3.195093937957694e-05,
+      "report": "outside-domain.json"
+    }
+  },
+  "source_sha256": "c073557c8c01c319e37b7f62c846dcdc38582ece6bd1e6d53847276bda443432",
+  "scope": "Four geometric exposure cases with simulator-state feedback; not general surgical autonomy.",
+  "opposite_response_to_mirrored_obstacle": true
+}

@@ -2,6 +2,16 @@
 
 9 de diciembre de 2026. Equipo: Intel Core i5-8265U, 8 GB de RAM, Intel UHD 620, Windows 11 Pro. Python 3.11.15, PyBullet 3.2.7 y Pillow 11.3.0.
 
+## Exposición del fantoma deformable
+
+El fantoma híbrido masa-muelles incorpora un núcleo distal macizo de agarre. La referencia programada superó 11/11 comprobaciones de exposición y supervisión, registradas en [results/appendix/summary.json](../results/appendix/summary.json). El controlador con realimentación superó 9/9: seis exposiciones geométricas y tres controles de parada o abstención, en [results/appendix-adaptive/summary.json](../results/appendix-adaptive/summary.json).
+
+Las seis exposiciones mantuvieron 96–100 % de visibilidad según los 25 rayos del ensayo y necesitaron entre tres y nueve acciones. Al invertir el obstáculo cambió el signo de la primera acción lateral. Dos geometrías se añadieron después de corregir las anteriores. La tracción máxima estuvo aproximadamente entre 0,031 y 0,051 N y la extensión axial máxima entre 23,7 % y 35,5 %. No son valores validados para tejido humano.
+
+Se verificó la tecla S mediante entrada en la ventana nativa de la interfaz soportada: `operator_stop`, sin nuevas consignas y desplazamiento residual de la punta de 0,187 mm aproximadamente. El [informe GUI](../results/appendix-adaptive/operator-keyboard-gui.json) registra esa prueba por separado de las paradas inyectadas por guion.
+
+[Animación actual](../results/appendix-adaptive/demo.gif), [gráfica de medidas](../results/appendix-adaptive/measurements.png) y [definiciones, condiciones y límites](APENDICE_SINTETICO.md). La cámara utiliza geometría exacta del simulador y solo hay un PSM activo. Estos resultados no evalúan percepción anatómica, tejido humano ni una operación completa.
+
 ## Mejora de precisión v2
 
 Se corrigió la resistencia al giro en el contacto. La regresión de veinte posiciones ha pasado 20/20 con error inferior a 2 mm: media 0,172 mm y máximo 0,192 mm. La validación independiente ha pasado **100/100**, variando posición, orientación, masa, rozamiento y torque de mordaza: media 0,194 mm y máximo inferior a 0,267 mm. Los cinco controles negativos fallaron correctamente. Los resultados completos están en [PRECISION_V2.md](PRECISION_V2.md) y en `results/precision-v2/`.

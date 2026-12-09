@@ -1,6 +1,6 @@
 # Ruta hacia investigación de apendicectomía robótica
 
-Actualizado: 9 de diciembre de 2026. Estado: propuesta de desarrollo en simulación.
+Actualizado: 9 de diciembre de 2026. Estado: primer fantoma y supervisor implementados; seis exposiciones geométricas y controles de parada verificados.
 
 ## Qué aporta el prototipo actual
 
@@ -14,7 +14,7 @@ Construir una escena pequeña con un ciego y un apéndice sintéticos, una unió
 
 Primero se usarán las posiciones conocidas del simulador para separar los fallos de control de los de percepción. Después se sustituirá ese acceso por estimaciones desde imagen. El modelo anatómico inicial será una representación de ingeniería y necesitará revisión de un especialista antes de atribuirle relevancia quirúrgica.
 
-La arquitectura prevista conecta observación, decisión y control. Solo el modelo del instrumento y el control de movimiento existen ahora; los bloques anatómicos y el supervisor quedan por desarrollar.
+La arquitectura conecta observación, decisión y control. Ya existen el instrumento, un fantoma híbrido masa-muelles, medidas geométricas y un supervisor básico. La percepción anatómica desde imagen y su incertidumbre quedan por desarrollar. Detalle del prototipo y sus límites: [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md).
 
 ```mermaid
 flowchart LR
@@ -57,4 +57,4 @@ Los límites de fuerza y deformación se declararán como parámetros del ensayo
 
 ## Límites del estado actual
 
-Ahora contamos con un PSM clásico y un objeto rígido. No hay anatomía, tejido, cámara endoscópica con percepción, diagnóstico, modelo de corte, hemostasia, dos brazos ni datos de fuerzas reales. La mejora del contacto del cubo ayuda a estabilizar esta simulación, pero no demuestra mayor precisión o seguridad en cirugía. La siguiente mejora funcional propuesta es la exposición supervisada del modelo sintético.
+Ahora contamos con un PSM clásico, una cámara virtual y un fantoma esquemático deformable con núcleo distal macizo. Hay medidas del simulador y controles de autorización, pausa y parada. No hay anatomía validada, percepción endoscópica, diagnóstico, corte, hemostasia, dos instrumentos activos ni fuerzas calibradas contra hardware. La siguiente prioridad es ampliar la validación, mejorar el agarre blando y sustituir el estado perfecto por percepción e incertidumbre. La configuración Xi y la diversidad de situaciones se detallan en [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md).

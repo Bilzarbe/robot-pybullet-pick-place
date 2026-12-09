@@ -1,4 +1,26 @@
-# da Vinci Research Kit en PyBullet
+# dVRK: exposición adaptable de un fantoma sintético
+
+Laboratorio de investigación con un PSM clásico del da Vinci Research Kit, cámara virtual y cuerpo tubular deformable masa-muelles. El instrumento sujeta un núcleo distal macizo y expone una región objetivo. Se miden fuerzas de contacto, extensión y visibilidad, con autorización, pausa y parada. El controlador replantea acciones cortas según el estado del simulador.
+
+La referencia de plataforma Xi contempla cuatro funciones, pero la escena actual tiene **un PSM activo y una cámara virtual**. El agarre híbrido y las propiedades del material son aproximaciones sin validación clínica. Véanse [el fantoma](docs/APENDICE_SINTETICO.md) y [la configuración y generalización](docs/GENERALIZACION_Y_PLATAFORMA.md).
+
+## Ver la escena actual
+
+![Exposición adaptable del fantoma](results/appendix-adaptive/demo.gif)
+
+[Animación actual](results/appendix-adaptive/demo.gif), [imagen final](results/appendix-adaptive/demo.png) y [gráfica de medidas](results/appendix-adaptive/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo en este portátil es más lento que tiempo real.
+
+Para abrir la ventana con controles de operador:
+
+```powershell
+.\.venv\Scripts\python.exe src\interactive_exposure.py
+```
+
+Con la ventana enfocada: **A** autoriza, **P** pausa, **R** continúa una pausa y **S** ordena una parada bloqueada. `iniciar.ps1` abre esta interfaz; `-Demo` autoriza una demostración automática y `-Rapido` ejecuta sin ventana. `-Escena precision` conserva la prueba anterior del cubo.
+
+La referencia programada pasó **11/11 comprobaciones**. La suite adaptable pasó **9/9**: seis exposiciones geométricas y tres controles de parada o abstención. En las seis exposiciones mantuvo un **96–100 % de visibilidad geométrica**, con entre tres y nueve acciones. Dos geometrías se añadieron después de corregir las anteriores. Son pruebas finitas de un fantoma con estado conocido, no evidencia de autonomía quirúrgica general. [Resumen verificable](results/appendix-adaptive/summary.json).
+
+## Regresión de precisión anterior
 
 Prototipo educativo con un modelo abierto del brazo PSM del **da Vinci Research Kit (dVRK)** procedente de SurRoL. Recoge un cubo rígido de 4 mm y 1 g y lo deposita en una base verde de 18 mm. Funciona a escala 1:1, con articulaciones, cinemática inversa y agarre por contactos y fricción. No se fija ni se teletransporta el objeto durante la tarea.
 
@@ -6,17 +28,17 @@ La mejora de contacto v2 ha pasado **100/100 casos nuevos y 20/20 regresiones co
 
 **Para retomar el trabajo:** leer [Estado del proyecto](docs/ESTADO.md), [Plan](docs/PLAN.md), [Decisiones](docs/DECISIONES.md) y [Diario](docs/DIARIO.md). Las instrucciones para futuros agentes están en [AGENTS.md](AGENTS.md).
 
-El objetivo de investigación es una apendicectomía robótica. La siguiente capacidad propuesta es exponer una zona de un apéndice sintético mediante manipulación de tejido deformable con supervisión: [ruta de desarrollo](docs/RUTA_APENDICECTOMIA.md).
+El objetivo de investigación es una apendicectomía robótica. Ya existe la exposición supervisada del fantoma; siguen pendientes el agarre blando validado, la percepción anatómica y la coordinación de más instrumentos: [ruta de desarrollo](docs/RUTA_APENDICECTOMIA.md).
 
-## Ver las simulaciones
+## Ver la simulación de precisión anterior
 
-La demostración actual está guardada como GIF animado:
+La demostración del cubo está guardada como GIF animado:
 
 ![Colocación precisa con el dVRK](results/precision-v2/demo.gif)
 
-[Abrir animación actual](results/precision-v2/demo.gif), [versión inicial del dVRK](results/dvrk-demo.gif) y [vista del brazo completo](results/dvrk-model.png). Los GIF muestran renderizado CPU; para ver la ventana 3D nativa, ejecutar el comando de abajo.
+[Abrir animación del cubo](results/precision-v2/demo.gif), [versión inicial del dVRK](results/dvrk-demo.gif) y [vista del brazo completo](results/dvrk-model.png). Los GIF muestran renderizado CPU.
 
-## Ejecutar en este ordenador
+## Ejecutar la regresión del cubo
 
 Desde la carpeta del proyecto, en PowerShell:
 
@@ -24,7 +46,7 @@ Desde la carpeta del proyecto, en PowerShell:
 .\.venv\Scripts\python.exe src\dvrk_pick_place.py --gui --realtime --require-precision --hold 5 --output results\precision-v2\manual-gui.json
 ```
 
-También se puede ejecutar `iniciar.ps1` en PowerShell. No es necesario activar el entorno ni cambiar la política de ejecución de Windows; el comando directo anterior es suficiente.
+También se puede ejecutar `iniciar.ps1 -Escena precision` en PowerShell. No es necesario activar el entorno ni cambiar la política de ejecución de Windows; el comando directo anterior es suficiente.
 
 Para medir la física sin abrir ventana:
 
@@ -58,7 +80,11 @@ El factor de tiempo real del informe mide solo el cálculo de controles y pasos 
 
 ## Estructura
 
-- `src/dvrk_pick_place.py`: escena principal, cinemática inversa, control, grabación y evaluación del PSM.
+- `src/dvrk_pick_place.py`: regresión de precisión, cinemática inversa, control, grabación y evaluación del PSM.
+- `src/synthetic_appendix.py`: fantoma, muelles, medidas y supervisor; referencia programada.
+- `src/adaptive_exposure.py`: control por realimentación y escenarios geométricos.
+- `src/interactive_exposure.py`: interfaz gráfica soportada, con atajos internos de Bullet desactivados.
+- `configs/platform_xi_reference.json`: cuatro funciones de referencia y estado de implementación.
 - `assets/dvrk_psm/`: URDF y mallas abiertos, licencia, procedencia y huellas SHA-256.
 - `src/pick_place.py` y `assets/gripper.urdf`: primera prueba con una pinza cartesiana simplificada, conservada como referencia.
 - `results/`: informes JSON y animación de la demostración.
@@ -67,7 +93,17 @@ El factor de tiempo real del informe mide solo el cálculo de controles y pasos 
 
 ## Alcance
 
-El modelo principal representa un PSM del dVRK clásico, no un da Vinci Xi o un da Vinci 5. No incluye todo el carro ni la consola. Sus masas, fuerzas y contactos no se han calibrado contra hardware. Las comprobaciones de colisión usan las geometrías incluidas en el URDF; varios eslabones del brazo solo tienen geometría visual, por lo que no se valida la colisión del brazo completo. El controlador conoce las posiciones de los objetos por el simulador y corrige el desplazamiento del objeto respecto a la punta después de agarrarlo. Todavía no hay visión artificial, aprendizaje, tejido deformable ni validación quirúrgica. Las colisiones con el cubo son intencionadas y necesarias para agarrarlo.
+El modelo mecánico representa un PSM del dVRK clásico y no una réplica del Xi o da Vinci 5. No incluye todo el carro ni la consola. Sus masas, fuerzas y contactos no se han calibrado contra hardware. Las comprobaciones de colisión usan las geometrías incluidas en el URDF; varios eslabones del brazo solo tienen geometría visual. El controlador conoce posiciones y superficies del simulador. Ya hay un fantoma deformable híbrido, pero faltan percepción desde imagen, tejido humano validado, dos instrumentos activos, cámara ECM articulada, puertos y simulación de corte o energía. Los ensayos finitos no demuestran que pueda resolver cualquier caso quirúrgico.
+
+## Validar y generar informes del fantoma
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_appendix.py
+.\.venv\Scripts\python.exe scripts\validate_adaptive_exposure.py
+.\.venv\Scripts\python.exe scripts\record_exposure.py
+```
+
+Los JSON guardan eventos, medidas, condiciones y huellas del código. Para recrear la gráfica se usa `scripts/plot_exposure.py`, con las dependencias opcionales de `requirements-analysis.txt`. Ese entorno de análisis está separado del simulador.
 
 ## Referencias
 

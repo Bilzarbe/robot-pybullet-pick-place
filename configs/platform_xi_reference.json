@@ -1,0 +1,26 @@
+{
+  "reference_platform": "da Vinci Xi",
+  "reference_only": true,
+  "actual_simulated_arm_model": "SurRoL dVRK Classic PSM",
+  "patient_side_arm_count_reference": 4,
+  "roles": [
+    {"role": "endoscope", "function": "endoscopic viewing", "implementation": "fixed virtual camera; no ECM arm or stereo depth model"},
+    {"role": "retraction", "function": "hold and expose synthetic target", "implementation": "one active Classic PSM with simplified grasping contact model"},
+    {"role": "working_instrument", "function": "future procedure-specific manipulation", "implementation": "not loaded; no cutting or energy simulation"},
+    {"role": "third_instrument", "function": "additional grasping or assistance when used", "implementation": "not loaded"}
+  ],
+  "instrument_families_to_model": [
+    "atraumatic or fenestrated grasping forceps",
+    "bipolar forceps or dissector",
+    "curved scissors",
+    "clip application or stapling system when clinically selected",
+    "assistant suction, irrigation and specimen retrieval"
+  ],
+  "not_implemented": ["full Xi patient cart", "two additional instrument arms", "ECM kinematics", "ports and abdominal wall", "sterile instrument exchange", "tissue cutting", "energy and hemostasis", "clinical workflow validation"],
+  "sources": [
+    "https://www.intuitive.com/en-us/products-and-services/da-vinci/xi",
+    "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=219087",
+    "https://www.intuitive.com/en-us/-/Media/ISI/Intuitive/pdf/xi-x-ina-catalog-no-pricing-us-1052082.pdf"
+  ],
+  "note": "Role allocation and instrument choice vary by procedure and surgical team. This configuration is a design reference, not a fully simulated or validated Xi or operative protocol."
+}

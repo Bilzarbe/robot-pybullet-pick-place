@@ -29,3 +29,14 @@
 - Se verificó la GUI mejorada con Intel UHD 620 y se guardó una animación en `results/precision-v2/demo.gif`. El usuario preguntó por los vídeos y se le facilitaron los enlaces locales a los GIF.
 - Se creó `RUTA_APENDICECTOMIA.md`, con exposición supervisada de un apéndice sintético como próximo hito y recursos de tejido deformable y percepción identificados. No se ha implementado anatomía ni descargado ningún conjunto de vídeos clínicos.
 - Se subió la mejora v2 a `main`, commit `ddd9485`, y se verificó igualdad del hash local y remoto. Se actualizaron el estado y la guía de acceso a las animaciones.
+
+### Fantoma deformable y exposición adaptable
+
+- El usuario autorizó iniciar exposición con un apéndice sintético, medidas de fuerza, deformación y visibilidad y parada supervisada. Después pidió realismo de plataforma y adaptación a situaciones diferentes.
+- Se programó una superficie de 88 nodos y 444 muelles, ciego esquemático, región objetivo y volumen protegido. El agarre directo de partículas falló; se incorporó un núcleo distal macizo unido por muelles. No hay uniones del fantoma al robot.
+- Se verificaron once casos de referencia, incluyendo límites de fuerza, compresión, extensión, zona protegida, pérdida de agarre inicial y autorización. Se subió esa referencia en `10c9bcd`.
+- Se implementó control por realimentación geométrica, sin un destino fijo de retracción. La primera suite falló en dos geometrías giradas. Se preservaron esos informes y se corrigieron orientación del agarre y estabilización de la exposición.
+- Se validaron nueve casos: cuatro geometrías de regresión, dos nuevas y tres controles de parada o abstención. Todos pasaron. Las seis exposiciones mantuvieron 96–100 % de visibilidad geométrica y utilizaron de tres a nueve acciones; el obstáculo invertido produjo una primera acción lateral de signo opuesto.
+- Escape interrumpió el uso de ventanas y el usuario autorizó reanudarlo. Se detectó que los atajos internos de Bullet interceptaban S y se creó la interfaz soportada que los desactiva. La prueba GUI posterior registró `operator_stop`, consignas constantes y 0,187 mm de desplazamiento residual aproximadamente.
+- Se generaron un GIF con cámara de medida, imagen final y gráfica de fuerza, extensión y visibilidad. Se comprobó también que la regresión rígida conserva un caso positivo y el negativo sin agarre.
+- Se documentaron las cuatro funciones de referencia Xi, el único PSM activo, los instrumentos por desarrollar y las limitaciones de generalización. La física sigue sin calibración clínica ni percepción desde imagen.
