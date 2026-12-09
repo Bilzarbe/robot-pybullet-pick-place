@@ -16,4 +16,6 @@
 - Se adaptó la tarea a un cubo de 4 mm y 1 g. Se compensó el desplazamiento del agarre y se ajustó la liberación utilizando la parte inferior real del cubo, que puede estar girado.
 - Lote dVRK final: 20/20 dentro de la base y estables; 9/20 con precisión inferior a 2 mm; error medio 1,56 mm y máximo 2,95 mm. Los tres controles negativos fallaron correctamente.
 - Se verificó la ejecución de la escena dVRK en GUI con Intel UHD 620: ciclo de 9,8 segundos simulados en 15,15 segundos reales tras preparar la escena.
-- Se actualizaron estado, plan, decisiones, resultados y guía para retomar el trabajo. Pendiente registrar la subida y verificación final de GitHub.
+- Se actualizaron estado, plan, decisiones, resultados y guía para retomar el trabajo.
+- Se subió la versión `42a3d3b` a `main` y se verificó el mismo hash en GitHub. Se volvió a comprobar que el repositorio era privado.
+- Se añadieron reglas para preservar los bytes originales de los modelos externos al clonar en Windows, manteniendo válidas sus huellas de procedencia.

@@ -11,7 +11,7 @@
 - [x] Abrir la GUI en la Intel UHD 620 y comprobar la ejecución.
 - [x] Guardar animación y resultados reproducibles.
 - [x] Crear repositorio privado de GitHub.
-- [ ] Subir la versión comprobada y verificar que GitHub contiene el mismo commit local.
+- [x] Subir la versión comprobada y verificar que GitHub contiene el mismo commit local.
 - [x] Crear documentación y guía para retomar el proyecto.
 
 ## Hito 2: adaptar al da Vinci Research Kit
