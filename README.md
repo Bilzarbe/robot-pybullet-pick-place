@@ -2,16 +2,26 @@
 
 Prototipo educativo con un modelo abierto del brazo PSM del **da Vinci Research Kit (dVRK)** procedente de SurRoL. Recoge un cubo rígido de 4 mm y 1 g y lo deposita en una base verde de 18 mm. Funciona a escala 1:1, con articulaciones, cinemática inversa y agarre por contactos y fricción. No se fija ni se teletransporta el objeto durante la tarea.
 
-En la prueba de referencia: **20/20 tareas completadas**, error medio de 1,56 mm y máximo de 2,95 mm. La meta adicional de precisión inferior a 2 mm se alcanzó en **9/20**. El modo gráfico funciona en la Intel UHD 620, aunque el ciclo de 9,8 segundos simulados tardó 15,15 segundos reales después de preparar la escena. Ver [resultados y límites](docs/RESULTADOS.md).
+La mejora de contacto v2 ha pasado **100/100 casos nuevos y 20/20 regresiones con error inferior a 2 mm**. En los cien casos variados: media de 0,194 mm y máximo inferior a 0,267 mm. Los cinco controles negativos fallaron correctamente. La suite y sus condiciones se explican en [PRECISION_V2.md](docs/PRECISION_V2.md). Es una validación de este modelo de simulación, sin calibración contra hardware. Se conserva la versión inicial, que solo conseguía 9/20 dentro de 2 mm, para comparar resultados.
 
 **Para retomar el trabajo:** leer [Estado del proyecto](docs/ESTADO.md), [Plan](docs/PLAN.md), [Decisiones](docs/DECISIONES.md) y [Diario](docs/DIARIO.md). Las instrucciones para futuros agentes están en [AGENTS.md](AGENTS.md).
+
+El objetivo de investigación es una apendicectomía robótica. La siguiente capacidad propuesta es exponer una zona de un apéndice sintético mediante manipulación de tejido deformable con supervisión: [ruta de desarrollo](docs/RUTA_APENDICECTOMIA.md).
+
+## Ver las simulaciones
+
+La demostración actual está guardada como GIF animado:
+
+![Colocación precisa con el dVRK](results/precision-v2/demo.gif)
+
+[Abrir animación actual](results/precision-v2/demo.gif), [versión inicial del dVRK](results/dvrk-demo.gif) y [vista del brazo completo](results/dvrk-model.png). Los GIF muestran renderizado CPU; para ver la ventana 3D nativa, ejecutar el comando de abajo.
 
 ## Ejecutar en este ordenador
 
 Desde la carpeta del proyecto, en PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe src\dvrk_pick_place.py --gui --realtime --hold 5 --output results\dvrk-gui.json
+.\.venv\Scripts\python.exe src\dvrk_pick_place.py --gui --realtime --require-precision --hold 5 --output results\precision-v2\manual-gui.json
 ```
 
 También se puede ejecutar `iniciar.ps1` en PowerShell. No es necesario activar el entorno ni cambiar la política de ejecución de Windows; el comando directo anterior es suficiente.
@@ -19,20 +29,22 @@ También se puede ejecutar `iniciar.ps1` en PowerShell. No es necesario activar 
 Para medir la física sin abrir ventana:
 
 ```powershell
-.\.venv\Scripts\python.exe src\dvrk_pick_place.py --trials 20 --seed 42 --output results\dvrk-benchmark.json
+.\.venv\Scripts\python.exe src\dvrk_pick_place.py --trials 20 --seed 42 --require-precision --output results\precision-v2\manual-benchmark.json
 ```
 
 Para grabar una animación mediante renderizado CPU:
 
 ```powershell
-.\.venv\Scripts\python.exe src\dvrk_pick_place.py --record results\dvrk-demo.gif --overview results\dvrk-model.png --output results\dvrk-demo.json
+.\.venv\Scripts\python.exe src\dvrk_pick_place.py --require-precision --record results\precision-v2\manual-demo.gif --output results\precision-v2\manual-demo.json
 ```
 
 Control negativo: dejar los dedos abiertos debe producir un fallo de recogida. El comando devuelve éxito si la tarea falla como se espera:
 
 ```powershell
-.\.venv\Scripts\python.exe src\dvrk_pick_place.py --trials 3 --no-grip --output results\dvrk-negative-control.json
+.\.venv\Scripts\python.exe src\dvrk_pick_place.py --trials 5 --no-grip --randomize --output results\precision-v2\manual-negative.json
 ```
+
+La validación completa de veinte regresiones, cien casos independientes y cinco controles negativos se ejecuta con `.\.venv\Scripts\python.exe scripts\validate_precision.py`. Usa `--randomize` en la escena para variar las condiciones y registrar los valores de cada ensayo.
 
 ## Instalar en otro ordenador
 
@@ -40,7 +52,7 @@ Se utiliza Python 3.11. Crear un entorno virtual y ejecutar `python -m pip insta
 
 ## Qué comprueba cada ensayo
 
-La tarea básica exige elevación superior a 25 mm con contacto simultáneo de ambas mordazas, objeto completamente dentro de la base al soltarlo, error horizontal inferior a 6 mm, apoyo estable tras un segundo y separación completa del instrumento. Se rechazan contactos con fuerza superior a 0,01 N entre el robot y la mesa o la base. Se informa por separado si el error queda por debajo de 2 mm: esa precisión todavía no se consigue de forma consistente. Las posiciones de origen y destino varían con una semilla reproducible.
+La tarea básica exige elevación superior a 25 mm con contacto simultáneo de ambas mordazas, objeto completamente dentro de la base al soltarlo, error horizontal inferior a 6 mm, apoyo estable tras un segundo y separación completa del instrumento. Se rechazan contactos con fuerza superior a 0,01 N entre el robot y la mesa o la base. Se informa por separado si el error queda por debajo de 2 mm; `--require-precision` convierte cualquier incumplimiento de ese límite en un fallo del programa. Los JSON incluyen condiciones, inclinación del cubo, desplazamiento al soltar y huella del código ejecutado.
 
 El factor de tiempo real del informe mide solo el cálculo de controles y pasos físicos; no equivale a imágenes por segundo y excluye grabación, comprobaciones y pausas. El tiempo total incluye esas operaciones.
 

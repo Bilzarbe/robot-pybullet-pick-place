@@ -2,7 +2,13 @@
 
 9 de diciembre de 2026. Equipo: Intel Core i5-8265U, 8 GB de RAM, Intel UHD 620, Windows 11 Pro. Python 3.11.15, PyBullet 3.2.7 y Pillow 11.3.0.
 
-## Brazo da Vinci Research Kit PSM
+## Mejora de precisión v2
+
+Se corrigió la resistencia al giro en el contacto. La regresión de veinte posiciones ha pasado 20/20 con error inferior a 2 mm: media 0,172 mm y máximo 0,192 mm. La validación independiente ha pasado **100/100**, variando posición, orientación, masa, rozamiento y torque de mordaza: media 0,194 mm y máximo inferior a 0,267 mm. Los cinco controles negativos fallaron correctamente. Los resultados completos están en [PRECISION_V2.md](PRECISION_V2.md) y en `results/precision-v2/`.
+
+La mejora cambia la aproximación física del contacto en el simulador; las propiedades no están calibradas frente a un instrumento real. El ensayo del cubo se conservará como regresión y el siguiente hito de investigación se define en [RUTA_APENDICECTOMIA.md](RUTA_APENDICECTOMIA.md).
+
+## Versión inicial del brazo da Vinci Research Kit PSM
 
 Modelo de SurRoL, commit `a903fa6de40b41e1cad12ddd2d4a6758ec78e817`. Escala 1:1, cubo rígido de 4 mm y 1 g, base de destino de 18 mm y simulación a 480 Hz. Las mallas y el URDF originales no se han modificado. No se han calibrado las propiedades físicas contra un robot real.
 
@@ -22,9 +28,9 @@ La ventana nativa fue detectada y el registro de PyBullet confirmó `Vendor = In
 
 El éxito básico exige elevar el objeto por encima de 25 mm, contacto simultáneo entre ambas mordazas y el objeto durante la elevación, apoyo final en la base, objeto completo dentro de sus límites, error de centro inferior a 6 mm, liberación del instrumento y estabilidad tras un segundo. No debe haber contactos del robot con la mesa o la base superiores a 0,01 N.
 
-La meta de precisión inferior a 2 mm se conserva como una métrica adicional y pendiente. En los primeros ensayos se utilizaba como único criterio; `dvrk-before-release-tuning.json` conserva aquel lote, donde todas las colocaciones estaban sobre la base pero 7 no cumplían 2 mm. Se distinguieron posteriormente la tarea de colocación y la precisión para informar ambas por separado. Los ajustes finales redujeron el error máximo, pero no resolvieron la precisión consistente.
+La meta de precisión inferior a 2 mm se conserva como una métrica separada. En los primeros ensayos se utilizaba como único criterio; `dvrk-before-release-tuning.json` conserva aquel lote, donde todas las colocaciones estaban sobre la base pero 7 no cumplían 2 mm. Se distinguieron posteriormente la tarea de colocación y la precisión para informar ambas por separado. Los ajustes de la versión inicial redujeron el error máximo, pero no resolvieron entonces la precisión consistente. La evaluación v2 se presenta al principio de este documento.
 
-El centro remoto de movimiento no cambió en las poses inicial y final registradas. El seguimiento de la punta en los finales de movimiento fue muy preciso dentro del modelo; esto no mide la precisión de un robot físico. El desplazamiento al abrir las mordazas sigue siendo el principal problema observado.
+El centro remoto de movimiento no cambió en las poses inicial y final registradas. El seguimiento de la punta en los finales de movimiento fue muy preciso dentro del modelo; esto no mide la precisión de un robot físico. En la versión inicial, el giro del cubo y su desplazamiento al abrir las mordazas fueron el principal problema observado.
 
 ## Condiciones cubiertas y límites
 

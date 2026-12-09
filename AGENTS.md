@@ -11,3 +11,5 @@
 9. Antes de guardar una versión que modifique el controlador o la física, ejecutar un lote positivo y el control negativo con `--no-grip`; actualizar las evidencias. No repetir pruebas por cambios solo de documentación.
 10. Mantener separados éxito de tarea (objeto entero dentro de la base, estable y liberado) y precisión inferior a 2 mm. No presentar el 20/20 de la tarea como 20/20 de precisión.
 11. Los modelos externos están fijados por commit en `assets/dvrk_psm/PROVENANCE.json`. Preservar licencia y atribución. No presentar este dVRK PSM como un Xi o da Vinci 5.
+12. La validación de precisión v2 se reproduce con `scripts/validate_precision.py`; comprobar que hay tres lotes completos y que sus huellas coinciden con el controlador. `--summarize-only` verifica informes guardados sin repetir la física. Los cambios de parámetros del contacto no equivalen a precisión medida en hardware.
+13. El objetivo a largo plazo es la apendicectomía. Leer `docs/RUTA_APENDICECTOMIA.md` antes de proponer nuevas tareas. Tras cerrar la prueba rígida, priorizar exposición supervisada de un modelo anatómico deformable y sus métricas de fuerza, deformación y visibilidad.

@@ -23,18 +23,28 @@
 - [x] Recoger y colocar un cubo de 4 mm usando contacto físico.
 - [x] Ejecutar veinte posiciones reproducibles, control negativo y GUI nativa.
 - [x] Medir por separado éxito de tarea y precisión inferior a 2 mm.
-- [ ] Conseguir precisión inferior a 2 mm de forma consistente. Resultado actual: 9/20.
+- [x] Conseguir 20/20 en la regresión con precisión inferior a 2 mm usando el contacto v2.
+- [x] Terminar la validación independiente de cien casos variados: 100/100 dentro de 2 mm, máximo inferior a 0,267 mm.
+- [x] Ejecutar cinco controles negativos variados: 0/5 recogidas, resultado esperado.
 
 ## Hito 3: robustez de manipulación
 
-Pendiente: mejorar la liberación, probar semillas nuevas, variar tamaño, masa, rozamiento y orientación del objeto e introducir obstáculos y recuperación tras un fallo. Registrar tasa de éxito, errores y contactos no deseados. Criterio propuesto: al menos 95 de 100 ensayos con error inferior a 2 mm dentro de un rango de condiciones previamente documentado, con resultados completos y fallos explicados. Este umbral es de ingeniería del prototipo y no tiene significado clínico.
+La suite v2 combina cien posiciones nuevas con variaciones de masa, rozamiento, orientación inicial y torque de mordaza. Exige 100/100 con error inferior a 2 mm, manteniendo el control negativo. Los rangos y semillas están fijados en [PRECISION_V2.md](PRECISION_V2.md). Es un criterio de ingeniería de este modelo y no tiene significado clínico.
 
-El primer prototipo ya funciona en este ordenador. La estimación inicial de 2 a 5 jornadas para una demostración ha quedado sustituida por el resultado obtenido. Para la siguiente fase se mantiene una orientación provisional de 1 a 2 semanas de trabajo, según el alcance de las variaciones y los problemas de contacto que aparezcan; no es una fecha comprometida.
+Una vez superada esta suite, conservar el cubo como regresión del control y pasar a una subtarea anatómica. Las variaciones de tamaño, obstáculos y recuperación podrán ampliarse cuando aporten información a esa subtarea.
 
-## Hito 4: ampliar la aproximación a robótica quirúrgica
+## Hito 4: anatomía sintética y exposición supervisada
 
-El modelo PSM abierto y su centro remoto de movimiento ya están incorporados. Queda valorar otros instrumentos, dos brazos, cámara endoscópica y tareas más cercanas a entrenamiento quirúrgico. Elegir estas tareas con asesoramiento especializado si se busca relevancia clínica. No trasladar directamente a hardware las ganancias o fuerzas del modelo actual.
+Objetivo siguiente: sujetar un apéndice sintético deformable y moverlo hasta exponer una región a una cámara virtual, con supervisión. Especificación y recursos: [RUTA_APENDICECTOMIA.md](RUTA_APENDICECTOMIA.md).
+
+- [ ] Definir anatomía, instrumento, zonas protegidas y agarres con un especialista.
+- [ ] Probar un tejido pequeño y medir estabilidad y carga del portátil; evaluar PyBullet y SOFA/LapGym.
+- [ ] Crear escena sintética de ciego y apéndice, con propiedades declaradas.
+- [ ] Medir visibilidad, fuerzas, deformación, contactos y pérdidas de agarre.
+- [ ] Añadir autorización, parada y devolución del control.
+
+No se han implementado todavía anatomía ni tejido deformable. Sus propiedades requieren una validación independiente del ensayo del cubo.
 
 ## Hito 5: percepción o aprendizaje
 
-Comparar primero con el controlador programado existente. Añadir visión o aprendizaje solo después de disponer de datos y métricas que permitan evaluar mejoras. Los entrenamientos grandes podrían requerir otro ordenador o recursos externos, pendientes de decisión del usuario.
+Añadir cámara, reconocimiento de estructuras e incertidumbre después de disponer del ensayo anatómico. Revisar Appendix300 y sus anotaciones; no contiene por sí mismo una política de control del dVRK. Después, valorar dos instrumentos y un supervisor de subtareas. Comparar cualquier método de aprendizaje con el controlador programado y métricas fijadas. Las tareas de separación de tejido, cierre y control de sangrado necesitan modelos y validaciones propios.

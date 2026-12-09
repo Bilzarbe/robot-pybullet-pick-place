@@ -31,3 +31,13 @@ La tarea principal usa un cubo de 4 mm y 1 g, adecuado al tamaño del instrument
 ## 2026-12-09: distinguir colocación y precisión
 
 La primera evaluación dVRK exigía 2 mm de error como condición única. Todas las colocaciones de aquel lote quedaron sobre la base, pero 7 no cumplieron ese límite. Se separó el éxito de la tarea básica (objeto entero dentro de la base, estable y liberado, con error inferior a 6 mm) de la meta adicional de precisión de 2 mm. Esta última sigue pendiente y se informa explícitamente en todos los JSON. No se usa el 20/20 de la tarea para afirmar 20/20 de precisión.
+
+## 2026-12-09: corregir el contacto y validar condiciones nuevas
+
+Se diagnosticó un giro importante del cubo durante el transporte. Se añadió resistencia al giro en el contacto mediante parámetros de PyBullet constantes durante cada ensayo, sin fijar el objeto al instrumento. La trayectoria y las tolerancias se conservaron. Se incorporaron telemetría de inclinación, huella del código, variaciones reproducibles y `--require-precision`.
+
+La validación se fijó en veinte regresiones, cien casos independientes con condiciones variadas y cinco controles negativos. Esta corrección de la aproximación de contacto no equivale a una calibración contra hardware; la precisión observada solo se atribuye al modelo y condiciones probadas.
+
+## 2026-12-09: siguiente capacidad centrada en apendicectomía
+
+El usuario recordó que el objetivo es una operación de apendicitis. Tras cerrar el umbral del cubo, se conservará como regresión y se priorizará la exposición supervisada de un apéndice sintético deformable. Se medirán fuerzas, deformación y visibilidad, y se evaluarán recursos de percepción y simulación ya identificados. La ruta está en `RUTA_APENDICECTOMIA.md`; es una propuesta de desarrollo, aún sin anatomía implementada.

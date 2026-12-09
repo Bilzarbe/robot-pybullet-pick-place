@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+import hashlib
 from importlib.metadata import version
 import json
 import math
@@ -21,6 +23,15 @@ DT = 1 / 480
 COMMIT = "a903fa6de40b41e1cad12ddd2d4a6758ec78e817"
 
 
+@dataclass(frozen=True)
+class Conditions:
+    mass_g: float = 1.0
+    lateral_friction: float = 1.2
+    angular_friction: float = 0.0002
+    jaw_torque_nm: float = 0.001
+    initial_yaw_rad: float = 0.0
+
+
 class DvrkScene:
     def __init__(self, gui=False, realtime=False, record=False):
         self.client = p.connect(p.GUI if gui else p.DIRECT)
@@ -34,12 +45,14 @@ class DvrkScene:
             p.disconnect(self.client)
 
     @staticmethod
-    def box(half, pos, color, mass=0):
+    def box(half, pos, color, mass=0, orientation=(0, 0, 0, 1)):
         collision = p.createCollisionShape(p.GEOM_BOX, halfExtents=half)
         visual = p.createVisualShape(p.GEOM_BOX, halfExtents=half, rgbaColor=color)
-        return p.createMultiBody(mass, collision, visual, pos)
+        return p.createMultiBody(mass, collision, visual, pos, orientation)
 
-    def setup(self, source, target):
+    def setup(self, source, target, conditions=None):
+        self.conditions = conditions or Conditions()
+        cfg = self.conditions
         p.resetSimulation()
         p.setGravity(0, 0, -9.81)
         p.setTimeStep(DT)
@@ -50,8 +63,12 @@ class DvrkScene:
         self.max_ik_error = 0
         self.table = self.box([0.085, 0.065, 0.01], [0, 0, -0.01], [0.83, 0.83, 0.79, 1])
         self.pad = self.box([0.009, 0.009, 0.001], [*target, 0.001], [0.2, 0.6, 0.4, 1])
-        self.cube = self.box([0.002] * 3, [*source, 0.0021], [0.95, 0.4, 0.12, 1], 0.001)
-        p.changeDynamics(self.cube, -1, lateralFriction=1.2, spinningFriction=0,
+        self.cube = self.box([0.002] * 3, [*source, 0.0021], [0.95, 0.4, 0.12, 1],
+                             cfg.mass_g / 1000, p.getQuaternionFromEuler([0, 0, cfg.initial_yaw_rad]))
+        # A finite fingertip contact patch resists rolling/twisting. The old
+        # point-contact approximation allowed the cube to pivot during transit.
+        p.changeDynamics(self.cube, -1, lateralFriction=cfg.lateral_friction,
+                         spinningFriction=cfg.angular_friction, rollingFriction=cfg.angular_friction,
                          restitution=0, contactProcessingThreshold=0)
         previous = Path.cwd()
         try:
@@ -63,7 +80,10 @@ class DvrkScene:
         self.joints = [i for i in range(p.getNumJoints(self.robot)) if p.getJointInfo(self.robot, i)[2] != p.JOINT_FIXED]
         self.joint_names = [p.getJointInfo(self.robot, i)[1].decode() for i in range(p.getNumJoints(self.robot))]
         for i in range(p.getNumJoints(self.robot)):
-            p.changeDynamics(self.robot, i, lateralFriction=1.2, restitution=0)
+            p.changeDynamics(self.robot, i, lateralFriction=cfg.lateral_friction, restitution=0)
+        for i in (6, 7):
+            p.changeDynamics(self.robot, i, spinningFriction=cfg.angular_friction,
+                             rollingFriction=cfg.angular_friction)
         self.arm = [0, 0, 0.175, 0, 0, 0]
         self.jaw = math.radians(65) / 2
         for joint, value in zip(self.joints, self.joint_targets()):
@@ -99,7 +119,8 @@ class DvrkScene:
     def advance(self, count):
         for _ in range(count):
             start = time.perf_counter()
-            forces = [100, 100, 100, 2, 2, 2, 0.001, 0.001, 100, 100, 100, 100]
+            forces = [100, 100, 100, 2, 2, 2, self.conditions.jaw_torque_nm,
+                      self.conditions.jaw_torque_nm, 100, 100, 100, 100]
             p.setJointMotorControlArray(self.robot, self.joints, p.POSITION_CONTROL,
                                         targetPositions=self.joint_targets(), forces=forces,
                                         positionGains=[0.2] * len(self.joints),
@@ -149,8 +170,8 @@ class DvrkScene:
         self.frames.append(self.image())
         self.frame_phases.append(self.phase)
 
-    def trial(self, source, target, no_grip=False):
-        self.setup(source, target)
+    def trial(self, source, target, no_grip=False, conditions=None):
+        self.setup(source, target, conditions)
         start = time.perf_counter()
         self.phase = "Descender"
         self.move([*source, 0.0008])
@@ -170,7 +191,8 @@ class DvrkScene:
         offset = [a - b for a, b in zip(cube_pose, tip_pose)]
         self.phase = "Transportar"
         self.move([target[0] - offset[0], target[1] - offset[1], 0.04], 1.3)
-        cube_pose = p.getBasePositionAndOrientation(self.cube)[0]
+        cube_pose, cube_orientation = p.getBasePositionAndOrientation(self.cube)
+        transport_tilt = math.degrees(math.acos(min(1, abs(p.getMatrixFromQuaternion(cube_orientation)[8]))))
         tip_pose = p.getLinkState(self.robot, 8, computeForwardKinematics=True)[4]
         offset = [a - b for a, b in zip(cube_pose, tip_pose)]
         # A grasped cube may be rotated. Use its actual bottom, not an assumed
@@ -180,7 +202,8 @@ class DvrkScene:
         release_tip_z = tip_pose[2] + pad_top - cube_bottom + 0.0001
         self.phase = "Depositar"
         self.move([target[0] - offset[0], target[1] - offset[1], release_tip_z], 1.1)
-        before_release = p.getBasePositionAndOrientation(self.cube)[0]
+        before_release, release_orientation = p.getBasePositionAndOrientation(self.cube)
+        release_tilt = math.degrees(math.acos(min(1, abs(p.getMatrixFromQuaternion(release_orientation)[8]))))
         self.phase = "Abrir pinza"
         initial_jaw = self.jaw
         for i in range(1, 241):
@@ -207,9 +230,13 @@ class DvrkScene:
         success = (lifted and inside_target and error < 0.006 and abs(final[2] - 0.004) < 0.0008
                    and pad_support and released and stable and self.unexpected_contacts == 0)
         return {"success": success, "source_m": source, "target_m": target,
+                "conditions": asdict(self.conditions),
                 "precision_2mm": success and error < 0.002, "fully_inside_target": inside_target,
                 "final_position_m": list(final), "xy_error_mm": error * 1000,
                 "xy_error_before_release_mm": math.dist(before_release[:2], target) * 1000,
+                "object_tilt_after_transport_deg": transport_tilt,
+                "object_tilt_before_release_deg": release_tilt,
+                "release_xy_displacement_mm": math.dist(before_release[:2], final[:2]) * 1000,
                 "max_object_height_m": self.max_height, "simultaneous_bilateral_lift_steps": self.bilateral_steps,
                 "supported_by_target": pad_support, "released": released, "stable": stable,
                 "unexpected_robot_support_contact_steps": self.unexpected_contacts,
@@ -229,11 +256,14 @@ def main():
     parser.add_argument("--overview", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "results/dvrk-latest.json")
     parser.add_argument("--no-grip", action="store_true")
+    parser.add_argument("--randomize", action="store_true", help="Vary mass, yaw, friction and jaw torque reproducibly")
+    parser.add_argument("--require-precision", action="store_true", help="Fail unless every positive trial is within 2 mm")
     parser.add_argument("--hold", type=float, default=0)
     args = parser.parse_args()
     if args.trials < 1 or args.hold < 0 or (args.record and args.trials != 1):
         parser.error("trials >= 1, hold >= 0; recording requires one trial")
     rng = random.Random(args.seed)
+    conditions_rng = random.Random(args.seed + 65537)
     scene = DvrkScene(args.gui, args.realtime, bool(args.record))
     results = []
     started = time.perf_counter()
@@ -241,19 +271,32 @@ def main():
         for i in range(args.trials):
             source = [rng.uniform(-0.02, -0.01), rng.uniform(-0.012, 0.008)]
             target = [rng.uniform(0.01, 0.02), rng.uniform(-0.008, 0.012)]
-            result = scene.trial(source, target, args.no_grip)
+            conditions = Conditions()
+            if args.randomize:
+                conditions = Conditions(mass_g=conditions_rng.uniform(0.8, 1.2),
+                                        lateral_friction=conditions_rng.uniform(0.9, 1.5),
+                                        angular_friction=conditions_rng.uniform(0.0001, 0.0003),
+                                        jaw_torque_nm=conditions_rng.uniform(0.0008, 0.0012),
+                                        initial_yaw_rad=conditions_rng.uniform(-math.pi / 9, math.pi / 9))
+            result = scene.trial(source, target, args.no_grip, conditions)
             results.append(result)
-            print(f"dVRK {i + 1}/{args.trials}: success={result['success']} error={result['xy_error_mm']:.3f} mm contact_steps={result['simultaneous_bilateral_lift_steps']} tracking={result['max_endpoint_tracking_error_mm']:.3f} mm", flush=True)
+            print(f"dVRK {i + 1}/{args.trials}: success={result['success']} precision={result['precision_2mm']} error={result['xy_error_mm']:.3f} mm tilt={result['object_tilt_after_transport_deg']:.2f} deg", flush=True)
         elapsed = time.perf_counter() - started
         times = scene.step_times
-        report = {"schema_version": 1, "model": "SurRoL dVRK PSM", "model_commit": COMMIT,
-                  "model_scale": 1, "object_size_mm": 4, "object_mass_g": 1,
+        errors = [r["xy_error_mm"] for r in results]
+        report = {"schema_version": 2, "model": "SurRoL dVRK PSM", "model_commit": COMMIT,
+                  "controller_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  "model_scale": 1, "object_size_mm": 4,
+                  "object_mass_g": None if args.randomize else 1,
                   "measured_at_utc": datetime.now(timezone.utc).isoformat(),
                   "python_version": sys.version.split()[0], "pybullet_version": version("pybullet"),
                   "mode": "GUI" if args.gui else "DIRECT", "negative_control": args.no_grip,
+                  "randomized_conditions": args.randomize, "require_precision": args.require_precision,
                   "physics_hz": 1 / DT, "seed": args.seed, "trials": results,
                   "successes": sum(r["success"] for r in results), "trial_count": len(results),
                   "precision_successes_2mm": sum(r["precision_2mm"] for r in results),
+                  "mean_xy_error_mm": statistics.mean(errors), "max_xy_error_mm": max(errors),
+                  "p95_xy_error_mm": sorted(errors)[math.ceil(0.95 * len(errors)) - 1],
                   "task_center_tolerance_mm": 6, "precision_center_tolerance_mm": 2,
                   "total_wall_seconds": elapsed,
                   "effective_realtime_factor": sum(r["simulated_seconds"] for r in results) / elapsed,
@@ -279,7 +322,8 @@ def main():
             time.sleep(args.hold)
     finally:
         scene.close()
-    expected = all(not r["success"] for r in results) if args.no_grip else all(r["success"] for r in results)
+    expected = (all(not r["success"] for r in results) if args.no_grip else
+                all(r["precision_2mm"] if args.require_precision else r["success"] for r in results))
     return 0 if expected else 1
 
 

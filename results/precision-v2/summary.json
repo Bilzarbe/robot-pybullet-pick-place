@@ -1,0 +1,41 @@
+{
+  "measured_at_utc": "2026-12-09T19:51:57.653190+00:00",
+  "precision_threshold_mm": 2,
+  "required_positive_precision_rate": 1.0,
+  "expected_case_count": 3,
+  "completed": true,
+  "all_passed": true,
+  "note": "Tests only the declared simulated conditions, not real tissue or hardware.",
+  "cases": {
+    "regression": {
+      "passed": true,
+      "trial_count": 20,
+      "successes": 20,
+      "precision_successes_2mm": 20,
+      "mean_xy_error_mm": 0.17224601385776547,
+      "max_xy_error_mm": 0.19151694704829436,
+      "report": "regression.json",
+      "source_sha256": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d"
+    },
+    "holdout-randomized": {
+      "passed": true,
+      "trial_count": 100,
+      "successes": 100,
+      "precision_successes_2mm": 100,
+      "mean_xy_error_mm": 0.19362632155061088,
+      "max_xy_error_mm": 0.26617864599975305,
+      "report": "holdout-randomized.json",
+      "source_sha256": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d"
+    },
+    "negative-control": {
+      "passed": true,
+      "trial_count": 5,
+      "successes": 0,
+      "precision_successes_2mm": 0,
+      "mean_xy_error_mm": 31.606840773548626,
+      "max_xy_error_mm": 37.02615179910774,
+      "report": "negative-control.json",
+      "source_sha256": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d"
+    }
+  }
+}

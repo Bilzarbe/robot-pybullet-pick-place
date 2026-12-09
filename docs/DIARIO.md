@@ -19,3 +19,12 @@
 - Se actualizaron estado, plan, decisiones, resultados y guía para retomar el trabajo.
 - Se subió la versión `42a3d3b` a `main` y se verificó el mismo hash en GitHub. Se volvió a comprobar que el repositorio era privado.
 - Se añadieron reglas para preservar los bytes originales de los modelos externos al clonar en Windows, manteniendo válidas sus huellas de procedencia.
+
+### Mejora de precisión v2 y orientación a apendicectomía
+
+- El usuario pidió precisión consistente inferior a 2 mm y recordó que el objetivo es una apendicectomía.
+- Se diagnosticó giro del cubo durante el transporte y al depositarlo. Se añadieron parámetros constantes de resistencia al giro en las superficies de contacto, sin fijar el objeto al robot ni cambiar la trayectoria o las tolerancias.
+- Se añadieron condiciones aleatorias reproducibles, registro de inclinación y desplazamiento al soltar, huella del código y comprobación estricta mediante `--require-precision`.
+- Se fijó la suite antes de evaluar: 20 regresiones, 100 casos nuevos variados y cinco controles negativos. Resultado: 120/120 positivos dentro de 2 mm y 0/5 recogidas en los negativos. Máximo de los cien casos nuevos: 0,26618 mm aproximadamente.
+- Se verificó la GUI mejorada con Intel UHD 620 y se guardó una animación en `results/precision-v2/demo.gif`. El usuario preguntó por los vídeos y se le facilitaron los enlaces locales a los GIF.
+- Se creó `RUTA_APENDICECTOMIA.md`, con exposición supervisada de un apéndice sintético como próximo hito y recursos de tejido deformable y percepción identificados. No se ha implementado anatomía ni descargado ningún conjunto de vídeos clínicos.
