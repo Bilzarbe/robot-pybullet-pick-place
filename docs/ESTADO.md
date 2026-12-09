@@ -14,7 +14,7 @@ La motivación a largo plazo es investigar automatización quirúrgica. La fase 
 
 La parada S de la interfaz corregida se ha probado mediante teclado en la ventana nativa: `operator_stop`, consignas sin cambios y desplazamiento residual aproximado de 0,187 mm. La interfaz desactiva los atajos internos de PyBullet. Archivo: `results/appendix-adaptive/operator-keyboard-gui.json`.
 
-Animación actual: [demo.gif](../results/appendix-adaptive/demo.gif). Gráfica de medidas: [measurements.png](../results/appendix-adaptive/measurements.png). El modelo y las once pruebas de referencia están subidos en `10c9bcd`; el controlador adaptable, la interfaz y la documentación ampliada están validados y pendientes de cerrar su subida.
+Animación actual: [demo.gif](../results/appendix-adaptive/demo.gif). Gráfica de medidas: [measurements.png](../results/appendix-adaptive/measurements.png). El modelo y las once pruebas de referencia están subidos en `10c9bcd`; el controlador adaptable, la interfaz, las evidencias y la documentación ampliada están subidos en `a37dd5e`. Se verificó la igualdad del hash local y remoto en `main`.
 
 En las seis exposiciones, la fuerza resultante máxima de contacto estuvo entre 0,031 y 0,051 N y la extensión axial máxima entre 23,7 % y 35,5 %. La resultante se usa como proxy de tracción e incluye el cierre y la inercia; no es tensión aislada del tejido. Son magnitudes de este fantoma y no límites seguros de tejido humano. Los informes guardan compresión, eventos, acciones, condiciones y huellas del código. Los límites reactivos no garantizan impedir todo exceso de fuerza.
 
@@ -24,7 +24,7 @@ Documentación nueva: [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md) y [GENERALI
 
 **Primer prototipo dVRK operativo.** Python 3.11.15 está instalado en `.tools/python`, con entorno `.venv`, PyBullet 3.2.7 y Pillow 11.3.0. La compilación terminó correctamente. Se verificaron la física en CPU, la ventana nativa OpenGL con la gráfica Intel y el agarre por contacto sin uniones artificiales al objeto.
 
-GitHub: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), privado y vinculado como `origin`. Código, modelo, resultados y documentación subidos a `main`. La versión v2 comprobada es `ddd9485`: se verificó el mismo hash local y remoto después de subirla. Primera versión histórica: `42a3d3b`. Los commits posteriores de cierre de documentación no modifican el controlador probado.
+GitHub: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), privado y vinculado como `origin`. Código, modelo, resultados y documentación subidos a `main`. La versión adaptable comprobada es `a37dd5e`; la versión de precisión rígida es `ddd9485`. Primera versión histórica: `42a3d3b`. Los commits posteriores de cierre de documentación no modifican el controlador probado.
 
 Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. Escena principal: `src/adaptive_exposure.py`; interfaz manual: `src/interactive_exposure.py`. `iniciar.ps1` abre el fantoma y espera A para autorizar. La precisión rígida queda en `src/dvrk_pick_place.py`; la pinza cartesiana anterior permanece en `src/pick_place.py`.
 
@@ -55,10 +55,9 @@ Modelo externo: `assets/dvrk_psm/`, SurRoL commit `a903fa6de40b41e1cad12ddd2d4a6
 
 La validación adaptable ha terminado. Se corrigieron dos fallos: orientación del agarre en fantomas girados y exposición transitoria que se perdía al relajarse el cuerpo. Ahora se orienta la pinza con el núcleo y se comprueba estabilidad antes de mantener la exposición. Los fallos iniciales se conservan con el prefijo `initial-`.
 
-1. Cerrar y verificar la subida de esta versión, sin repetir las simulaciones por cambios solo de documentación.
-2. Especificar con un especialista la anatomía, el instrumento y las métricas relevantes para una subtarea de exposición. La geometría actual es esquemática.
-3. Sustituir el núcleo macizo por agarre blando validado, calibrar el material y estudiar control de fuerza con recuperación supervisada.
-4. Añadir percepción desde imagen e incertidumbre, separando casos de ajuste e independientes. Después, cámara ECM y segundo instrumento, puertos y colisiones entre brazos. La configuración completa Xi aún no está implementada.
+1. Especificar con un especialista la anatomía, el instrumento y las métricas relevantes para una subtarea de exposición. La geometría actual es esquemática.
+2. Sustituir el núcleo macizo por agarre blando validado, calibrar el material y estudiar control de fuerza con recuperación supervisada.
+3. Añadir percepción desde imagen e incertidumbre, separando casos de ajuste e independientes. Después, cámara ECM y segundo instrumento, puertos y colisiones entre brazos. La configuración completa Xi aún no está implementada.
 
 La definición anatómica y los criterios con significado clínico necesitan revisión especializada. Se usa Xi como referencia de arquitectura y dVRK clásico como modelo mecánico disponible; no son equivalentes ni se pretende una réplica completa del Xi.
 

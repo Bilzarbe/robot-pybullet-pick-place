@@ -40,3 +40,4 @@
 - Escape interrumpió el uso de ventanas y el usuario autorizó reanudarlo. Se detectó que los atajos internos de Bullet interceptaban S y se creó la interfaz soportada que los desactiva. La prueba GUI posterior registró `operator_stop`, consignas constantes y 0,187 mm de desplazamiento residual aproximadamente.
 - Se generaron un GIF con cámara de medida, imagen final y gráfica de fuerza, extensión y visibilidad. Se comprobó también que la regresión rígida conserva un caso positivo y el negativo sin agarre.
 - Se documentaron las cuatro funciones de referencia Xi, el único PSM activo, los instrumentos por desarrollar y las limitaciones de generalización. La física sigue sin calibración clínica ni percepción desde imagen.
+- Se subió el controlador adaptable, la interfaz, los informes y los medios en `a37dd5e`. Se verificó el mismo hash local y remoto en `main`; este cierre solo actualiza documentación.
