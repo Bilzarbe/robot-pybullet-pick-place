@@ -1,0 +1,19 @@
+# Diario del proyecto
+
+## 9 de diciembre de 2026
+
+- Se concretó el primer alcance: pinza virtual que recoge y coloca un objeto rígido.
+- Se revisó el ordenador y se eligió PyBullet por sus menores necesidades de hardware.
+- Se instaló Python 3.11 dentro de la carpeta de proyecto y se creó `.venv`.
+- Se compiló e instaló PyBullet 3.2.7, necesario por no ofrecer su distribución actual un paquete de Windows listo para instalar. Preparación aproximada: 12 minutos.
+- Se programaron la pinza URDF, la secuencia de control, el registro de métricas y el control negativo.
+- Se comprobó el acceso a la cuenta `Bilzarbe` de GitHub, sin guardar ni mostrar credenciales.
+- Se corrigió la carga de URDF bajo rutas con «ñ» usando una ruta relativa ASCII.
+- La pinza cartesiana completó 20/20 ensayos y tres controles negativos fallaron correctamente. Se verificó el motor OpenGL Intel y se guardó una animación por CPU.
+- Se creó el repositorio privado `https://github.com/Bilzarbe/robot-pybullet-pick-place`.
+- El usuario pidió centrarlo en da Vinci. Se localizaron los modelos abiertos de Johns Hopkins y SurRoL, y se descargaron 20 archivos de este último (1,11 MB), con licencia y versión fija.
+- Se incorporó el PSM del dVRK, su cinemática inversa y el mecanismo de centro remoto de movimiento. Se conservaron los originales y se guardaron huellas de los archivos.
+- Se adaptó la tarea a un cubo de 4 mm y 1 g. Se compensó el desplazamiento del agarre y se ajustó la liberación utilizando la parte inferior real del cubo, que puede estar girado.
+- Lote dVRK final: 20/20 dentro de la base y estables; 9/20 con precisión inferior a 2 mm; error medio 1,56 mm y máximo 2,95 mm. Los tres controles negativos fallaron correctamente.
+- Se verificó la ejecución de la escena dVRK en GUI con Intel UHD 620: ciclo de 9,8 segundos simulados en 15,15 segundos reales tras preparar la escena.
+- Se actualizaron estado, plan, decisiones, resultados y guía para retomar el trabajo. Pendiente registrar la subida y verificación final de GitHub.
