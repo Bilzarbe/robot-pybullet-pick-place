@@ -106,7 +106,7 @@ Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.
 - [x] Verificar GUI A/P/R/K/P/S y parada desde PAUSED, sin corte y con consignas de ambos brazos mantenidas.
 - [x] Grabar +12° completo con física DIRECT y renderizado CPU; inspeccionar imagen y gráficas.
 - [x] Cerrar diez regresiones (10/10), diez situaciones nuevas (8/10) y diez controles (10/10), con fuentes y fallos verificados.
-- [ ] Subir resultados y documentos a GitHub y comprobar igualdad con el remoto.
+- [x] Subir resultados y documentos a GitHub: `5772fe3`, con igualdad del hash local/remoto comprobada; el cierre posterior solo modifica documentación.
 - [ ] Calibrar material/contacto con fantomas y revisar el modelo con especialistas antes de atribuir relevancia quirúrgica.
 
 Detalle de esta revisión: [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md). No comparar un cambio de modelo de contacto con precisión medida en hardware.

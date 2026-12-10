@@ -67,7 +67,7 @@ Hay dos Classic PSM y cámara virtual; no es una réplica Xi/da Vinci 5. La conf
 
 ## Historial preservado
 
-- Código congelado actual en `0b58e14`, con igualdad del hash local/remoto verificada; esta actualización incorpora los resultados completos y el cierre documental.
+- Código congelado actual en `0b58e14`; resultados completos y documentos subidos en `5772fe3`, con igualdad del hash local/remoto verificada. El cierre posterior solo documenta esa comprobación.
 - Revisión integrada anterior `624c1cb`/`4856ff9`: 3/4 divisiones conocidas, 1/6 nuevas y 10/10 controles. Sus fuentes originales e informes permanecen intactos en `results/operative-v2/`.
 - Versión `ad22ab7`: mantenimiento, planificación y división separados, 41 informes y fallos preservados. [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
 - Bimanual inicial `fc09f8a`: 4/5 y 7/7 controles. [BIMANUAL.md](BIMANUAL.md).
