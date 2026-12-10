@@ -51,7 +51,7 @@ Faltan anatomía conectada y calibrada, cierre del muñón, vasos, hemostasia, e
 - Primer banco bimanual: 4/5 tareas y 7/7 controles. Fuente exacta y fallos en `results/bimanual/`; versión `fc09f8a` ya subida. Su verificador histórico corresponde a ese commit; los módulos actuales han cambiado y no deben atribuirse aquellos informes como si fueran nuevos.
 - Modelo externo inalterado: SurRoL Classic PSM, commit `a903fa6de40b41e1cad12ddd2d4a6758ec78e817`, licencia y huellas en `assets/dvrk_psm/PROVENANCE.json`. No es Xi ni da Vinci 5.
 
-GitHub privado: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), remoto `origin`, rama `main`. La ampliación actual está probada localmente y pendiente de cerrar su subida. Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. No quedan escenas ni ventanas de prueba del proyecto ejecutándose.
+GitHub privado: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), remoto `origin`, rama `main`. Código, 41 informes, medios y documentación subidos en `ad22ab7`; se verificó igualdad del hash local y remoto. El cierre posterior solo modifica documentación. Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. No quedan escenas ni ventanas de prueba del proyecto ejecutándose.
 
 ## Próximo paso exacto
 
