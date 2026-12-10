@@ -140,7 +140,7 @@ class AdaptiveExposure(ExposureScene):
             observed = self.visibility()
             if observed >= min(1.0,self.cfg.visibility_goal+0.16):
                 # A transient view during deformation is not stable exposure.
-                super().advance(200)
+                self.advance(200)
                 recent = [s["visible_fraction"] for s in self.samples[-4:]]
                 if self.supervisor.state != "RUNNING": return
                 if len(recent) == 4 and min(recent) >= self.cfg.visibility_goal: return
@@ -154,7 +154,7 @@ class AdaptiveExposure(ExposureScene):
             try: super().move(goal,0.24)
             except ValueError:
                 self.stop("kinematic_workspace_limit"); return
-            if self.supervisor.state == "RUNNING": super().advance(120)
+            if self.supervisor.state == "RUNNING": self.advance(120)
             action["visible_after"] = self.visibility()
             action["traction_after_n"] = self.force
             action["strain_after"] = self.strain

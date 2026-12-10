@@ -1,0 +1,114 @@
+{
+  "verified_at_utc": "2026-12-10T12:00:01.559895+00:00",
+  "integrity_verified": true,
+  "all_tasks_passed": false,
+  "sections": {
+    "bimanual-v2/summary-reference.json": {
+      "completed": true,
+      "successful_positive_tasks": 3,
+      "attempted_positive_tasks": 5,
+      "passed_controls": 7,
+      "controls": 7,
+      "all_expectations_passed": false,
+      "failed_positive_tasks": [
+        {
+          "case": "rotated30",
+          "reason": "grasp_lost"
+        },
+        {
+          "case": "plus18-regression",
+          "reason": "interarm_clearance"
+        }
+      ]
+    },
+    "bimanual-v2/summary-new.json": {
+      "completed": true,
+      "successful_positive_tasks": 3,
+      "attempted_positive_tasks": 8,
+      "passed_controls": 0,
+      "controls": 0,
+      "all_expectations_passed": false,
+      "failed_positive_tasks": [
+        {
+          "case": "new-01",
+          "reason": "interarm_clearance"
+        },
+        {
+          "case": "new-02",
+          "reason": "bimanual_exposure_lost"
+        },
+        {
+          "case": "new-03",
+          "reason": "strain_limit"
+        },
+        {
+          "case": "new-04",
+          "reason": "interarm_clearance"
+        },
+        {
+          "case": "new-05",
+          "reason": "bimanual_exposure_lost"
+        }
+      ]
+    },
+    "planned-v1/summary-reference.json": {
+      "completed": true,
+      "successful_positive_tasks": 2,
+      "attempted_positive_tasks": 3,
+      "passed_controls": 3,
+      "controls": 3,
+      "all_expectations_passed": false,
+      "failed_positive_tasks": [
+        {
+          "case": "minus18-repaired",
+          "reason": "no_safe_working_corridor"
+        }
+      ]
+    },
+    "planned-v1/summary-new.json": {
+      "completed": true,
+      "successful_positive_tasks": 3,
+      "attempted_positive_tasks": 6,
+      "passed_controls": 0,
+      "controls": 0,
+      "all_expectations_passed": false,
+      "failed_positive_tasks": [
+        {
+          "case": "fresh-01",
+          "reason": "no_feasible_exposure_action"
+        },
+        {
+          "case": "fresh-02",
+          "reason": "no_safe_working_corridor"
+        },
+        {
+          "case": "fresh-06",
+          "reason": "grip_compression_limit"
+        }
+      ]
+    },
+    "division/summary.json": {
+      "completed": true,
+      "successful_positive_tasks": 2,
+      "attempted_positive_tasks": 4,
+      "passed_controls": 5,
+      "controls": 5,
+      "all_expectations_passed": false,
+      "failed_positive_tasks": [
+        {
+          "case": "mirrored",
+          "reason": "blade_not_in_division_zone"
+        },
+        {
+          "case": "minus18",
+          "reason": "bimanual_exposure_lost"
+        }
+      ]
+    }
+  },
+  "note": "Distinct controllers and ranges; no aggregate surgical success rate.",
+  "verified_case_reports": 41,
+  "minus18_grasp_regression_passed": true,
+  "operator_pause_resume_authorize_stop_verified": true,
+  "nominal_recorded_division_verified": true
+}

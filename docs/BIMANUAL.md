@@ -2,6 +2,8 @@
 
 Actualizado: 9 de diciembre de 2026. Investigación en simulación, sin validación clínica.
 
+**Referencia histórica del commit `fc09f8a`.** La ampliación del 10 de diciembre está en [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). Los comandos de verificación y huellas de esta referencia corresponden a aquel commit; no atribuirlos a los módulos actuales modificados.
+
 ## Qué implementa
 
 `src/bimanual_exposure.py` carga **dos modelos completos Classic PSM de SurRoL** con sus articulaciones, motores y colisiones. El primero sujeta el núcleo distal del fantoma y expone la región con el controlador adaptable anterior. Conserva sus consignas mientras el segundo se aproxima, hace dos contactos romos con realimentación de contacto y se retira. Después se comprueba que la exposición y el agarre siguen mantenidos. No se fija el fantoma a ningún instrumento ni se sobrescribe su posición durante el ensayo.

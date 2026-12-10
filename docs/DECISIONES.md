@@ -71,3 +71,21 @@ El primer parche interfería con el agarre y una segunda versión perdía su sop
 La visibilidad del objetivo puede llegar a cero cuando el instrumento lo toca. Se registran por separado exposición sin la oclusión del segundo instrumento, visibilidad directa con ambas herramientas y contexto alrededor del contacto. La primera vigilancia de contexto detuvo el nominal; se añadió selección explícita de vistas virtuales, manteniendo el umbral de continuidad del 40 %. Esto no modela un ECM ni valida el trayecto de un endoscopio.
 
 Las guardas de proximidad/contacto no son un planificador global que garantice ausencia de colisiones. La inyección deliberada de trayectoria hacia el otro brazo prueba una parada reactiva; una detección tras contacto no debe describirse como prevención de ese contacto.
+
+## 2026-12-10: corrección local del agarre y límites de diversidad
+
+El aumento de esfuerzo por sí solo no corrigió −18 grados. Se añadió una longitud fija de resistencia al giro de 0,8 mm como aproximación de contacto finito y esfuerzo acotado, manteniendo las alarmas. −18 completó el trabajo con 2,5 s adicionales, pero aparecieron otras regresiones. No se afirma una mejora universal ni calibración de contacto. Se preservaron ensayos de otras longitudes y esfuerzo fijo que fallaron.
+
+La ampliación de ocho geometrías amplias solo completó 3/8. Se usaron dos fallos de proximidad para desarrollar preparación del corredor y planificación; ambos pasaron después. Esos casos se reclasifican como desarrollo/regresión. El planificador final completó 2/3 regresiones y 3/6 nuevas de un rango más acotado, con 3/3 controles. No se suman porcentajes ni se cambia el significado de una parada de un positivo.
+
+## 2026-12-10: corte como cambio físico de topología
+
+Se implementó división de enlaces y superficie del propio tubo mediante una envolvente local de 3,5 mm sobre la pinza original. La primera comprobación que exigía cubrir todos los enlaces a la vez detuvo el nominal; se sustituyó por pasos locales que solo cortan los enlaces alcanzados, sin aumentar la envolvente. Hay alcance máximo de punta, autorización, estado de ejecución y agarre bilateral. Se comprueba ausencia de camino de muelles hasta la base y separación física bajo movimiento del primer brazo.
+
+La demostración cortó 38 enlaces y después otros dos; así desapareció la conexión residual de flexión. Se conserva la masa, sin fijar tejido a herramientas ni sobrescribir poses. La suite completó 2/4 geometrías y 5/5 controles de no corte. La pinza original con envolvente virtual no equivale a tijeras, fuerzas de corte, hemostasia ni apendicectomía; tampoco se añadieron brazos inactivos por apariencia. La división predeterminada usa el controlador de mantenimiento y guardas nativas; el planificador conservador es un ensayo separado.
+
+## 2026-12-10: interfaz nativa de cámara y supervisión
+
+La vista nativa tenía singularidad al apuntar exactamente en vertical y se detectaron pulsaciones no recibidas en el backend. La interfaz soportada `interactive_division.py` evita esa inclinación exacta, desactiva atajos tras preparar la escena y registra teclas, aceptando pulsación o liberación para acciones idempotentes. Se corrigió además la salida prematura de una llamada finita de avance al quedar en PAUSED: la GUI espera reanudación o parada manteniendo física y alarmas.
+
+La prueba final registró P→PAUSED, R→RUNNING, K→autorización y S→STOPPED durante la aproximación de división. Ambas consignas permanecieron constantes y no se cortó ningún muelle. Los intentos fallidos de interfaz quedan guardados, separados de los ensayos físicos DIRECT. El vídeo usa una cámara renderizada de 35 grados; la vista nativa es una previsualización, no óptica endoscópica calibrada.

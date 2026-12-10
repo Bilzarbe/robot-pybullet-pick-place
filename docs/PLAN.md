@@ -60,12 +60,28 @@ Hay un fantoma híbrido deformable y una referencia de un brazo conservada. La e
 - [x] Añadir renderizado de una pareja estéreo y controles de operador bimanuales.
 - [x] Cerrar tres regresiones, dos casos nuevos y siete controles con huellas verificadas: 4/5 tareas y 7/7 controles; un caso nuevo falló por pérdida de agarre.
 - [x] Guardar animación, pareja estéreo, gráficas e informes finales; comprobar la parada por teclado de ambos brazos.
-- [ ] Verificar la subida de esta versión a GitHub.
-- [ ] Investigar el fallo de agarre mantenido del caso nuevo −18 grados y validar con otros casos tras cualquier corrección.
+- [x] Guardar la referencia inicial bimanual en GitHub: `fc09f8a`.
+- [x] Investigar −18 grados y comprobar el agarre corregido con 2,5 s adicionales; ampliar situaciones y conservar las regresiones restantes.
 - [ ] Sustituir el parche separado por anatomía deformable mecánicamente conectada y validada.
 - [ ] Modelar herramientas apropiadas y trócares funcionales con pared abdominal y restricciones de acceso.
 
 Especificación: [BIMANUAL.md](BIMANUAL.md). No se implementan corte ni energía como efectos visuales que aparenten una intervención real.
+
+## Hito 4c: mantenimiento, rutas y división mecánica sintética
+
+- [x] Añadir resistencia al giro de contacto finito, esfuerzo de agarre acotado y telemetría núcleo-punta; preservar intentos fallidos y compromisos del modelo.
+- [x] Evaluar cinco regresiones, ocho casos nuevos amplios y siete controles de mantenimiento: 3/5 tareas, 3/8 nuevas y 7/7 controles. −18 pasa, pero otros casos fallan.
+- [x] Preparar acceso y consultar rutas en copias cinemáticas aisladas; recuperar dos casos de proximidad.
+- [x] Evaluar planificador: 2/3 regresiones y 3/6 nuevos, con 3/3 controles. Mantener las abstenciones, incluida la de acceso de −18.
+- [x] Dividir físicamente la conectividad del propio tubo mediante corte local de muelles y caras; comprobar grafo, agarre y separación posterior.
+- [x] Evaluar cuatro geometrías de división: 2/4 tareas; 5/5 controles conservan conectividad y cero muelles cortados.
+- [x] Añadir cámara principal, autorización K y GUI soportada; verificar P/R/K/S, corregir pausa y cámara singular.
+- [x] Guardar animación, gráfica, fuentes, manifiestos y 41 informes verificables, sin ocultar fallos.
+- [ ] Cerrar y verificar la subida de esta ampliación a GitHub.
+- [ ] Mejorar las regresiones de agarre, acceso y seguimiento de sección; fijar otros casos independientes después de cada corrección.
+- [ ] Conectar anatomía calibrada, contacto blando, instrumento y fuerzas de corte validados, cierre y recuperación tras división parcial.
+
+Detalle: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). La división no incluye hemostasia ni constituye una apendicectomía.
 
 ## Hito 5: percepción o aprendizaje
 

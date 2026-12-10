@@ -1,5 +1,7 @@
 # Apéndice sintético: exposición y supervisión
 
+Este documento describe la referencia de exposición de un brazo. La ampliación del 10 de diciembre con dos instrumentos y división física de enlaces está en [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
+
 ## Qué está implementado
 
 Una escena de ingeniería contiene un ciego esquemático, un cuerpo tubular deformable, una región objetivo verde y un volumen protegido rojo. Un PSM clásico del dVRK sujeta el extremo del fantoma y lo tracciona para descubrir el objetivo. La geometría no está validada anatómicamente y el ensayo no representa una apendicectomía completa.

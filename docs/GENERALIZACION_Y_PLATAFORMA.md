@@ -8,12 +8,14 @@ Se toma **da Vinci Xi** como referencia de arquitectura, porque el usuario no ha
 |---|---|---|
 | Endoscopio | Cámara virtual con selección de encuadre y pareja de renders estéreo | Brazo ECM, trayecto de cámara válido y percepción/profundidad |
 | Instrumento de agarre y exposición | Un PSM clásico activo, con contacto simplificado | Geometría y contacto de un instrumento adecuado al tejido |
-| Instrumento de trabajo | Segundo PSM clásico, contacto romo y retirada sobre un parche elástico separado | Instrumento apropiado, anatomía conectada y herramientas intercambiables |
+| Instrumento de trabajo | Segundo PSM clásico; contacto romo sobre parche separado y división local de muelles del tubo con envolvente virtual | Tijeras y fuerzas de corte validadas, anatomía y herramientas intercambiables |
 | Tercer instrumento, cuando se utilice | Sin brazo adicional cargado | Retracción auxiliar y evitación de colisiones entre brazos |
 
 La configuración está registrada en [configs/platform_xi_reference.json](../configs/platform_xi_reference.json), con cada función marcada como implementada o pendiente. El catálogo incluye pinzas como Cadiere o ProGrasp, instrumentos bipolares, tijeras y aplicadores de clips. La elección para un procedimiento y el papel de cada brazo se definirán con un especialista; el catálogo no prescribe un protocolo de apendicectomía.
 
-El ensayo bimanual vigila separación/contacto entre los modelos y deriva de sus centros remotos. Las marcas de esos centros son visuales, sin trócares funcionales. Para parecerse a una intervención también hacen falta puertos y pared abdominal, restricciones de acceso, disposición del carro, intercambio de instrumentos, asistencia junto al paciente y un flujo supervisado. Energía, corte, cierre y control de sangrado necesitan modelos independientes. Detalle y límites del parche: [BIMANUAL.md](BIMANUAL.md).
+El ensayo bimanual vigila separación/contacto entre los modelos y deriva de sus centros remotos. Las marcas de esos centros son visuales, sin trócares funcionales. Para parecerse a una intervención también hacen falta puertos y pared abdominal, restricciones de acceso, disposición del carro, intercambio de instrumentos, asistencia junto al paciente y un flujo supervisado. Energía, fuerzas de corte, cierre y control de sangrado necesitan modelos independientes. Detalle y límites del parche: [BIMANUAL.md](BIMANUAL.md).
+
+La ampliación del 10 de diciembre implementa división topológica del propio tubo, sin fuerzas de tijeras, cierre ni hemostasia. Añade cámara principal y un planificador experimental separado. La corrección del agarre de −18 grados no impide que el planificador se abstenga por acceso. Los lotes nuevos muestran fallos y no permiten afirmar universalidad. Véanse [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md) y [ESTADO.md](ESTADO.md) para las cifras actuales; las seis exposiciones siguientes describen la referencia previa de un brazo.
 
 ## De una trayectoria a una decisión basada en el estado
 

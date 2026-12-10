@@ -205,7 +205,7 @@ class BimanualExposure(AdaptiveExposure):
                 self.stop('working_arm_protected_region')
             elif any(c[9] > 0.01 for c in p.getContactPoints(self.worker.robot,self.floor)):
                 self.stop('working_arm_floor_contact')
-            elif any(c[9] > .005 and c[2] in self.node_set | {self.grip_core}
+            elif any(c[9] > .005 and c[2] in (self.node_set | {self.grip_core})-getattr(self,'permitted_work_nodes',set())
                      for c in p.getContactPoints(bodyA=self.worker.robot)):
                 self.stop('working_arm_unintended_tissue_contact')
             elif force > self.work_force_limit: self.stop('working_force_limit')

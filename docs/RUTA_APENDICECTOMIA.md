@@ -1,6 +1,6 @@
 # Ruta hacia investigación de apendicectomía robótica
 
-Actualizado: 9 de diciembre de 2026. Estado: fantoma y supervisor implementados; exposición adaptable y nueva escena de dos instrumentos con contacto romo sobre un parche de ensayo separado.
+Actualizado: 10 de diciembre de 2026. Estado: fantoma, dos instrumentos, mantenimiento del agarre, planificación experimental y división topológica local, con cámara e interbloqueos de operador. Resultados y límites: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
 
 ## Qué aporta el prototipo actual
 
@@ -57,4 +57,6 @@ Los límites de fuerza y deformación se declararán como parámetros del ensayo
 
 ## Límites del estado actual
 
-Ahora contamos con dos PSM clásicos en la escena bimanual, una cámara virtual que puede cambiar el encuadre y un fantoma deformable con núcleo distal macizo. El segundo instrumento hace contacto romo sobre un parche separado mecánicamente del tubo; no hay mesoapéndice anatómico, disección, corte, hemostasia ni fuerzas calibradas contra hardware. Hay medidas del simulador y autorización, pausa y parada. La prioridad es conectar anatomía y contacto blando validados y sustituir el estado perfecto por percepción e incertidumbre. Véanse [BIMANUAL.md](BIMANUAL.md) y [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md).
+La referencia bimanual inicial incorpora dos PSM clásicos, cámara virtual y fantoma con núcleo distal macizo. El segundo instrumento contacta un parche separado mecánicamente del tubo. Hay medidas, autorización, pausa y parada. No incorpora mesoapéndice anatómico, hemostasia ni fuerzas calibradas. Véanse [BIMANUAL.md](BIMANUAL.md) y [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md).
+
+La referencia de contacto anterior se amplió con división local de muelles y superficie del propio tubo, seguida de elevación del segmento sujeto. Eso añade separación mecánica al banco; siguen faltando anatomía conectada, instrumento y fuerzas de corte validados, cierre y control vascular. La suite de división completó dos de cuatro geometrías y cinco controles negativos; no constituye una operación completa. El siguiente trabajo debe abordar los fallos de acceso, agarre y seguimiento de sección antes de ampliar subtareas destructivas.

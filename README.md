@@ -1,26 +1,26 @@
-# dVRK: exposición y contacto con dos instrumentos
+# dVRK: agarre, coordinación y división de un tubo sintético
 
-Laboratorio de investigación con dos PSM clásicos del da Vinci Research Kit, cámara virtual y cuerpo tubular deformable masa-muelles. El primero sujeta un núcleo distal macizo y expone la región; el segundo hace dos contactos romos medidos sobre un parche de ensayo con soporte elástico y se retira. Se vigilan fuerza, deformación, oclusión, colisiones y agarre, con autorización, pausa y parada de ambos brazos. El controlador usa el estado del simulador y cambia el encuadre virtual cuando falta contexto visual.
+Laboratorio con dos PSM clásicos del da Vinci Research Kit y un tubo deformable masa-muelles. El primero agarra y expone; el segundo contacta un parche de ensayo y puede dividir una sección del tubo mediante una envolvente virtual de corte. Se eliminan conexiones físicas y caras, se verifica que el segmento quede desconectado y se eleva conservando el agarre. La vista principal procede de una cámara virtual. Hay autorización, pausa y parada de ambos brazos. [Modelo, pruebas y límites](docs/COORDINACION_Y_DIVISION.md).
 
-La referencia Xi contempla cuatro funciones; aquí hay **dos PSM activos y una cámara virtual sin brazo ECM**. El parche está separado mecánicamente del tubo: no representa mesoapéndice ni disección. El agarre híbrido y los materiales son aproximaciones sin validación clínica. Véanse [el ensayo bimanual](docs/BIMANUAL.md), [el fantoma](docs/APENDICE_SINTETICO.md) y [la configuración](docs/GENERALIZACION_Y_PLATAFORMA.md).
+Hay **dos PSM activos y una cámara virtual sin brazo ECM**. El corte usa la pinza original con una envolvente virtual, sin un modelo de fuerzas de tijeras. No hay cierre del muñón, vasos, hemostasia ni anatomía calibrada; no es una apendicectomía validada. El parche de contacto sigue separado del tubo; la división sí cambia la conectividad del propio tubo. Véanse [la versión bimanual anterior](docs/BIMANUAL.md) y [el fantoma](docs/APENDICE_SINTETICO.md).
 
 ## Ver la escena actual
 
-![Dos PSM: exposición y contacto](results/bimanual/demo.gif)
+![Cámara virtual: división mecánica del tubo](results/division/demo.gif)
 
-[Animación bimanual](results/bimanual/demo.gif), [vista estéreo durante el contacto](results/bimanual/demo-contact-stereo.png) y [gráfica de medidas](results/bimanual/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo en este portátil es más lento que tiempo real. La pareja estéreo es renderizada, sin estimador de profundidad ni cámara física.
+[Animación de división](results/division/demo.gif) e [imagen del segmento separado](results/division/demo.png). Se conservan la [animación bimanual anterior](results/bimanual/demo.gif) y sus [gráficas](results/bimanual/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo es más lento que tiempo real.
 
 Para abrir la ventana con controles de operador:
 
 ```powershell
-.\.venv\Scripts\python.exe src\interactive_bimanual.py
+.\.venv\Scripts\python.exe src\interactive_division.py
 ```
 
-Con la ventana enfocada: **A** autoriza, **P** pausa, **R** continúa una pausa y **S** ordena una parada bloqueada de ambos brazos. `iniciar.ps1` abre esta interfaz; `-Demo` autoriza una demostración automática y `-Rapido` ejecuta sin ventana. `-Escena apendice` conserva la exposición con un brazo y `-Escena precision` la prueba del cubo. Condiciones y pruebas bimanuales: [BIMANUAL.md](docs/BIMANUAL.md).
+Con la ventana enfocada: **A** autoriza movimientos, **K** autoriza la división, **P** pausa, **R** continúa y **S** enclava la parada de ambos brazos. **C/O** alterna cámara y vista general. `iniciar.ps1` abre esta interfaz y espera A y K; `-Demo` autoriza una demostración automática y `-Rapido` la ejecuta sin ventana. `-Escena bimanual` conserva la primera escena de dos contactos, `-Escena apendice` la exposición de un brazo y `-Escena precision` el cubo.
 
 La referencia anterior de un brazo pasó **11/11 comprobaciones** y su suite adaptable **9/9**: seis exposiciones y tres controles. Mantuvo un **96–100 % de visibilidad geométrica**, con entre tres y nueve acciones. Se conserva como regresión: [resumen](results/appendix-adaptive/summary.json) y [animación de un brazo](results/appendix-adaptive/demo.gif). Las suites bimanuales se registran por separado y distinguen exposición del tejido, visibilidad directa con herramientas y contexto; la herramienta puede ocultar el punto de contacto. Son pruebas finitas con estado conocido, sin evidencia de autonomía quirúrgica general.
 
-**Evaluación bimanual: 4/5 tareas completadas y 7/7 controles correctos.** Pasaron tres regresiones y uno de dos casos nuevos. El otro perdió el agarre y detuvo ambos instrumentos antes del primer contacto; sigue contando como tarea fallida. Los cuatro éxitos hicieron dos contactos y retirada. No se afirma adaptación universal. [Resultados y procedencia](docs/BIMANUAL.md).
+La versión bimanual inicial completó **4/5 tareas** y **7/7 controles**. La pérdida de agarre de −18 grados se corrigió y se probó con 2,5 s de mantenimiento adicional. Una ampliación de ocho geometrías más amplias solo completó 3/8; las demás se detuvieron por límites o acceso. El planificador posterior recuperó dos de esos casos preparando un corredor, pero conserva abstenciones, incluida una de acceso en −18 grados. No se equipara la corrección del agarre a éxito de todo el planificador. Las suites finales y sus fallos se detallan en [COORDINACION_Y_DIVISION.md](docs/COORDINACION_Y_DIVISION.md).
 
 ## Regresión de precisión anterior
 

@@ -2,7 +2,15 @@
 
 9 de diciembre de 2026. Equipo: Intel Core i5-8265U, 8 GB de RAM, Intel UHD 620, Windows 11 Pro. Python 3.11.15, PyBullet 3.2.7 y Pillow 11.3.0.
 
-## Coordinación de dos instrumentos
+## Ampliación del 10 de diciembre: agarre, planificación y división
+
+−18 grados completó el mantenimiento bimanual corregido con 2,5 s adicionales. La primera ampliación dio 3/5 regresiones y 3/8 nuevas, con 7/7 controles. El planificador posterior recuperó dos casos de proximidad, pero su validación quedó en 2/3 regresiones y 3/6 nuevas de otro rango, con 3/3 controles. Aún se abstiene en el acceso de −18, sin perder el agarre. No sumar tasas entre versiones.
+
+La división del propio tubo completó 2/4 geometrías y 5/5 controles negativos, todos sin cortar ni desconectar cuando no correspondía. En el nominal se cortaron 40 enlaces en dos pasos locales, se comprobó la desconexión de la base y el primer brazo elevó el segmento; la distancia entre centros de anillos pasó de unos 3,04 a 9,70 mm. No es un modelo de fuerzas de tijeras ni de apendicectomía.
+
+La GUI soportada recibió P/R/K/S y detuvo ambos instrumentos antes del corte, conservando el tubo conectado y consignas constantes. [Método y límites](COORDINACION_Y_DIVISION.md), [verificación de 41 informes](../results/research-status.json), [vídeo desde cámara](../results/division/demo.gif) y [gráficas](../results/division/measurements.png). Los resúmenes mantienen las tareas fallidas como fallidas; integridad no significa éxito total.
+
+## Coordinación inicial de dos instrumentos, 9 de diciembre
 
 **4/5 tareas completadas; 7/7 controles correctos.** Tres geometrías de regresión pasaron y de dos nuevas pasó una. El caso nuevo −18 grados perdió el agarre durante el trabajo, antes del primer contacto: ambos brazos se detuvieron con consignas constantes. Ese caso sigue siendo una tarea fallida. El resumen mantiene `all_passed: false`, con integridad de informes verificada.
 

@@ -1,0 +1,2603 @@
+{
+  "schema_version": 1,
+  "model": "hybrid synthetic mass-spring appendix with solid distal grip core; no anatomical calibration",
+  "measured_at_utc": "2026-12-10T11:29:58.667748+00:00",
+  "source_sha256": "0b02e041d9aed3a487717a7bf821b1a7d228e1ec09887b7c2f6188b4d1c0f425",
+  "dvrk_controller_sha256": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d",
+  "numpy_version": "2.2.6",
+  "config": {
+    "rings": 11,
+    "sectors": 8,
+    "length_m": 0.03,
+    "radius_m": 0.0025,
+    "particle_radius_m": 0.001,
+    "mass_kg": 0.0010266852109802795,
+    "spring_n_per_m": 1.9306277951452324,
+    "damping_ns_per_m": 0.0015,
+    "force_limit_n": 0.25,
+    "normal_force_limit_n": 0.8,
+    "strain_limit": 0.65,
+    "visibility_goal": 0.8,
+    "shift_y_m": 0.0
+  },
+  "mode": "DIRECT",
+  "physics_hz": 1000.0,
+  "success": false,
+  "state": "STOPPED",
+  "stop_reason": "no_clear_working_path",
+  "authorization": [
+    {
+      "step": 300,
+      "time_s": 0.3,
+      "state": "RUNNING",
+      "reason": "scripted_test_authorization"
+    },
+    {
+      "step": 4015,
+      "time_s": 4.015,
+      "state": "STOPPED",
+      "reason": "no_clear_working_path"
+    }
+  ],
+  "initial_visible_fraction": 0.0,
+  "final_visible_fraction": 0.04,
+  "ever_bilateral_grasp": true,
+  "min_hold_visible_fraction": 0.0,
+  "visibility_samples_during_hold": 0,
+  "final_bilateral_grasp": true,
+  "bilateral_retraction_steps": 1280,
+  "peak_resultant_contact_force_n": 0.057804130370874986,
+  "peak_normal_contact_sum_n": 0.3592436534034056,
+  "peak_axial_tensile_strain": 0.4953262804435401,
+  "final_max_node_displacement_mm": 10.700218808040876,
+  "stop_tip_drift_mm": 1.1641532182693481e-07,
+  "pause_command_drift": null,
+  "trajectory_command_steps": 1520,
+  "max_stopped_command_delta": 0,
+  "tool_attachment_constraints": 0,
+  "solid_grip_core": true,
+  "camera_eye_m": [
+    0.00038187763286404164,
+    0.030245165619381634,
+    0.15
+  ],
+  "roi_points_m": [
+    [
+      -0.0006346283815349687,
+      -0.0014772499874597098,
+      0.00046
+    ],
+    [
+      -0.0008650370445850697,
+      -0.0009232537347725053,
+      0.00046
+    ],
+    [
+      -0.0010954457076351705,
+      -0.0003692574820853007,
+      0.00046
+    ],
+    [
+      -0.0013258543706852715,
+      0.00018473877060190384,
+      0.00046
+    ],
+    [
+      -0.0015562630337353726,
+      0.0007387350232891083,
+      0.00046
+    ],
+    [
+      0.00010403328871463739,
+      -0.001170038436726242,
+      0.00046
+    ],
+    [
+      -0.00012637537433546353,
+      -0.0006160421840390373,
+      0.00046
+    ],
+    [
+      -0.00035678403738556444,
+      -6.204593135183278e-05,
+      0.00046
+    ],
+    [
+      -0.0005871927004356654,
+      0.0004919503213353718,
+      0.00046
+    ],
+    [
+      -0.0008176013634857663,
+      0.0010459465740225763,
+      0.00046
+    ],
+    [
+      0.0008426949589642437,
+      -0.000862826885992774,
+      0.00046
+    ],
+    [
+      0.0006122862959141427,
+      -0.00030883063330556935,
+      0.00046
+    ],
+    [
+      0.00038187763286404164,
+      0.00024516561938163516,
+      0.00046
+    ],
+    [
+      0.00015146896981394083,
+      0.0007991618720688397,
+      0.00046
+    ],
+    [
+      -7.893969323616008e-05,
+      0.0013531581247560442,
+      0.00046
+    ],
+    [
+      0.0015813566292138498,
+      -0.0005556153352593062,
+      0.00046
+    ],
+    [
+      0.0013509479661637487,
+      -1.6190825721014315e-06,
+      0.00046
+    ],
+    [
+      0.0011205393031136477,
+      0.000552377170115103,
+      0.00046
+    ],
+    [
+      0.0008901306400635469,
+      0.0011063734228023076,
+      0.00046
+    ],
+    [
+      0.0006597219770134459,
+      0.001660369675489512,
+      0.00046
+    ],
+    [
+      0.0023200182994634563,
+      -0.000248403784525838,
+      0.00046
+    ],
+    [
+      0.0020896096364133553,
+      0.00030559246816136665,
+      0.00046
+    ],
+    [
+      0.0018592009733632542,
+      0.000859588720848571,
+      0.00046
+    ],
+    [
+      0.0016287923103131532,
+      0.0014135849735357757,
+      0.00046
+    ],
+    [
+      0.0013983836472630526,
+      0.0019675812262229804,
+      0.00046
+    ]
+  ],
+  "surface_nodes": 88,
+  "surface_faces": 160,
+  "spring_edges": 444,
+  "sensor_sample_period_s": 0.05,
+  "contact_and_guard_period_s": 0.001,
+  "steps": 4265,
+  "simulated_seconds": 4.265,
+  "wall_seconds": 24.748945400000594,
+  "samples": [
+    {
+      "time_s": 0.35000000000000003,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008837504208356384,
+      "max_displacement_mm": 0.3740484576950168,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010487721301615238,
+        3.737031511263922e-05,
+        0.024777792394161224
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.4,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.00896189916940826,
+      "max_displacement_mm": 0.3798502540543383,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010448893532156944,
+        0.00015526912466157228,
+        0.02408057451248169
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.45,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008962830445044867,
+      "max_displacement_mm": 0.379940627362125,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010386224836111069,
+        0.00034470076207071543,
+        0.022972198203206062
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.5,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.00896131329612504,
+      "max_displacement_mm": 0.37994293755745207,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010302381590008736,
+        0.0005965472664684057,
+        0.02152051031589508
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.55,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008959681236812456,
+      "max_displacement_mm": 0.3799439261383775,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010200010612607002,
+        0.0009017308475449681,
+        0.019793370738625526
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.6,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.0089580500289137,
+      "max_displacement_mm": 0.37994489316266966,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.010081926360726357,
+        0.0012507997453212738,
+        0.017858615145087242
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.65,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008956421496356226,
+      "max_displacement_mm": 0.3799458586759717,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009951271116733551,
+        0.00163359846919775,
+        0.01578403450548649
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.7000000000000001,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.00895479565440005,
+      "max_displacement_mm": 0.3799468230062364,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009811632335186005,
+        0.002039023209363222,
+        0.013637344352900982
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.75,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008953172496315887,
+      "max_displacement_mm": 0.37994778616118996,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009667119942605495,
+        0.0024548645596951246,
+        0.01148616150021553
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.8,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.00895155202237441,
+      "max_displacement_mm": 0.3799487481382193,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009522405453026295,
+        0.002867742208763957,
+        0.009397990070283413
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.85,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008949934403131188,
+      "max_displacement_mm": 0.37994970895268126,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009382715448737144,
+        0.0032631312496960163,
+        0.007440218236297369
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.9,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0,
+      "normal_contact_sum_n": 0.0,
+      "max_axial_tensile_strain": 0.008948321346171184,
+      "max_displacement_mm": 0.37995066835101987,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009253778494894505,
+        0.0036254869773983955,
+        0.005680115427821875
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 0.9500000000000001,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.001398103953598826,
+      "normal_contact_sum_n": 0.001389685122273384,
+      "max_axial_tensile_strain": 0.030940452577223443,
+      "max_displacement_mm": 0.8730110097787355,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009141726419329643,
+        0.003938465844839811,
+        0.004184854216873646
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.0,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.0031484189917731775,
+      "normal_contact_sum_n": 0.003130707651311828,
+      "max_axial_tensile_strain": 0.13186946400094235,
+      "max_displacement_mm": 2.048428410154444,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.009052937850356102,
+        0.004185245372354984,
+        0.003021541517227888
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.05,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.004425197597683962,
+      "normal_contact_sum_n": 0.004161191175438247,
+      "max_axial_tensile_strain": 0.15956625947471648,
+      "max_displacement_mm": 2.8210675625504416,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.008993832394480705,
+        0.00434894347563386,
+        0.0022572653833776712
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.1,
+      "phase": "Aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.004410224657506099,
+      "normal_contact_sum_n": 0.0042916972243608595,
+      "max_axial_tensile_strain": 0.1828015701828365,
+      "max_displacement_mm": 3.122502462918089,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.008970610797405243,
+        0.00441313162446022,
+        0.00195915880613029
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.1500000000000001,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.004899188481710932,
+      "normal_contact_sum_n": 0.004827209418474774,
+      "max_axial_tensile_strain": 0.2787022908613812,
+      "max_displacement_mm": 3.4980377024528164,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.008970311842858791,
+        0.004413958638906479,
+        0.001955323154106736
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.2,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.005505456882380459,
+      "normal_contact_sum_n": 0.005356378795348556,
+      "max_axial_tensile_strain": 0.3670006966395438,
+      "max_displacement_mm": 3.967607407548225,
+      "bilateral_contact": false,
+      "tip_m": [
+        0.008970311842858791,
+        0.004413958638906479,
+        0.0019553229212760925
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.25,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.005032326574764121,
+      "normal_contact_sum_n": 0.014987398893236428,
+      "max_axial_tensile_strain": 0.45414452537994543,
+      "max_displacement_mm": 4.482681654428979,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970311842858791,
+        0.004413958638906479,
+        0.0019553229212760925
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.3,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.004021466261992171,
+      "normal_contact_sum_n": 0.024586473526959897,
+      "max_axial_tensile_strain": 0.49113343377086505,
+      "max_displacement_mm": 5.0271162725060305,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970311842858791,
+        0.004413958638906479,
+        0.0019553229212760925
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.35,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.0025982880751188576,
+      "normal_contact_sum_n": 0.27213743633609316,
+      "max_axial_tensile_strain": 0.4278903901206206,
+      "max_displacement_mm": 4.719537254487583,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970309980213642,
+        0.00441396189853549,
+        0.0019553203601390123
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.4000000000000001,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.027351066595331847,
+      "normal_contact_sum_n": 0.2798431028433451,
+      "max_axial_tensile_strain": 0.41191751466237303,
+      "max_displacement_mm": 4.605777889426745,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970308117568493,
+        0.004413966089487076,
+        0.001955321291461587
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.45,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.03000418832097075,
+      "normal_contact_sum_n": 0.2812566948316585,
+      "max_axial_tensile_strain": 0.4281608205054406,
+      "max_displacement_mm": 4.697430134315963,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970308117568493,
+        0.0044139656238257885,
+        0.0019553217571228743
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.5,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.02927605003508304,
+      "normal_contact_sum_n": 0.27999313742859233,
+      "max_axial_tensile_strain": 0.4363183222597069,
+      "max_displacement_mm": 4.764682539105478,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970308117568493,
+        0.004413965158164501,
+        0.0019553217571228743
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.55,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.027376928500562597,
+      "normal_contact_sum_n": 0.27956438205033696,
+      "max_axial_tensile_strain": 0.4429146012309644,
+      "max_displacement_mm": 4.815771313184548,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970308117568493,
+        0.004413964692503214,
+        0.001955321291461587
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.6,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.025345153360745148,
+      "normal_contact_sum_n": 0.2792390857631838,
+      "max_axial_tensile_strain": 0.4501406612436347,
+      "max_displacement_mm": 4.8608818906834745,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970308117568493,
+        0.004413964692503214,
+        0.0019553210586309433
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.6500000000000001,
+      "phase": "Cerrar mordazas",
+      "state": "RUNNING",
+      "traction_n": 0.04895527651893021,
+      "normal_contact_sum_n": 0.2742520171577628,
+      "max_axial_tensile_strain": 0.45509003972693507,
+      "max_displacement_mm": 4.903157287966874,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.008970307186245918,
+        0.004413966555148363,
+        0.001955323154106736
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.7,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.007109813375297716,
+      "normal_contact_sum_n": 0.3350134680046227,
+      "max_axial_tensile_strain": 0.4408013342053172,
+      "max_displacement_mm": 4.6765090951329125,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009041651152074337,
+        0.004232580773532391,
+        0.002099628560245037
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.75,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.000984445572369689,
+      "normal_contact_sum_n": 0.3367658221250587,
+      "max_axial_tensile_strain": 0.39944407621445954,
+      "max_displacement_mm": 3.9227987855188626,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009229354560375214,
+        0.0037551503628492355,
+        0.0024813711643218994
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.8,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.00302358211375989,
+      "normal_contact_sum_n": 0.33704885077016594,
+      "max_axial_tensile_strain": 0.39011937885149983,
+      "max_displacement_mm": 3.751637341202305,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009454233571887016,
+        0.003182749729603529,
+        0.002942698309198022
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.85,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.002917993012111934,
+      "normal_contact_sum_n": 0.338099247696366,
+      "max_axial_tensile_strain": 0.41931573621271356,
+      "max_displacement_mm": 4.280280284732901,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009636960923671722,
+        0.0027173005510121584,
+        0.003320790361613035
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 1.9000000000000001,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.004036007850019649,
+      "normal_contact_sum_n": 0.340595448774009,
+      "max_axial_tensile_strain": 0.48916318060207287,
+      "max_displacement_mm": 4.682494955244359,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009701496921479702,
+        0.0025528366677463055,
+        0.003455027239397168
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 1.95,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.004077927609431146,
+      "normal_contact_sum_n": 0.3407529223470221,
+      "max_axial_tensile_strain": 0.4898037240903792,
+      "max_displacement_mm": 4.837771930787712,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009701637551188469,
+        0.0025524788070470095,
+        0.003455319907516241
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 2.0,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.004049414408256336,
+      "normal_contact_sum_n": 0.34049823407069457,
+      "max_axial_tensile_strain": 0.49057703669325714,
+      "max_displacement_mm": 4.988808067920958,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009701637551188469,
+        0.002552479039877653,
+        0.0034553196746855974
+      ],
+      "visible_fraction": 0.0
+    },
+    {
+      "time_s": 2.05,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.004363433446284582,
+      "normal_contact_sum_n": 0.34043593661082866,
+      "max_axial_tensile_strain": 0.4913324362061964,
+      "max_displacement_mm": 5.312728954847868,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009734682738780975,
+        0.0024330797605216503,
+        0.003546989755704999
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 2.1,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.005079071166826635,
+      "normal_contact_sum_n": 0.33991723118882283,
+      "max_axial_tensile_strain": 0.49214510879780793,
+      "max_displacement_mm": 6.021461021226788,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.009858988225460052,
+        0.0019836716819554567,
+        0.003893474815413356
+      ],
+      "visible_fraction": 0.12
+    },
+    {
+      "time_s": 2.15,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.006391498128309891,
+      "normal_contact_sum_n": 0.33894950334358764,
+      "max_axial_tensile_strain": 0.493007276482867,
+      "max_displacement_mm": 6.897046327224285,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.01002199575304985,
+        0.0013937025796622038,
+        0.0043518273159861565
+      ],
+      "visible_fraction": 0.28
+    },
+    {
+      "time_s": 2.2,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.006685953170082993,
+      "normal_contact_sum_n": 0.3292687575598148,
+      "max_axial_tensile_strain": 0.49386397567310536,
+      "max_displacement_mm": 7.684724496947754,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.01016569696366787,
+        0.0008729741093702614,
+        0.004759717267006636
+      ],
+      "visible_fraction": 0.52
+    },
+    {
+      "time_s": 2.25,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.0067409088153859535,
+      "normal_contact_sum_n": 0.32472629860063357,
+      "max_axial_tensile_strain": 0.49420729383831374,
+      "max_displacement_mm": 8.035835918534161,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010233207605779171,
+        0.0006281328969635069,
+        0.004952592775225639
+      ],
+      "visible_fraction": 0.6
+    },
+    {
+      "time_s": 2.3000000000000003,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.006969067457061764,
+      "normal_contact_sum_n": 0.31704378307578984,
+      "max_axial_tensile_strain": 0.4944882277367828,
+      "max_displacement_mm": 8.06134085336566,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010234159417450428,
+        0.0006246792036108673,
+        0.004955318756401539
+      ],
+      "visible_fraction": 0.6
+    },
+    {
+      "time_s": 2.35,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.007058727488916541,
+      "normal_contact_sum_n": 0.31356163997247644,
+      "max_axial_tensile_strain": 0.4947600648901622,
+      "max_displacement_mm": 8.096563094321759,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010234159417450428,
+        0.0006246788543649018,
+        0.004955318756401539
+      ],
+      "visible_fraction": 0.6
+    },
+    {
+      "time_s": 2.4,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.006984011788826554,
+      "normal_contact_sum_n": 0.3140874788088296,
+      "max_axial_tensile_strain": 0.49498107672692626,
+      "max_displacement_mm": 8.21006157970071,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010247613303363323,
+        0.0005585261969827116,
+        0.005005245096981525
+      ],
+      "visible_fraction": 0.6
+    },
+    {
+      "time_s": 2.45,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.00743363480846735,
+      "normal_contact_sum_n": 0.3145350632742859,
+      "max_axial_tensile_strain": 0.4952123279383791,
+      "max_displacement_mm": 8.717353129330188,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010329414159059525,
+        0.0001560175442136824,
+        0.005310064647346735
+      ],
+      "visible_fraction": 0.68
+    },
+    {
+      "time_s": 2.5,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.007834165689246499,
+      "normal_contact_sum_n": 0.31473525935361585,
+      "max_axial_tensile_strain": 0.4847702470654738,
+      "max_displacement_mm": 9.464730930380595,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010448825545608997,
+        -0.0004324463661760092,
+        0.005758947692811489
+      ],
+      "visible_fraction": 0.88
+    },
+    {
+      "time_s": 2.5500000000000003,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008306946279975915,
+      "normal_contact_sum_n": 0.3146399340245299,
+      "max_axial_tensile_strain": 0.38589484677776076,
+      "max_displacement_mm": 10.190548166010936,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.01056233886629343,
+        -0.0009928552899509668,
+        0.006190042477101088
+      ],
+      "visible_fraction": 0.92
+    },
+    {
+      "time_s": 2.6,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008478349126232795,
+      "normal_contact_sum_n": 0.3149643676160458,
+      "max_axial_tensile_strain": 0.38902788866866733,
+      "max_displacement_mm": 10.614152467528113,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.01062741782516241,
+        -0.0013145998818799853,
+        0.0064391521736979485
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.65,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008784061299252736,
+      "normal_contact_sum_n": 0.3156897149053264,
+      "max_axial_tensile_strain": 0.39296934601873024,
+      "max_displacement_mm": 10.64926564462766,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354263501241803,
+        0.006455317605286837
+      ],
+      "visible_fraction": 0.96
+    },
+    {
+      "time_s": 2.7,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008857932178994582,
+      "normal_contact_sum_n": 0.3161838454709424,
+      "max_axial_tensile_strain": 0.39553096422987877,
+      "max_displacement_mm": 10.664673104874328,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354269322007895,
+        0.006455318070948124
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.75,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.00878668402250742,
+      "normal_contact_sum_n": 0.31697828147060725,
+      "max_axial_tensile_strain": 0.395157033529024,
+      "max_displacement_mm": 10.68416503779856,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354269322007895,
+        0.006455318070948124
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.8000000000000003,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008815369156164673,
+      "normal_contact_sum_n": 0.31745394170648406,
+      "max_axial_tensile_strain": 0.39537807969808636,
+      "max_displacement_mm": 10.693468991360763,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354270486161113,
+        0.006455318070948124
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.85,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008843408257037968,
+      "normal_contact_sum_n": 0.31784528797353057,
+      "max_axial_tensile_strain": 0.39561142418138395,
+      "max_displacement_mm": 10.700765954594246,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354270486161113,
+        0.006455318070948124
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.9,
+      "phase": "Traccionar",
+      "state": "RUNNING",
+      "traction_n": 0.008780358794031025,
+      "normal_contact_sum_n": 0.3176964439378533,
+      "max_axial_tensile_strain": 0.39562137472222614,
+      "max_displacement_mm": 10.71314992599003,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.0013354270486161113,
+        0.006455318070948124
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 2.95,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008819808944141076,
+      "normal_contact_sum_n": 0.3175932985310981,
+      "max_axial_tensile_strain": 0.3963703932931628,
+      "max_displacement_mm": 10.71845279057103,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.001335427165031433,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.0,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.00887747863121755,
+      "normal_contact_sum_n": 0.31688038435499066,
+      "max_axial_tensile_strain": 0.39725944706597427,
+      "max_displacement_mm": 10.720744696569843,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.001335427165031433,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.0500000000000003,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.00882678428741832,
+      "normal_contact_sum_n": 0.3165060997964345,
+      "max_axial_tensile_strain": 0.39654842123497636,
+      "max_displacement_mm": 10.727912538165969,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631628334522247,
+        -0.001335427165031433,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.1,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008806258728130135,
+      "normal_contact_sum_n": 0.3161250263706979,
+      "max_axial_tensile_strain": 0.39606158100972433,
+      "max_displacement_mm": 10.732807835963472,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.001335427281446755,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.15,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008882796276492261,
+      "normal_contact_sum_n": 0.31578302963094834,
+      "max_axial_tensile_strain": 0.3966596055508711,
+      "max_displacement_mm": 10.7321178953287,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.001335427281446755,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.2,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008869468618692748,
+      "normal_contact_sum_n": 0.31561678782358354,
+      "max_axial_tensile_strain": 0.39634459492431207,
+      "max_displacement_mm": 10.734947591765671,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.001335427281446755,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.25,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008814680563879374,
+      "normal_contact_sum_n": 0.31507430395076413,
+      "max_axial_tensile_strain": 0.39563119522148704,
+      "max_displacement_mm": 10.738556378986331,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354273978620768,
+        0.006455318536609411
+      ],
+      "visible_fraction": 1.0
+    },
+    {
+      "time_s": 3.3000000000000003,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008881251040892225,
+      "normal_contact_sum_n": 0.314746615082092,
+      "max_axial_tensile_strain": 0.3960809333825577,
+      "max_displacement_mm": 10.736761493269274,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354273978620768,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.44
+    },
+    {
+      "time_s": 3.35,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.00888648105708635,
+      "normal_contact_sum_n": 0.3144166699814754,
+      "max_axial_tensile_strain": 0.39593418809845193,
+      "max_displacement_mm": 10.737026916298685,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354273978620768,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.24
+    },
+    {
+      "time_s": 3.4,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008839623508387448,
+      "normal_contact_sum_n": 0.31433848469977943,
+      "max_axial_tensile_strain": 0.39490231732654557,
+      "max_displacement_mm": 10.739060882919965,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354273978620768,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.4
+    },
+    {
+      "time_s": 3.45,
+      "phase": "Segundo brazo: aproximar",
+      "state": "RUNNING",
+      "traction_n": 0.008871244715539984,
+      "normal_contact_sum_n": 0.31385386306214635,
+      "max_axial_tensile_strain": 0.3949517991425431,
+      "max_displacement_mm": 10.737207255107187,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354275142773986,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.48
+    },
+    {
+      "time_s": 3.5,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.0089023472124389,
+      "normal_contact_sum_n": 0.313580170405404,
+      "max_axial_tensile_strain": 0.3951103447994071,
+      "max_displacement_mm": 10.734867235255383,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354275142773986,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.48
+    },
+    {
+      "time_s": 3.5500000000000003,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008860866892434134,
+      "normal_contact_sum_n": 0.31349968230198866,
+      "max_axial_tensile_strain": 0.3939886110994788,
+      "max_displacement_mm": 10.735356323047677,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354275142773986,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.44
+    },
+    {
+      "time_s": 3.6,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008869013309719643,
+      "normal_contact_sum_n": 0.3132518547776293,
+      "max_axial_tensile_strain": 0.3935883101034128,
+      "max_displacement_mm": 10.733211132415018,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354275142773986,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.28
+    },
+    {
+      "time_s": 3.65,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008913137009963738,
+      "normal_contact_sum_n": 0.3130145351752423,
+      "max_axial_tensile_strain": 0.3939372707000208,
+      "max_displacement_mm": 10.729597405052388,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354275142773986,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.16
+    },
+    {
+      "time_s": 3.7,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008879516921025643,
+      "normal_contact_sum_n": 0.31277546654210947,
+      "max_axial_tensile_strain": 0.3930387738149361,
+      "max_displacement_mm": 10.729386120772636,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.16
+    },
+    {
+      "time_s": 3.75,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008865452943496093,
+      "normal_contact_sum_n": 0.3125402026911094,
+      "max_axial_tensile_strain": 0.39217748534492713,
+      "max_displacement_mm": 10.72814413292197,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.08
+    },
+    {
+      "time_s": 3.8000000000000003,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008908652036117638,
+      "normal_contact_sum_n": 0.31218130106373254,
+      "max_axial_tensile_strain": 0.39257012866318663,
+      "max_displacement_mm": 10.724614350399976,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.08
+    },
+    {
+      "time_s": 3.85,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008901576728451538,
+      "normal_contact_sum_n": 0.31192877300198896,
+      "max_axial_tensile_strain": 0.39207123680802947,
+      "max_displacement_mm": 10.722585567486401,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.08
+    },
+    {
+      "time_s": 3.9,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008873247975936973,
+      "normal_contact_sum_n": 0.3118936732625599,
+      "max_axial_tensile_strain": 0.39102277016070897,
+      "max_displacement_mm": 10.720930968306034,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.08
+    },
+    {
+      "time_s": 3.95,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.00890611303057716,
+      "normal_contact_sum_n": 0.3117026852760183,
+      "max_axial_tensile_strain": 0.3912300768074828,
+      "max_displacement_mm": 10.717350284936218,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.08
+    },
+    {
+      "time_s": 4.0,
+      "phase": "Segundo brazo: contacto romo",
+      "state": "RUNNING",
+      "traction_n": 0.008915130348233966,
+      "normal_contact_sum_n": 0.31152731527252303,
+      "max_axial_tensile_strain": 0.3911506559362248,
+      "max_displacement_mm": 10.714336514442804,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354276306927204,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 4.05,
+      "phase": "Parada enclavada",
+      "state": "STOPPED",
+      "traction_n": 0.008886453605261645,
+      "normal_contact_sum_n": 0.3111654153970492,
+      "max_axial_tensile_strain": 0.39013786753172486,
+      "max_displacement_mm": 10.712635060091031,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354277471080422,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 4.1,
+      "phase": "Parada enclavada",
+      "state": "STOPPED",
+      "traction_n": 0.008899440121778434,
+      "normal_contact_sum_n": 0.3109306644377825,
+      "max_axial_tensile_strain": 0.3899857451887685,
+      "max_displacement_mm": 10.709544055867898,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354277471080422,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 4.15,
+      "phase": "Parada enclavada",
+      "state": "STOPPED",
+      "traction_n": 0.008923458022675681,
+      "normal_contact_sum_n": 0.31073627796154035,
+      "max_axial_tensile_strain": 0.3901595021911062,
+      "max_displacement_mm": 10.705918735014457,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354277471080422,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 4.2,
+      "phase": "Parada enclavada",
+      "state": "STOPPED",
+      "traction_n": 0.008902265977911005,
+      "normal_contact_sum_n": 0.3106159221596092,
+      "max_axial_tensile_strain": 0.3894059636604368,
+      "max_displacement_mm": 10.703824195157551,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354277471080422,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    },
+    {
+      "time_s": 4.25,
+      "phase": "Parada enclavada",
+      "state": "STOPPED",
+      "traction_n": 0.008894317197952657,
+      "normal_contact_sum_n": 0.3103820641985684,
+      "max_axial_tensile_strain": 0.38889841461385033,
+      "max_displacement_mm": 10.701253906314962,
+      "bilateral_contact": true,
+      "tip_m": [
+        0.010631627403199673,
+        -0.0013354277471080422,
+        0.006455318536609411
+      ],
+      "visible_fraction": 0.04
+    }
+  ],
+  "limits_note": "Engineering test limits only; not safe human tissue thresholds.",
+  "force_note": "Resultant of native rigid contact normal and friction forces on the instrument; no soft-body placeholder force.",
+  "deformation_note": "Maximum positive axial spring extension relative to settled shape; not a tissue damage metric.",
+  "visibility_note": "25 fixed rays against deforming surface triangles and rigid occluders; not image perception.",
+  "controller": "receding-horizon geometric exposure using simulator-state feedback",
+  "adaptive_source_sha256": "ebbb5a1c5c7b00fad3d16d72a132583c3a1cd17009135f65c06732bcb6bb1701",
+  "scenario": {
+    "yaw_deg": 22.58256901554408,
+    "translate_x_m": -0.0009960208280323673,
+    "translate_y_m": -0.00014697107493606264,
+    "target_along_m": 0.0014228371256511736,
+    "target_across_m": -0.0001670624716679683,
+    "protected_side": 1,
+    "camera_offset_x_m": -0.006257914328444853,
+    "camera_offset_y_m": -0.002211847240551004
+  },
+  "actions": [
+    {
+      "delta_m": [
+        0.000731330565997314,
+        -0.0018614928426502338,
+        0.0015
+      ],
+      "predicted_visible_fraction": 1.0,
+      "predicted_axial_strain": 0.46468447874112595,
+      "step": 1650,
+      "visible_before": 0.0,
+      "start_tip_m": [
+        0.008970307186245918,
+        0.004413966555148363,
+        0.001955323154106736
+      ],
+      "goal_tip_m": [
+        0.009701637752243232,
+        0.0025524737124981295,
+        0.003455323154106736
+      ],
+      "visible_after": 0.04,
+      "traction_after_n": 0.004082934771420732,
+      "strain_after": 0.49072693109880117
+    },
+    {
+      "delta_m": [
+        0.000532521575283888,
+        -0.001927802057229208,
+        0.0015
+      ],
+      "predicted_visible_fraction": 1.0,
+      "predicted_axial_strain": 0.5922892794038888,
+      "step": 2010,
+      "visible_before": 0.04,
+      "start_tip_m": [
+        0.009701637551188469,
+        0.002552479039877653,
+        0.0034553196746855974
+      ],
+      "goal_tip_m": [
+        0.010234159126472357,
+        0.000624676982648445,
+        0.004955319674685597
+      ],
+      "visible_after": 0.6,
+      "traction_after_n": 0.006945974871320481,
+      "strain_after": 0.4948518931936321
+    },
+    {
+      "delta_m": [
+        0.0003974678806818627,
+        -0.001960106957241433,
+        0.0015
+      ],
+      "predicted_visible_fraction": 1.0,
+      "predicted_axial_strain": 0.5836673354925022,
+      "step": 2370,
+      "visible_before": 0.6,
+      "start_tip_m": [
+        0.010234159417450428,
+        0.000624678679741919,
+        0.004955318756401539
+      ],
+      "goal_tip_m": [
+        0.01063162729813229,
+        -0.0013354282774995139,
+        0.0064553187564015384
+      ],
+      "visible_after": 1.0,
+      "traction_after_n": 0.008709693959325812,
+      "strain_after": 0.3939281277374278
+    }
+  ],
+  "fixed_retraction_destination": false,
+  "policy_note": "Uses simulated geometry and forces, not camera anatomy recognition or a trained surgical policy.",
+  "exposure_task_success": false,
+  "bimanual_source_sha256": "a61af783645a24322e13b6a29fb24a051deac2775b5acfd9e14df1e5b14bf2bd",
+  "active_psm_arms": 2,
+  "working_tool": "second unchanged PSM gripper, closed jaws as blunt contact surrogate",
+  "work_surface": "spring-supported rigid patch, not anatomical mesoappendix",
+  "work_complete": false,
+  "work_events": [],
+  "work_samples": [
+    {
+      "step": 2950,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.011969641782343388,
+        0.007982095703482628,
+        0.03194060176610947
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3000,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.011545554734766483,
+        0.00773132499307394,
+        0.03111455962061882
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3050,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.010683349333703518,
+        0.00721774622797966,
+        0.0294562466442585
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3100,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.009471823461353779,
+        0.006487914826720953,
+        0.027172105386853218
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3150,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.008001348935067654,
+        0.0055898563005030155,
+        0.024468395859003067
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3200,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.006368368864059448,
+        0.004577676299959421,
+        0.02154894545674324
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3250,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.004678144585341215,
+        0.0035144579596817493,
+        0.018613532185554504
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 1.0,
+      "surrounding_context_visible_fraction": 0.625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3300,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.00304575078189373,
+        0.0024734174367040396,
+        0.015856903046369553
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.44,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3350,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0015953732654452324,
+        0.0015373311471194029,
+        0.013468625955283642
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.24,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3400,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.000457996764453128,
+        0.0007962409290485084,
+        0.01163398940116167
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.4,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3450,
+      "phase": "Segundo brazo: aproximar",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        0.0002324452652828768,
+        0.0003434481914155185,
+        0.010536082088947296
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.48,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3500,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        0.00037109109689481556,
+        0.00024520367151126266,
+        0.010219269432127476
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.48,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3550,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        0.0002365270775044337,
+        0.0002451906620990485,
+        0.009217435494065285
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.44,
+      "surrounding_context_visible_fraction": 0.5625,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3600,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        1.2399455044942442e-05,
+        0.00024520227452740073,
+        0.007595938630402088
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.28,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3650,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0002071661438094452,
+        0.0002451846085023135,
+        0.006058876868337393
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.16,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3700,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0003165456873830408,
+        0.00024516592384316027,
+        0.005310703534632921
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.16,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3750,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.00031811618828214705,
+        0.00024516580742783844,
+        0.005049076396971941
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.08,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3800,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0003181177016813308,
+        0.0002451656328048557,
+        0.0047359950840473175
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.08,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3850,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0003181190986651927,
+        0.0002451655745971948,
+        0.004480054136365652
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.08,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3900,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0003181151405442506,
+        0.0002451658365316689,
+        0.004170813597738743
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.08,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3950,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.0003181210486218333,
+        0.0002451656328048557,
+        0.003900164505466819
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.08,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 4000,
+      "phase": "Segundo brazo: contacto romo",
+      "normal_contact_n": 0,
+      "patch_displacement_mm": 0.0,
+      "tip_m": [
+        -0.00031811455846764147,
+        0.0002451656910125166,
+        0.003610714105889201
+      ],
+      "tissue_exposure_fraction": 1.0,
+      "raw_visible_fraction": 0.04,
+      "surrounding_context_visible_fraction": 0.5,
+      "bilateral_retractor_grasp": true,
+      "state": "RUNNING"
+    }
+  ],
+  "virtual_camera_reframes": [
+    {
+      "step": 3150,
+      "old_eye_m": [
+        -0.005876036695580811,
+        -0.0019666816211693686,
+        0.15
+      ],
+      "new_eye_m": [
+        0.025381877632864043,
+        0.025245165619381636,
+        0.15
+      ],
+      "kind": "virtual viewpoint reframe; no ECM kinematics"
+    },
+    {
+      "step": 3300,
+      "old_eye_m": [
+        0.025381877632864043,
+        0.025245165619381636,
+        0.15
+      ],
+      "new_eye_m": [
+        0.00038187763286404164,
+        0.030245165619381634,
+        0.15
+      ],
+      "kind": "virtual viewpoint reframe; no ECM kinematics"
+    }
+  ],
+  "peak_working_normal_force_n": 0.0,
+  "work_force_limit_n": 0.08,
+  "peak_patch_displacement_mm": 0.0,
+  "working_trajectory_command_steps": 1085,
+  "min_tissue_exposure_during_work": 1.0,
+  "min_raw_visibility_during_work": 0.04,
+  "min_surrounding_context_visibility": 0.5,
+  "visibility_metrics_note": "Tissue exposure excludes the working arm. Raw ROI rays include both tools and may reach zero at contact; surrounding context uses 16 separate rays and must remain >=0.4.",
+  "minimum_observed_interarm_clearance_mm": 0.8746208876425337,
+  "peak_rcm_drift_mm": 0.0,
+  "working_stop_tip_drift_mm": 0.013131648442598402,
+  "working_max_stopped_command_delta": 0.0,
+  "total_tool_attachment_constraints": 0,
+  "scope_note": "Two classic PSMs, fixed virtual camera, simulator state feedback; no cutting, sealing, bleeding, anatomy validation or full Xi.",
+  "coordinated_source_sha256": "1cdf58d9186d3336ee29332c900e1375199f5e65fc97b8aa786c8a9fb9677127",
+  "grip_regulation": true,
+  "grip_compression_target_n": 0.45,
+  "peak_grip_slip_mm": 1.2539847696845687,
+  "peak_grip_torque_nm": 0.0014272565646751229,
+  "min_grip_torque_nm": 0.001,
+  "max_stopped_grip_torque_delta": 0.0,
+  "extra_hold_s": 1.2,
+  "grip_samples": [
+    {
+      "step": 1700,
+      "normal_sum_n": 0.3350134680046227,
+      "torque_limit_nm": 0.001235835337775,
+      "relative_grip_slip_mm": 0.06200029132519255,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 1750,
+      "normal_sum_n": 0.3367658221250587,
+      "torque_limit_nm": 0.0012380312820430143,
+      "relative_grip_slip_mm": 0.552676512255299,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 1800,
+      "normal_sum_n": 0.33704885077016594,
+      "torque_limit_nm": 0.0012431190679119944,
+      "relative_grip_slip_mm": 0.3408871740720513,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 1850,
+      "normal_sum_n": 0.338099247696366,
+      "torque_limit_nm": 0.0012466429603429654,
+      "relative_grip_slip_mm": 0.33587428511785095,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 1900,
+      "normal_sum_n": 0.340595448774009,
+      "torque_limit_nm": 0.0012471801509190738,
+      "relative_grip_slip_mm": 0.3892853127034463,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 1950,
+      "normal_sum_n": 0.3407529223470221,
+      "torque_limit_nm": 0.0012523254463134826,
+      "relative_grip_slip_mm": 0.4949674889723109,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2000,
+      "normal_sum_n": 0.34049823407069457,
+      "torque_limit_nm": 0.0012583024392519764,
+      "relative_grip_slip_mm": 0.6401287298775968,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2050,
+      "normal_sum_n": 0.34043593661082866,
+      "torque_limit_nm": 0.0012639004150612199,
+      "relative_grip_slip_mm": 0.7220969393465112,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2100,
+      "normal_sum_n": 0.33991723118882283,
+      "torque_limit_nm": 0.0012704272866284655,
+      "relative_grip_slip_mm": 0.8279845459750322,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2150,
+      "normal_sum_n": 0.33894950334358764,
+      "torque_limit_nm": 0.0012778918642447738,
+      "relative_grip_slip_mm": 0.9663250876446836,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2200,
+      "normal_sum_n": 0.3292687575598148,
+      "torque_limit_nm": 0.0013029034892285758,
+      "relative_grip_slip_mm": 1.0437838687345342,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2250,
+      "normal_sum_n": 0.32472629860063357,
+      "torque_limit_nm": 0.0013181448918804723,
+      "relative_grip_slip_mm": 1.039231958044736,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2300,
+      "normal_sum_n": 0.31704378307578984,
+      "torque_limit_nm": 0.0013399598551096597,
+      "relative_grip_slip_mm": 1.0677343643244732,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2350,
+      "normal_sum_n": 0.31356163997247644,
+      "torque_limit_nm": 0.0013536849562717987,
+      "relative_grip_slip_mm": 1.0933135782494807,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2400,
+      "normal_sum_n": 0.3140874788088296,
+      "torque_limit_nm": 0.0013594430459244382,
+      "relative_grip_slip_mm": 1.0852837941811033,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2450,
+      "normal_sum_n": 0.3145350632742859,
+      "torque_limit_nm": 0.0013653334080290047,
+      "relative_grip_slip_mm": 1.1028543712506356,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2500,
+      "normal_sum_n": 0.31473525935361585,
+      "torque_limit_nm": 0.0013717031076304093,
+      "relative_grip_slip_mm": 1.1142427100975067,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2550,
+      "normal_sum_n": 0.3146399340245299,
+      "torque_limit_nm": 0.0013786661079272322,
+      "relative_grip_slip_mm": 1.1078071605168114,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2600,
+      "normal_sum_n": 0.3149643676160458,
+      "torque_limit_nm": 0.0013847778733892134,
+      "relative_grip_slip_mm": 1.114709282029211,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2650,
+      "normal_sum_n": 0.3156897149053264,
+      "torque_limit_nm": 0.0013900580694741888,
+      "relative_grip_slip_mm": 1.1285030403615417,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2700,
+      "normal_sum_n": 0.3161838454709424,
+      "torque_limit_nm": 0.0013957704837739486,
+      "relative_grip_slip_mm": 1.1358591546230026,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2750,
+      "normal_sum_n": 0.31697828147060725,
+      "torque_limit_nm": 0.0014008550969664226,
+      "relative_grip_slip_mm": 1.1365360912711058,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2800,
+      "normal_sum_n": 0.31745394170648406,
+      "torque_limit_nm": 0.0014065506228271155,
+      "relative_grip_slip_mm": 1.145696986258161,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2850,
+      "normal_sum_n": 0.31784528797353057,
+      "torque_limit_nm": 0.0014123865616237987,
+      "relative_grip_slip_mm": 1.1547968555049246,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2900,
+      "normal_sum_n": 0.3176964439378533,
+      "torque_limit_nm": 0.0014146071121242934,
+      "relative_grip_slip_mm": 1.1554195982177116,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 2950,
+      "normal_sum_n": 0.3175932985310981,
+      "torque_limit_nm": 0.0014148134029378038,
+      "relative_grip_slip_mm": 1.1611992127927901,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3000,
+      "normal_sum_n": 0.31688038435499066,
+      "torque_limit_nm": 0.0014162392312900187,
+      "relative_grip_slip_mm": 1.1703747159983346,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3050,
+      "normal_sum_n": 0.3165060997964345,
+      "torque_limit_nm": 0.001416987800407131,
+      "relative_grip_slip_mm": 1.1720809049575365,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3100,
+      "normal_sum_n": 0.3161250263706979,
+      "torque_limit_nm": 0.0014177499472586043,
+      "relative_grip_slip_mm": 1.1752520194222809,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3150,
+      "normal_sum_n": 0.31578302963094834,
+      "torque_limit_nm": 0.0014184339407381033,
+      "relative_grip_slip_mm": 1.1832847645919073,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3200,
+      "normal_sum_n": 0.31561678782358354,
+      "torque_limit_nm": 0.001418766424352833,
+      "relative_grip_slip_mm": 1.1864647234817873,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3250,
+      "normal_sum_n": 0.31507430395076413,
+      "torque_limit_nm": 0.0014198513920984717,
+      "relative_grip_slip_mm": 1.1881340374155116,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3300,
+      "normal_sum_n": 0.314746615082092,
+      "torque_limit_nm": 0.001420506769835816,
+      "relative_grip_slip_mm": 1.1946723184162789,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3350,
+      "normal_sum_n": 0.3144166699814754,
+      "torque_limit_nm": 0.0014211666600370493,
+      "relative_grip_slip_mm": 1.1992230799450794,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3400,
+      "normal_sum_n": 0.31433848469977943,
+      "torque_limit_nm": 0.0014213230306004412,
+      "relative_grip_slip_mm": 1.2003177171638786,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3450,
+      "normal_sum_n": 0.31385386306214635,
+      "torque_limit_nm": 0.0014222922738757072,
+      "relative_grip_slip_mm": 1.2052727649080375,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3500,
+      "normal_sum_n": 0.313580170405404,
+      "torque_limit_nm": 0.0014228396591891921,
+      "relative_grip_slip_mm": 1.2104744162803973,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3550,
+      "normal_sum_n": 0.31349968230198866,
+      "torque_limit_nm": 0.0014230006353960227,
+      "relative_grip_slip_mm": 1.2116544093540738,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3600,
+      "normal_sum_n": 0.3132518547776293,
+      "torque_limit_nm": 0.0014234962904447414,
+      "relative_grip_slip_mm": 1.2150701702090168,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3650,
+      "normal_sum_n": 0.3130145351752423,
+      "torque_limit_nm": 0.0014239709296495155,
+      "relative_grip_slip_mm": 1.22029492555299,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3700,
+      "normal_sum_n": 0.31277546654210947,
+      "torque_limit_nm": 0.001424449066915781,
+      "relative_grip_slip_mm": 1.2221733130778838,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3750,
+      "normal_sum_n": 0.3125402026911094,
+      "torque_limit_nm": 0.0014249195946177812,
+      "relative_grip_slip_mm": 1.224559098517264,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3800,
+      "normal_sum_n": 0.31218130106373254,
+      "torque_limit_nm": 0.0014256373978725348,
+      "relative_grip_slip_mm": 1.2294528612922229,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3850,
+      "normal_sum_n": 0.31192877300198896,
+      "torque_limit_nm": 0.001426142453996022,
+      "relative_grip_slip_mm": 1.2321313062183779,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3900,
+      "normal_sum_n": 0.3118936732625599,
+      "torque_limit_nm": 0.0014262126534748802,
+      "relative_grip_slip_mm": 1.2337326917635942,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 3950,
+      "normal_sum_n": 0.3117026852760183,
+      "torque_limit_nm": 0.0014265946294479634,
+      "relative_grip_slip_mm": 1.2377175353281475,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 4000,
+      "normal_sum_n": 0.31152731527252303,
+      "torque_limit_nm": 0.0014269453694549538,
+      "relative_grip_slip_mm": 1.2410682008862013,
+      "bilateral": true,
+      "state": "RUNNING"
+    },
+    {
+      "step": 4050,
+      "normal_sum_n": 0.3111654153970492,
+      "torque_limit_nm": 0.001427060603977014,
+      "relative_grip_slip_mm": 1.242456502128506,
+      "bilateral": true,
+      "state": "STOPPED"
+    },
+    {
+      "step": 4100,
+      "normal_sum_n": 0.3109306644377825,
+      "torque_limit_nm": 0.001427060603977014,
+      "relative_grip_slip_mm": 1.2454871318951874,
+      "bilateral": true,
+      "state": "STOPPED"
+    },
+    {
+      "step": 4150,
+      "normal_sum_n": 0.31073627796154035,
+      "torque_limit_nm": 0.001427060603977014,
+      "relative_grip_slip_mm": 1.2491290749775121,
+      "bilateral": true,
+      "state": "STOPPED"
+    },
+    {
+      "step": 4200,
+      "normal_sum_n": 0.3106159221596092,
+      "torque_limit_nm": 0.001427060603977014,
+      "relative_grip_slip_mm": 1.2507457740435575,
+      "bilateral": true,
+      "state": "STOPPED"
+    },
+    {
+      "step": 4250,
+      "normal_sum_n": 0.3103820641985684,
+      "torque_limit_nm": 0.001427060603977014,
+      "relative_grip_slip_mm": 1.2529560330915275,
+      "bilateral": true,
+      "state": "STOPPED"
+    }
+  ],
+  "angular_contact_radius_m": 0.0008,
+  "planned_source_sha256": "7656ade4c64bfef6ad3139999012d425cde9720a51160f7fbbad5dbfea49c577",
+  "working_path_plans": [
+    {
+      "step": 2930,
+      "phase": "Segundo brazo: aproximar",
+      "requested_tip_m": [
+        0.00038187763286404164,
+        0.00024516561938163516,
+        0.0103
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          0.00038187763286404164,
+          0.00024516561938163516,
+          0.0103
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3480,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.0053
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.0053
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3700,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.0051
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.0051
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3735,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.004900000000000001
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.004900000000000001
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3770,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.004700000000000001
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.004700000000000001
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3805,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.004500000000000001
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.004500000000000001
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3840,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.004300000000000002
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.004300000000000002
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3875,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.004100000000000002
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.004100000000000002
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3910,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.003900000000000002
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.003900000000000002
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3945,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.003700000000000002
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.003700000000000002
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 3980,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.003500000000000002
+      ],
+      "rejected_paths": 0,
+      "waypoints_m": [
+        [
+          -0.00031812236713595835,
+          0.00024516561938163516,
+          0.003500000000000002
+        ]
+      ],
+      "outcome": "planned"
+    },
+    {
+      "step": 4015,
+      "phase": "Segundo brazo: contacto romo",
+      "requested_tip_m": [
+        -0.00031812236713595835,
+        0.00024516561938163516,
+        0.0033000000000000017
+      ],
+      "rejected_paths": 1,
+      "waypoints_m": [],
+      "outcome": "no_clear_sampled_path"
+    }
+  ],
+  "planning_note": "31 motor-space samples per segment against frozen scene copies; live contact/force guards remain active, not a continuous collision guarantee."
+}
