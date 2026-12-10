@@ -2,6 +2,14 @@
 
 Actualizado: 10 de diciembre de 2026, Europe/Madrid.
 
+## Ampliación en curso: acceso y corte adaptativos
+
+Se está evaluando una nueva versión en `src/adaptive_access.py` y `src/tracking_division.py`, con GUI `src/operative_ui.py`. El acceso de −18 grados ya completó los dos contactos y 2,5 s adicionales; una prueba integrada de ese caso completó también corte y elevación. Nominal y obstáculo invertido tienen pruebas de desarrollo completas. La matriz final con casos nuevos y controles aún no se ha cerrado; no atribuir los ensayos de desarrollo a una validación independiente.
+
+Cambios: búsqueda de orientación de muñeca, rutas laterales, contacto medido y cámara oblicua; seguimiento de la sección y de los puentes que quedan unidos tras un corte parcial; visibilidad específica de las superficies de corte. Se mantienen los márgenes de planificación y los límites de fuerza, deformación y radio. Los 1,5 mm se comprueban respecto al objetivo material local observado; tras un corte parcial ese objetivo ya no es el promedio de los dos extremos separados. Los ensayos se guardan en `results/access-v2/` y `results/tracking-v2/`; la matriz congelada estará en `results/operative-v2/`.
+
+Lo que sigue describe la versión entregada anterior y sus límites, que se conserva como referencia.
+
 ## Situación actual
 
 Hay dos PSM clásicos del dVRK, un fantoma híbrido masa-muelles, una cámara virtual y una primera división mecánica del propio tubo. La escena predeterminada abre la interfaz `src/interactive_division.py`: A autoriza movimientos; K autoriza división; P/R pausa y reanudación; S parada bloqueada de ambos brazos; C/O cámara y vista general. `iniciar.ps1 -Demo` autoriza una demostración y `-Rapido` la ejecuta sin ventana.
