@@ -48,8 +48,25 @@ Objetivo siguiente: sujetar un apéndice sintético deformable y moverlo hasta e
 - [ ] Evaluar otro motor de deformación si aporta contacto y rendimiento adecuados; SOFA/LapGym no se ha instalado.
 - [ ] Desarrollar recuperación y liberación supervisadas tras una parada.
 
-Hay un fantoma híbrido deformable y un PSM activo. La anatomía, las propiedades materiales y el contacto no están validados clínicamente. La configuración de referencia Xi tiene cuatro funciones documentadas; faltan los otros brazos operativos, cámara ECM, puertos y herramientas específicas.
+Hay un fantoma híbrido deformable y una referencia de un brazo conservada. La escena bimanual amplía el banco con dos PSM activos y un parche elástico separado. La anatomía, las propiedades materiales y el contacto no están validados clínicamente. Faltan cámara ECM, tercer instrumento, puertos funcionales y herramientas específicas de la referencia Xi.
+
+## Hito 4b: coordinación de dos instrumentos
+
+- [x] Cargar un segundo PSM real del modelo abierto, con motores y centro remoto separado.
+- [x] Mantener agarre y exposición mientras el segundo instrumento contacta un parche de ensayo y se retira.
+- [x] Medir fuerzas del segundo instrumento, desplazamiento del parche y deriva de los centros remotos.
+- [x] Incorporar guardas de contacto y separación entre brazos y parada conjunta.
+- [x] Separar exposición del tejido, visibilidad con herramientas y contexto; seleccionar vistas virtuales ante oclusión.
+- [x] Añadir renderizado de una pareja estéreo y controles de operador bimanuales.
+- [x] Cerrar tres regresiones, dos casos nuevos y siete controles con huellas verificadas: 4/5 tareas y 7/7 controles; un caso nuevo falló por pérdida de agarre.
+- [x] Guardar animación, pareja estéreo, gráficas e informes finales; comprobar la parada por teclado de ambos brazos.
+- [ ] Verificar la subida de esta versión a GitHub.
+- [ ] Investigar el fallo de agarre mantenido del caso nuevo −18 grados y validar con otros casos tras cualquier corrección.
+- [ ] Sustituir el parche separado por anatomía deformable mecánicamente conectada y validada.
+- [ ] Modelar herramientas apropiadas y trócares funcionales con pared abdominal y restricciones de acceso.
+
+Especificación: [BIMANUAL.md](BIMANUAL.md). No se implementan corte ni energía como efectos visuales que aparenten una intervención real.
 
 ## Hito 5: percepción o aprendizaje
 
-Añadir cámara, reconocimiento de estructuras e incertidumbre después de disponer del ensayo anatómico. Revisar Appendix300 y sus anotaciones; no contiene por sí mismo una política de control del dVRK. Después, valorar dos instrumentos y un supervisor de subtareas. Comparar cualquier método de aprendizaje con el controlador programado y métricas fijadas. Las tareas de separación de tejido, cierre y control de sangrado necesitan modelos y validaciones propios.
+Añadir reconocimiento de estructuras e incertidumbre desde la cámara, conservando el ensayo bimanual como referencia de control. Revisar Appendix300 y sus anotaciones; no contiene por sí mismo una política del dVRK. Sustituir selección de vista virtual por un ECM con trayecto válido. Comparar cualquier aprendizaje con el controlador programado y métricas fijadas. Separación de tejido, cierre y control de sangrado necesitan modelos y validaciones propios.

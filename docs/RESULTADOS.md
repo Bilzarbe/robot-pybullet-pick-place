@@ -2,7 +2,17 @@
 
 9 de diciembre de 2026. Equipo: Intel Core i5-8265U, 8 GB de RAM, Intel UHD 620, Windows 11 Pro. Python 3.11.15, PyBullet 3.2.7 y Pillow 11.3.0.
 
-## Exposición del fantoma deformable
+## Coordinación de dos instrumentos
+
+**4/5 tareas completadas; 7/7 controles correctos.** Tres geometrías de regresión pasaron y de dos nuevas pasó una. El caso nuevo −18 grados perdió el agarre durante el trabajo, antes del primer contacto: ambos brazos se detuvieron con consignas constantes. Ese caso sigue siendo una tarea fallida. El resumen mantiene `all_passed: false`, con integridad de informes verificada.
+
+En los cuatro éxitos el primer PSM mantuvo agarre y exposición y el segundo realizó dos contactos romos con al menos 70 pasos de contacto por punto y se retiró. Fuerza normal máxima del segundo instrumento: aproximadamente 0,00135 N; desplazamiento del parche: 0,090 mm. Exposición mínima sin oclusión del segundo instrumento: 100 %; contexto mínimo: 50–56,25 %. La visibilidad directa del punto de contacto llegó a cero por la herramienta, por lo que la exposición no equivale a visión directa. Se seleccionó otro encuadre virtual cuando fue necesario, sin simular un ECM.
+
+Los siete controles comprueban orden de parada, falta de agarre, límite de fuerza, región protegida, contacto entre brazos, fuera de dominio y falta de autorización. Las derivas tras parar fueron inferiores a 0,5 mm y no hubo cambios de consignas. El control de contacto entre brazos llegó a contacto antes de parar: no demuestra evitación garantizada. La prueba GUI adicional con P/R/S pasó; la deriva de la segunda punta tras S fue aproximadamente 0,018 mm.
+
+El parche elástico es un banco separado mecánicamente del tubo, no mesoapéndice. Las pinzas cerradas representan contacto romo, sin corte, energía ni anatomía calibrada. Los ensayos físicos usan la fuente conservada; el único cambio posterior es la conversión del búfer estéreo, verificada como diferencia exacta. La demostración completa con grabación pasó con la fuente actual. Condiciones, fuentes y resultados: [BIMANUAL.md](BIMANUAL.md), [resumen](../results/bimanual/summary.json), [animación](../results/bimanual/demo.gif), [estéreo en contacto](../results/bimanual/demo-contact-stereo.png) y [gráficas](../results/bimanual/measurements.png).
+
+## Exposición del fantoma deformable: referencia anterior de un brazo
 
 El fantoma híbrido masa-muelles incorpora un núcleo distal macizo de agarre. La referencia programada superó 11/11 comprobaciones de exposición y supervisión, registradas en [results/appendix/summary.json](../results/appendix/summary.json). El controlador con realimentación superó 9/9: seis exposiciones geométricas y tres controles de parada o abstención, en [results/appendix-adaptive/summary.json](../results/appendix-adaptive/summary.json).
 
@@ -10,7 +20,7 @@ Las seis exposiciones mantuvieron 96–100 % de visibilidad según los 25 rayos 
 
 Se verificó la tecla S mediante entrada en la ventana nativa de la interfaz soportada: `operator_stop`, sin nuevas consignas y desplazamiento residual de la punta de 0,187 mm aproximadamente. El [informe GUI](../results/appendix-adaptive/operator-keyboard-gui.json) registra esa prueba por separado de las paradas inyectadas por guion.
 
-[Animación actual](../results/appendix-adaptive/demo.gif), [gráfica de medidas](../results/appendix-adaptive/measurements.png) y [definiciones, condiciones y límites](APENDICE_SINTETICO.md). La cámara utiliza geometría exacta del simulador y solo hay un PSM activo. Estos resultados no evalúan percepción anatómica, tejido humano ni una operación completa.
+[Animación de un brazo](../results/appendix-adaptive/demo.gif), [gráfica de medidas](../results/appendix-adaptive/measurements.png) y [definiciones, condiciones y límites](APENDICE_SINTETICO.md). En esta referencia anterior hay un PSM y geometría exacta del simulador. Estos resultados no evalúan percepción anatómica, tejido humano ni una operación completa.
 
 ## Mejora de precisión v2
 

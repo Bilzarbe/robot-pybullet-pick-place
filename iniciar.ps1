@@ -1,9 +1,15 @@
-param([switch]$Rapido, [switch]$Demo, [ValidateSet('apendice','precision')][string]$Escena = 'apendice')
+param([switch]$Rapido, [switch]$Demo, [ValidateSet('bimanual','apendice','precision')][string]$Escena = 'bimanual')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonProyecto = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $pythonProyecto)) { throw 'Falta el entorno. Consulta README.md.' }
-if ($Escena -eq 'apendice') {
+if ($Escena -eq 'bimanual') {
+    if ($Rapido) { $argumentosEscena = @('src\bimanual_exposure.py', '--auto-authorize') }
+    else { $argumentosEscena = @('src\interactive_bimanual.py') }
+    $argumentosEscena += @('--output', 'results\bimanual\manual.json')
+    if ($Demo -and -not $Rapido) { $argumentosEscena += '--auto-authorize' }
+    & $pythonProyecto @argumentosEscena
+} elseif ($Escena -eq 'apendice') {
     if ($Rapido) { $argumentosEscena = @('src\adaptive_exposure.py', '--auto-authorize') }
     else { $argumentosEscena = @('src\interactive_exposure.py') }
     $argumentosEscena += @('--output', 'results\appendix-adaptive\manual.json')

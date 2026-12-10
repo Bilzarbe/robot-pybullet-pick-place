@@ -1,24 +1,26 @@
-# dVRK: exposición adaptable de un fantoma sintético
+# dVRK: exposición y contacto con dos instrumentos
 
-Laboratorio de investigación con un PSM clásico del da Vinci Research Kit, cámara virtual y cuerpo tubular deformable masa-muelles. El instrumento sujeta un núcleo distal macizo y expone una región objetivo. Se miden fuerzas de contacto, extensión y visibilidad, con autorización, pausa y parada. El controlador replantea acciones cortas según el estado del simulador.
+Laboratorio de investigación con dos PSM clásicos del da Vinci Research Kit, cámara virtual y cuerpo tubular deformable masa-muelles. El primero sujeta un núcleo distal macizo y expone la región; el segundo hace dos contactos romos medidos sobre un parche de ensayo con soporte elástico y se retira. Se vigilan fuerza, deformación, oclusión, colisiones y agarre, con autorización, pausa y parada de ambos brazos. El controlador usa el estado del simulador y cambia el encuadre virtual cuando falta contexto visual.
 
-La referencia de plataforma Xi contempla cuatro funciones, pero la escena actual tiene **un PSM activo y una cámara virtual**. El agarre híbrido y las propiedades del material son aproximaciones sin validación clínica. Véanse [el fantoma](docs/APENDICE_SINTETICO.md) y [la configuración y generalización](docs/GENERALIZACION_Y_PLATAFORMA.md).
+La referencia Xi contempla cuatro funciones; aquí hay **dos PSM activos y una cámara virtual sin brazo ECM**. El parche está separado mecánicamente del tubo: no representa mesoapéndice ni disección. El agarre híbrido y los materiales son aproximaciones sin validación clínica. Véanse [el ensayo bimanual](docs/BIMANUAL.md), [el fantoma](docs/APENDICE_SINTETICO.md) y [la configuración](docs/GENERALIZACION_Y_PLATAFORMA.md).
 
 ## Ver la escena actual
 
-![Exposición adaptable del fantoma](results/appendix-adaptive/demo.gif)
+![Dos PSM: exposición y contacto](results/bimanual/demo.gif)
 
-[Animación actual](results/appendix-adaptive/demo.gif), [imagen final](results/appendix-adaptive/demo.png) y [gráfica de medidas](results/appendix-adaptive/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo en este portátil es más lento que tiempo real.
+[Animación bimanual](results/bimanual/demo.gif), [vista estéreo durante el contacto](results/bimanual/demo-contact-stereo.png) y [gráfica de medidas](results/bimanual/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo en este portátil es más lento que tiempo real. La pareja estéreo es renderizada, sin estimador de profundidad ni cámara física.
 
 Para abrir la ventana con controles de operador:
 
 ```powershell
-.\.venv\Scripts\python.exe src\interactive_exposure.py
+.\.venv\Scripts\python.exe src\interactive_bimanual.py
 ```
 
-Con la ventana enfocada: **A** autoriza, **P** pausa, **R** continúa una pausa y **S** ordena una parada bloqueada. `iniciar.ps1` abre esta interfaz; `-Demo` autoriza una demostración automática y `-Rapido` ejecuta sin ventana. `-Escena precision` conserva la prueba anterior del cubo.
+Con la ventana enfocada: **A** autoriza, **P** pausa, **R** continúa una pausa y **S** ordena una parada bloqueada de ambos brazos. `iniciar.ps1` abre esta interfaz; `-Demo` autoriza una demostración automática y `-Rapido` ejecuta sin ventana. `-Escena apendice` conserva la exposición con un brazo y `-Escena precision` la prueba del cubo. Condiciones y pruebas bimanuales: [BIMANUAL.md](docs/BIMANUAL.md).
 
-La referencia programada pasó **11/11 comprobaciones**. La suite adaptable pasó **9/9**: seis exposiciones geométricas y tres controles de parada o abstención. En las seis exposiciones mantuvo un **96–100 % de visibilidad geométrica**, con entre tres y nueve acciones. Dos geometrías se añadieron después de corregir las anteriores. Son pruebas finitas de un fantoma con estado conocido, no evidencia de autonomía quirúrgica general. [Resumen verificable](results/appendix-adaptive/summary.json).
+La referencia anterior de un brazo pasó **11/11 comprobaciones** y su suite adaptable **9/9**: seis exposiciones y tres controles. Mantuvo un **96–100 % de visibilidad geométrica**, con entre tres y nueve acciones. Se conserva como regresión: [resumen](results/appendix-adaptive/summary.json) y [animación de un brazo](results/appendix-adaptive/demo.gif). Las suites bimanuales se registran por separado y distinguen exposición del tejido, visibilidad directa con herramientas y contexto; la herramienta puede ocultar el punto de contacto. Son pruebas finitas con estado conocido, sin evidencia de autonomía quirúrgica general.
+
+**Evaluación bimanual: 4/5 tareas completadas y 7/7 controles correctos.** Pasaron tres regresiones y uno de dos casos nuevos. El otro perdió el agarre y detuvo ambos instrumentos antes del primer contacto; sigue contando como tarea fallida. Los cuatro éxitos hicieron dos contactos y retirada. No se afirma adaptación universal. [Resultados y procedencia](docs/BIMANUAL.md).
 
 ## Regresión de precisión anterior
 
@@ -28,7 +30,7 @@ La mejora de contacto v2 ha pasado **100/100 casos nuevos y 20/20 regresiones co
 
 **Para retomar el trabajo:** leer [Estado del proyecto](docs/ESTADO.md), [Plan](docs/PLAN.md), [Decisiones](docs/DECISIONES.md) y [Diario](docs/DIARIO.md). Las instrucciones para futuros agentes están en [AGENTS.md](AGENTS.md).
 
-El objetivo de investigación es una apendicectomía robótica. Ya existe la exposición supervisada del fantoma; siguen pendientes el agarre blando validado, la percepción anatómica y la coordinación de más instrumentos: [ruta de desarrollo](docs/RUTA_APENDICECTOMIA.md).
+El objetivo de investigación es una apendicectomía robótica. Ya existe una primera coordinación de dos instrumentos en un banco sintético; siguen pendientes el agarre blando validado, la anatomía conectada mecánicamente, herramientas apropiadas y la percepción endoscópica: [ruta](docs/RUTA_APENDICECTOMIA.md).
 
 ## Ver la simulación de precisión anterior
 

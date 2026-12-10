@@ -1,0 +1,45 @@
+{
+  "measured_at_utc": "2026-12-09T21:31:14.505323+00:00",
+  "group": "heldout",
+  "expected_cases": 2,
+  "completed": true,
+  "all_passed": false,
+  "cases": {
+    "new-positive": {
+      "success": true,
+      "state": "COMPLETED",
+      "stop_reason": null,
+      "work_complete": true,
+      "peak_working_normal_force_n": 0.0013499997644222134,
+      "peak_patch_displacement_mm": 0.08999998464970371,
+      "peak_rcm_drift_mm": 0.0,
+      "min_tissue_exposure_during_work": 1.0,
+      "min_raw_visibility_during_work": 0.0,
+      "min_surrounding_context_visibility": 0.5,
+      "working_stop_tip_drift_mm": 0.0,
+      "wall_seconds": 89.03971150000143,
+      "passed": true,
+      "group": "heldout",
+      "report": "new-positive.json"
+    },
+    "new-negative": {
+      "success": false,
+      "state": "STOPPED",
+      "stop_reason": "bimanual_grasp_lost",
+      "work_complete": false,
+      "peak_working_normal_force_n": 0.0,
+      "peak_patch_displacement_mm": 0.0,
+      "peak_rcm_drift_mm": 0.0,
+      "min_tissue_exposure_during_work": 1.0,
+      "min_raw_visibility_during_work": 0.2,
+      "min_surrounding_context_visibility": 0.5,
+      "working_stop_tip_drift_mm": 0.012625707322005648,
+      "wall_seconds": 96.32475810000324,
+      "passed": false,
+      "group": "heldout",
+      "report": "new-negative.json"
+    }
+  },
+  "source_sha256": "7c5da1ff384b153833bd2aaf615575c48a590a4f6223f4161e72d7e7c8c74bc4",
+  "scope": "Two classic PSMs; separate compliant work patch, not an appendectomy or anatomical mesoappendix."
+}

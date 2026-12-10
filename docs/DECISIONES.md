@@ -57,3 +57,17 @@ Las cuatro geometrías utilizadas para esa corrección se consideran regresión.
 Los atajos internos de Bullet interceptaban la tecla S. La interfaz soportada los desactiva y se comprobó la parada mediante entrada de teclado en la ventana nativa. El cierre de ventana se distingue de la parada bloqueada. El arranque predeterminado abre esta interfaz y espera autorización con A.
 
 Se documentó Xi como referencia de cuatro funciones, pero el modelo mecánico activo sigue siendo un PSM clásico. No se dibujan brazos inactivos para dar una falsa impresión de coordinación; cámara ECM, otros instrumentos, puertos y anatomía validada quedan como trabajo explícito.
+
+## 2026-12-09: dos instrumentos y contacto romo medido
+
+Se cargó un segundo PSM completo, con base opuesta y centro remoto separado 35 mm lateralmente. El primero mantiene el agarre por fricción mientras el segundo contacta dos puntos de una superficie con soporte elástico y se retira. No se fijan objetos a herramientas. Se utiliza la pinza existente cerrada como sustituto romo, sin presentarla como disector bipolar ni simular corte o energía mediante un efecto visual.
+
+El parche de ensayo se mantiene mecánicamente separado del tubo, con exclusiones de contacto constantes respecto a sus partículas, núcleo y primer instrumento. Es una limitación explícita: permite validar coordinación, aproximación, contacto y supervisión, sin afirmar carga compartida entre estructuras anatómicas. Sustituirlo por anatomía deformable conectada requiere otra validación.
+
+## 2026-12-09: actualizaciones físicas y vigilancia de oclusión
+
+El primer parche interfería con el agarre y una segunda versión perdía su soporte durante intervalos de asentamiento que llamaban directamente al paso del controlador padre. Se trasladó la actualización del segundo motor y las fuerzas de soporte al gancho de muelles invocado en todos los pasos físicos. Se conservan los informes de desarrollo; no se alteraron las tolerancias para contarlos como éxitos.
+
+La visibilidad del objetivo puede llegar a cero cuando el instrumento lo toca. Se registran por separado exposición sin la oclusión del segundo instrumento, visibilidad directa con ambas herramientas y contexto alrededor del contacto. La primera vigilancia de contexto detuvo el nominal; se añadió selección explícita de vistas virtuales, manteniendo el umbral de continuidad del 40 %. Esto no modela un ECM ni valida el trayecto de un endoscopio.
+
+Las guardas de proximidad/contacto no son un planificador global que garantice ausencia de colisiones. La inyección deliberada de trayectoria hacia el otro brazo prueba una parada reactiva; una detección tras contacto no debe describirse como prevención de ese contacto.

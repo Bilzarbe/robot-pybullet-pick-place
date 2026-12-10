@@ -83,4 +83,4 @@ Suites de referencia y adaptación:
 
 El tejido se calcula en CPU. El ensayo piloto de referencia necesitó alrededor de 89 segundos reales para 3,95 segundos simulados; los tiempos varían con la carga del portátil. Las animaciones se reproducen con el tiempo simulado, por lo que su fluidez no demuestra ejecución en tiempo real.
 
-Queda sustituir el núcleo macizo por un contacto blando validado, calibrar el material, aumentar la resolución y comprobar la sensibilidad numérica. La cámara aporta geometría exacta; faltan percepción desde imagen e incertidumbre. Solo hay un PSM activo. Las cuatro funciones de una configuración da Vinci Xi están documentadas como referencia, no implementadas íntegramente.
+Queda sustituir el núcleo macizo por un contacto blando validado, calibrar el material, aumentar la resolución y comprobar la sensibilidad numérica. La cámara aporta geometría exacta; faltan percepción desde imagen e incertidumbre. La referencia descrita aquí conserva un PSM; la nueva [escena bimanual](BIMANUAL.md) añade otro PSM y un parche elástico separado para contacto romo. Las cuatro funciones Xi siguen sin estar implementadas íntegramente.

@@ -10,7 +10,15 @@ La motivación a largo plazo es investigar automatización quirúrgica. La fase 
 
 ## Situación actual
 
-**Exposición de un fantoma deformable con realimentación verificada.** El cuerpo tubular usa masas y muelles y un núcleo distal macizo de agarre; no es tejido humano ni un modelo anatómico validado. La referencia programada pasó 11/11 comprobaciones. La suite adaptable pasó 9/9: seis exposiciones (cuatro casos de ajuste/regresión y dos nuevos) y tres controles de parada o abstención. La visibilidad mínima durante el mantenimiento fue del 96–100 % según los 25 rayos del ensayo. Los seis casos necesitaron entre tres y nueve acciones.
+**Escena bimanual implementada y evaluada: 4/5 tareas completadas, 7/7 controles correctos.** Dos PSM activos: uno mantiene el agarre y otro contacta dos puntos de un parche con soporte elástico separado del tubo y se retira. Pasaron los tres casos de regresión y uno de los dos nuevos. En el caso nuevo −18 grados se perdió el agarre antes del primer contacto: ambos brazos se detuvieron, pero la tarea cuenta como fallida. No ajustar a ese caso y seguir llamándolo independiente.
+
+Hay guardas de colisión, contacto, agarre y exposición; encuadre virtual ante oclusión y pareja de renders estéreo sin ECM. Los cuatro éxitos mantuvieron 100 % de exposición según la métrica que excluye la oclusión del segundo instrumento; la visibilidad directa llegó a cero durante el contacto. El contexto mínimo fue 50–56,25 %. La fuerza normal máxima de trabajo fue aproximadamente 0,00135 N y el desplazamiento del parche 0,090 mm. El parche no representa mesoapéndice ni está unido mecánicamente al tubo. Detalles: [BIMANUAL.md](BIMANUAL.md).
+
+La ventana nativa registró P, R y S: pausa, reanudación y parada durante el trabajo, consignas de ambos sin cambios y 0,018 mm de deriva aproximada de la segunda punta. Los siete controles pasaron, pero una trayectoria de prueba alcanzó contacto entre brazos antes de la parada: no hay evitación garantizada. Las doce pruebas usan una fuente conservada; después solo se corrigió el búfer del render estéreo. El verificador compara esa diferencia exacta y la demostración completa prueba la fuente actual. La integridad está verificada y `all_passed` sigue siendo falso por la tarea fallida. Subida pendiente de cierre.
+
+Medios bimanuales: [animación](../results/bimanual/demo.gif), [contacto estéreo](../results/bimanual/demo-contact-stereo.png) y [gráficas](../results/bimanual/measurements.png). [Resumen con procedencia](../results/bimanual/summary.json). No hay procesos de simulación ni ventanas del proyecto pendientes.
+
+**Referencia anterior de un brazo conservada.** El cuerpo tubular usa masas y muelles y un núcleo distal macizo de agarre; no es tejido humano ni un modelo anatómico validado. La referencia programada pasó 11/11 comprobaciones. La suite adaptable pasó 9/9: seis exposiciones (cuatro casos de ajuste/regresión y dos nuevos) y tres controles de parada o abstención. La visibilidad mínima durante el mantenimiento fue del 96–100 % según los 25 rayos del ensayo. Los seis casos necesitaron entre tres y nueve acciones.
 
 La parada S de la interfaz corregida se ha probado mediante teclado en la ventana nativa: `operator_stop`, consignas sin cambios y desplazamiento residual aproximado de 0,187 mm. La interfaz desactiva los atajos internos de PyBullet. Archivo: `results/appendix-adaptive/operator-keyboard-gui.json`.
 
@@ -18,7 +26,7 @@ Animación actual: [demo.gif](../results/appendix-adaptive/demo.gif). Gráfica d
 
 En las seis exposiciones, la fuerza resultante máxima de contacto estuvo entre 0,031 y 0,051 N y la extensión axial máxima entre 23,7 % y 35,5 %. La resultante se usa como proxy de tracción e incluye el cierre y la inercia; no es tensión aislada del tejido. Son magnitudes de este fantoma y no límites seguros de tejido humano. Los informes guardan compresión, eventos, acciones, condiciones y huellas del código. Los límites reactivos no garantizan impedir todo exceso de fuerza.
 
-Documentación nueva: [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md) y [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md). La referencia Xi contempla cuatro funciones (endoscopio y hasta tres instrumentos), pero solo hay un PSM clásico activo y una cámara virtual. El usuario quiere diversidad de situaciones: no atribuir capacidad universal a unas pocas geometrías sintéticas.
+Documentación del modelo: [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md), [BIMANUAL.md](BIMANUAL.md) y [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md). La referencia Xi contempla endoscopio y hasta tres instrumentos; aquí hay dos PSM clásicos y una cámara virtual. El usuario quiere diversidad de situaciones: no atribuir capacidad universal a unos pocos fantomas.
 
 **Precisión v2 verificada:** 20/20 regresiones y 100/100 casos nuevos con condiciones variadas quedaron por debajo de 2 mm. En los cien casos nuevos: error medio de 0,194 mm y máximo inferior a 0,267 mm. Los cinco controles negativos fallaron correctamente. Se corrigió la resistencia al giro en el contacto; es una mejora de la aproximación física del simulador, sin calibración frente a hardware. Véase [PRECISION_V2.md](PRECISION_V2.md).
 
@@ -26,7 +34,7 @@ Documentación nueva: [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md) y [GENERALI
 
 GitHub: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), privado y vinculado como `origin`. Código, modelo, resultados y documentación subidos a `main`. La versión adaptable comprobada es `a37dd5e`; la versión de precisión rígida es `ddd9485`. Primera versión histórica: `42a3d3b`. Los commits posteriores de cierre de documentación no modifican el controlador probado.
 
-Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. Escena principal: `src/adaptive_exposure.py`; interfaz manual: `src/interactive_exposure.py`. `iniciar.ps1` abre el fantoma y espera A para autorizar. La precisión rígida queda en `src/dvrk_pick_place.py`; la pinza cartesiana anterior permanece en `src/pick_place.py`.
+Carpeta local: `C:\Users\Beñat\OneDrive\Documentos\ChatGPT\Beñat Proyecto Robot`. Escena principal: `src/bimanual_exposure.py`; interfaz manual: `src/interactive_bimanual.py`. `iniciar.ps1` abre los dos instrumentos y espera A para autorizar. `-Escena apendice` conserva un brazo; `-Escena precision` el cubo. La precisión rígida queda en `src/dvrk_pick_place.py`; la pinza cartesiana anterior permanece en `src/pick_place.py`.
 
 ## Equipo revisado
 
@@ -36,7 +44,7 @@ Windows 11 Pro, Intel Core i5-8265U de cuatro núcleos y ocho hilos, aproximadam
 
 Versión v2: [resumen de la suite](../results/precision-v2/summary.json), [cien casos independientes](../results/precision-v2/holdout-randomized.json), [regresión](../results/precision-v2/regression.json) y [control negativo](../results/precision-v2/negative-control.json). Se variaron masa, orientación, rozamiento y torque de mordaza dentro de los rangos de `PRECISION_V2.md`.
 
-La GUI v2 también pasó la comprobación de precisión en la gráfica Intel. Animación actual: [results/precision-v2/demo.gif](../results/precision-v2/demo.gif). Las animaciones son GIF generados con TinyRenderer, no grabaciones de la ventana OpenGL. El script `iniciar.ps1` exige ahora precisión inferior a 2 mm y guarda sus informes manuales por separado.
+La GUI v2 también pasó la comprobación de precisión en la gráfica Intel. Animación de esa regresión: [results/precision-v2/demo.gif](../results/precision-v2/demo.gif). Las animaciones son GIF generados con TinyRenderer, no grabaciones de la ventana OpenGL. `iniciar.ps1 -Escena precision` exige precisión inferior a 2 mm y guarda sus informes manuales por separado.
 
 ### Histórico de la versión inicial
 
@@ -53,11 +61,11 @@ Modelo externo: `assets/dvrk_psm/`, SurRoL commit `a903fa6de40b41e1cad12ddd2d4a6
 
 ## Próximo paso exacto
 
-La validación adaptable ha terminado. Se corrigieron dos fallos: orientación del agarre en fantomas girados y exposición transitoria que se perdía al relajarse el cuerpo. Ahora se orienta la pinza con el núcleo y se comprueba estabilidad antes de mantener la exposición. Los fallos iniciales se conservan con el prefijo `initial-`.
+La evaluación bimanual terminó con una pérdida de agarre pendiente de resolver. El controlador de exposición previo queda intacto; sus dos fallos históricos de orientación y estabilidad se conservan como `initial-`. Los nuevos ensayos de desarrollo se conservan como `development-`, sin contarlos como validaciones terminadas.
 
-1. Especificar con un especialista la anatomía, el instrumento y las métricas relevantes para una subtarea de exposición. La geometría actual es esquemática.
-2. Sustituir el núcleo macizo por agarre blando validado, calibrar el material y estudiar control de fuerza con recuperación supervisada.
-3. Añadir percepción desde imagen e incertidumbre, separando casos de ajuste e independientes. Después, cámara ECM y segundo instrumento, puertos y colisiones entre brazos. La configuración completa Xi aún no está implementada.
+1. Investigar la pérdida de agarre del caso bimanual −18 grados y el mantenimiento prolongado, sin rebajar criterios. Tras usar ese caso para corregir, tratarlo como regresión y fijar otros casos independientes.
+2. Especificar anatomía, instrumentos y métricas con un especialista; sustituir núcleo macizo y parche separado por contacto blando y estructuras conectadas validadas. Calibrar material y estudiar recuperación supervisada.
+3. Añadir percepción desde imagen e incertidumbre, cámara ECM con trayectoria válida, puertos y pared abdominal. Mejorar planificación entre brazos antes del contacto. La configuración completa Xi aún no está implementada.
 
 La definición anatómica y los criterios con significado clínico necesitan revisión especializada. Se usa Xi como referencia de arquitectura y dVRK clásico como modelo mecánico disponible; no son equivalentes ni se pretende una réplica completa del Xi.
 

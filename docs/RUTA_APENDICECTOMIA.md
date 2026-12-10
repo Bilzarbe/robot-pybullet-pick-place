@@ -1,6 +1,6 @@
 # Ruta hacia investigación de apendicectomía robótica
 
-Actualizado: 9 de diciembre de 2026. Estado: primer fantoma y supervisor implementados; seis exposiciones geométricas y controles de parada verificados.
+Actualizado: 9 de diciembre de 2026. Estado: fantoma y supervisor implementados; exposición adaptable y nueva escena de dos instrumentos con contacto romo sobre un parche de ensayo separado.
 
 ## Qué aporta el prototipo actual
 
@@ -57,4 +57,4 @@ Los límites de fuerza y deformación se declararán como parámetros del ensayo
 
 ## Límites del estado actual
 
-Ahora contamos con un PSM clásico, una cámara virtual y un fantoma esquemático deformable con núcleo distal macizo. Hay medidas del simulador y controles de autorización, pausa y parada. No hay anatomía validada, percepción endoscópica, diagnóstico, corte, hemostasia, dos instrumentos activos ni fuerzas calibradas contra hardware. La siguiente prioridad es ampliar la validación, mejorar el agarre blando y sustituir el estado perfecto por percepción e incertidumbre. La configuración Xi y la diversidad de situaciones se detallan en [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md).
+Ahora contamos con dos PSM clásicos en la escena bimanual, una cámara virtual que puede cambiar el encuadre y un fantoma deformable con núcleo distal macizo. El segundo instrumento hace contacto romo sobre un parche separado mecánicamente del tubo; no hay mesoapéndice anatómico, disección, corte, hemostasia ni fuerzas calibradas contra hardware. Hay medidas del simulador y autorización, pausa y parada. La prioridad es conectar anatomía y contacto blando validados y sustituir el estado perfecto por percepción e incertidumbre. Véanse [BIMANUAL.md](BIMANUAL.md) y [GENERALIZACION_Y_PLATAFORMA.md](GENERALIZACION_Y_PLATAFORMA.md).
