@@ -1,9 +1,17 @@
-param([switch]$Rapido, [switch]$Demo, [ValidateSet('division','bimanual','apendice','precision')][string]$Escena = 'division')
+param([switch]$Rapido, [switch]$Demo, [ValidateSet('division','division-v2','bimanual','apendice','precision')][string]$Escena = 'division')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonProyecto = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $pythonProyecto)) { throw 'Falta el entorno. Consulta README.md.' }
 if ($Escena -eq 'division') {
+    if ($Rapido) { $argumentosEscena = @('scripts\run_robust_division.py', '--auto-authorize', '--authorize-division') }
+    else {
+        $argumentosEscena = @('src\robust_ui.py')
+        if ($Demo) { $argumentosEscena += @('--auto-authorize', '--authorize-division') }
+    }
+    $argumentosEscena += @('--output', 'results\operative-v3\manual.json')
+    & $pythonProyecto @argumentosEscena
+} elseif ($Escena -eq 'division-v2') {
     if ($Rapido) { $argumentosEscena = @('src\tracking_division.py', '--auto-authorize', '--authorize-division') }
     else {
         $argumentosEscena = @('src\operative_ui.py')

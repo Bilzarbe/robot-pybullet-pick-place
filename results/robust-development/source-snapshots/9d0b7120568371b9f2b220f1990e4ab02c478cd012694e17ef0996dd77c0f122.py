@@ -1,0 +1,57 @@
+"""Millimetre-scale contact cache configuration for the synthetic benchmark."""
+import hashlib
+from pathlib import Path
+import pybullet as p
+from observed_division import ObservedDivision,Scenario,TissueConfig,ROOT
+from robust_division import RobustDivision
+
+
+class ContactStableDivision(ObservedDivision):
+    def __init__(self,*args,**kwargs):
+        self.contact_configuration_applied=False
+        self.peak_core_penetration=0.
+        super().__init__(*args,**kwargs)
+
+    def advance(self,count,monitor=True):
+        if not self.contact_configuration_applied:
+            p.setPhysicsEngineParameter(numSolverIterations=80,contactBreakingThreshold=.0005,
+                                        deterministicOverlappingPairs=1)
+            self.contact_configuration_applied=True
+        return super().advance(count,monitor)
+
+    def setup(self):
+        super().setup()
+        # Fixed compliant penalty contacts before authorization, not a model
+        # of real tissue. Do not mask compliance by permitting deep overlap.
+        for body,link in ((self.robot,6),(self.robot,7),(self.grip_core,-1)):
+            p.changeDynamics(body,link,contactStiffness=5000,contactDamping=2.)
+
+    def read_metrics(self):
+        contacts=super().read_metrics()
+        penetration=max((-c[8] for c in contacts if c[2]==self.grip_core and c[3] in (6,7)),default=0.)
+        self.peak_core_penetration=max(self.peak_core_penetration,penetration)
+        if self.supervisor.state in ('RUNNING','PAUSED') and penetration>.0004:
+            self.stop('grip_contact_penetration_limit')
+        return contacts
+
+    def choose_action(self):
+        action=super().choose_action()
+        return action if action is not None else RobustDivision.choose_action(self)
+
+    def move(self,point,seconds):
+        if self.phase=='Traccionar':return RobustDivision.move(self,point,seconds)
+        return super().move(point,seconds)
+
+    choose_wrist=RobustDivision.choose_wrist
+    find_route=RobustDivision.find_route
+
+    def run(self,auto_authorize=False):
+        r=super().run(auto_authorize)
+        r.update(contact_stable_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            contact_solver_iterations=80,contact_breaking_threshold_m=.0005,
+            penalty_contact_stiffness_n_per_m=5000,penalty_contact_damping_ns_per_m=2.,
+            peak_core_contact_penetration_mm=self.peak_core_penetration*1000,core_contact_penetration_limit_mm=.4,
+            physics_parameters=p.getPhysicsEngineParameters(),experimental_grasp_changes_enabled=True,
+            controller='compliant synthetic-core contacts, measured exposure and local division; simulator state',
+            numerical_contact_note='Uncalibrated penalty contacts, no soft-tissue validation; 1 ms steps, unchanged force/strain alarms and angular friction radius; stop above 0.4 mm core overlap.')
+        return r

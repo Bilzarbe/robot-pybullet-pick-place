@@ -1,6 +1,6 @@
 # Ruta hacia investigación de apendicectomía robótica
 
-Actualización integrada: consultar [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
+Actualización vigente: las cinco fases solicitadas por el usuario, sus criterios y carencias están en [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md). El banco de contacto/exposición/corte está en [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md) y [ESTADO.md](ESTADO.md). Los hitos previos de esta guía se conservan como historia, sin convertir el ensayo aislado de corte en procedimiento completo.
 
 Actualizado: 10 de diciembre de 2026. Estado: fantoma, dos instrumentos, mantenimiento del agarre, planificación experimental y división topológica local, con cámara e interbloqueos de operador. Resultados y límites: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
 

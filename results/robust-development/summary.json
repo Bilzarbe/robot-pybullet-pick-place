@@ -1,0 +1,794 @@
+{
+  "note": "Exploratory observations of known cases across different source versions and parameters; not independent validation. Interrupted trials without a final report are excluded.",
+  "metadata_correction": "dev4 grip_effort_slew_nm_per_s is stale metadata; that version used inherited effort regulation. Consult its archived source and measured grip_samples, not that field.",
+  "verified_complete_reports": 69,
+  "source_snapshots_verified": true,
+  "groups": {
+    "camera-only": {
+      "complete_reports": 1,
+      "completed_tasks": 1,
+      "cases": {
+        "plus12": {
+          "success": true,
+          "stop_reason": null,
+          "report": "camera-only-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131"
+          }
+        }
+      }
+    },
+    "centered1": {
+      "complete_reports": 6,
+      "completed_tasks": 2,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_not_established",
+          "report": "centered1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "strain_limit",
+          "report": "centered1-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "strain_limit",
+          "report": "centered1-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        },
+        "minus18": {
+          "success": true,
+          "stop_reason": null,
+          "report": "centered1-minus18.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        },
+        "nominal": {
+          "success": true,
+          "stop_reason": null,
+          "report": "centered1-nominal.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "no_clear_working_path",
+          "report": "centered1-plus12.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a8861cf6551016f8a3103d479ee896b482793210491a2c37bd22770a3e2ac5f5",
+            "stable_grasp_source_sha256": "45569b10b6dd856cd7c70d85a95f93938df2cff66e0d9eaaed553856e022bc25"
+          }
+        }
+      }
+    },
+    "clearance1": {
+      "complete_reports": 6,
+      "completed_tasks": 2,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "clearance1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "clearance1-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "no_clear_working_path",
+          "report": "clearance1-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "clearance1-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        },
+        "nominal": {
+          "success": true,
+          "stop_reason": null,
+          "report": "clearance1-nominal.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        },
+        "plus12": {
+          "success": true,
+          "stop_reason": null,
+          "report": "clearance1-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "stable_grasp_source_sha256": "ab14122344ce6c51cf62b4249c02610ce86bae1a56a05371646ba424b856e86c"
+          }
+        }
+      }
+    },
+    "compliant1": {
+      "complete_reports": 6,
+      "completed_tasks": 4,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "working_context_occluded",
+          "report": "compliant1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        },
+        "fresh-05": {
+          "success": true,
+          "stop_reason": null,
+          "report": "compliant1-fresh-05.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        },
+        "fresh-06": {
+          "success": true,
+          "stop_reason": null,
+          "report": "compliant1-fresh-06.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "compliant1-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        },
+        "nominal": {
+          "success": true,
+          "stop_reason": null,
+          "report": "compliant1-nominal.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        },
+        "plus12": {
+          "success": true,
+          "stop_reason": null,
+          "report": "compliant1-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "9d0b7120568371b9f2b220f1990e4ab02c478cd012694e17ef0996dd77c0f122"
+          }
+        }
+      }
+    },
+    "contact1": {
+      "complete_reports": 3,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "contact1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "d2b314084e01bf586a23bfce3e56477e031c9babcd644a3d06e5c1335e7ca639"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "contact1-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "d2b314084e01bf586a23bfce3e56477e031c9babcd644a3d06e5c1335e7ca639"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "contact1-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "contact_stable_source_sha256": "d2b314084e01bf586a23bfce3e56477e031c9babcd644a3d06e5c1335e7ca639"
+          }
+        }
+      }
+    },
+    "contacts-v2": {
+      "complete_reports": 1,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "contacts-v2-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131"
+          }
+        }
+      }
+    },
+    "dev1": {
+      "complete_reports": 4,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "1391fed0d337ece36b8a1f3f43a0f47cb467899602ac82db996c174f67ecfd6d"
+          }
+        },
+        "fresh-02": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev1-fresh-02.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "1391fed0d337ece36b8a1f3f43a0f47cb467899602ac82db996c174f67ecfd6d"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev1-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "1391fed0d337ece36b8a1f3f43a0f47cb467899602ac82db996c174f67ecfd6d"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev1-plus12.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "1391fed0d337ece36b8a1f3f43a0f47cb467899602ac82db996c174f67ecfd6d"
+          }
+        }
+      }
+    },
+    "dev2": {
+      "complete_reports": 4,
+      "completed_tasks": 1,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev2-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a001f2e79f8c8ee77e0e9980fa2a3afc213513c9e3ba7dc2677eec229888191a"
+          }
+        },
+        "fresh-02": {
+          "success": true,
+          "stop_reason": null,
+          "report": "dev2-fresh-02.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "a001f2e79f8c8ee77e0e9980fa2a3afc213513c9e3ba7dc2677eec229888191a"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev2-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "a001f2e79f8c8ee77e0e9980fa2a3afc213513c9e3ba7dc2677eec229888191a"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "dev2-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "a001f2e79f8c8ee77e0e9980fa2a3afc213513c9e3ba7dc2677eec229888191a"
+          }
+        }
+      }
+    },
+    "dev3": {
+      "complete_reports": 3,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "dev3-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "7a466f823e420f7e85e2308631dc64323f556c34f6f1dd98ef6ff351178aa745"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "dev3-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "7a466f823e420f7e85e2308631dc64323f556c34f6f1dd98ef6ff351178aa745"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "no_clear_working_path",
+          "report": "dev3-plus12.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "7a466f823e420f7e85e2308631dc64323f556c34f6f1dd98ef6ff351178aa745"
+          }
+        }
+      }
+    },
+    "dev4": {
+      "complete_reports": 4,
+      "completed_tasks": 2,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "dev4-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "8cbfe17f45d9f0d5e63c058a0eba2f543af540dec931d670a448c6f1e4a07e30"
+          }
+        },
+        "fresh-03": {
+          "success": true,
+          "stop_reason": null,
+          "report": "dev4-fresh-03.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "8cbfe17f45d9f0d5e63c058a0eba2f543af540dec931d670a448c6f1e4a07e30"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev4-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "8cbfe17f45d9f0d5e63c058a0eba2f543af540dec931d670a448c6f1e4a07e30"
+          }
+        },
+        "plus12": {
+          "success": true,
+          "stop_reason": null,
+          "report": "dev4-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "8cbfe17f45d9f0d5e63c058a0eba2f543af540dec931d670a448c6f1e4a07e30"
+          }
+        }
+      }
+    },
+    "dev5": {
+      "complete_reports": 3,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "dev5-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9dd361bcb54ce665c0384531d9239b33e4d7639677fc62c2c6574085af4bcd4d"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "dev5-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9dd361bcb54ce665c0384531d9239b33e4d7639677fc62c2c6574085af4bcd4d"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev5-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9dd361bcb54ce665c0384531d9239b33e4d7639677fc62c2c6574085af4bcd4d"
+          }
+        }
+      }
+    },
+    "dev6": {
+      "complete_reports": 4,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev6-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9b31c87c05837738c746030fb6203ca96b37a5504fd472cd1bcc9a32fc67525e"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev6-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9b31c87c05837738c746030fb6203ca96b37a5504fd472cd1bcc9a32fc67525e"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev6-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9b31c87c05837738c746030fb6203ca96b37a5504fd472cd1bcc9a32fc67525e"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "dev6-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "9b31c87c05837738c746030fb6203ca96b37a5504fd472cd1bcc9a32fc67525e"
+          }
+        }
+      }
+    },
+    "dev7": {
+      "complete_reports": 6,
+      "completed_tasks": 1,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev7-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "working_arm_unintended_tissue_contact",
+          "report": "dev7-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "strain_limit",
+          "report": "dev7-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        },
+        "minus18": {
+          "success": true,
+          "stop_reason": null,
+          "report": "dev7-minus18.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "no_feasible_exposure_action",
+          "report": "dev7-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "section_tracking_budget",
+          "report": "dev7-plus12.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718"
+          }
+        }
+      }
+    },
+    "lever1": {
+      "complete_reports": 6,
+      "completed_tasks": 1,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "lever1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "lever1-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "lever1-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "no_safe_working_corridor",
+          "report": "lever1-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "lever1-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        },
+        "plus12": {
+          "success": true,
+          "stop_reason": null,
+          "report": "lever1-plus12.json",
+          "removed_edges": 40,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "load_aware_source_sha256": "211bb1d978b50be02be38529fdb1cf26a87da8e964b33c2d5ba54d9bd20937e0"
+          }
+        }
+      }
+    },
+    "oblique-full1": {
+      "complete_reports": 3,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "oblique-full1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "oblique-full1-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "oblique-full1-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "d843ad8fb07dd8116bcde50fbfbe1a240e87dabc63075505a14b226aeedef718",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        }
+      }
+    },
+    "oblique-full2": {
+      "complete_reports": 6,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "oblique-full2-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "oblique-full2-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "fresh-06": {
+          "success": false,
+          "stop_reason": "grip_compression_limit",
+          "report": "oblique-full2-fresh-06.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "minus18": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "oblique-full2-minus18.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "nominal": {
+          "success": false,
+          "stop_reason": "no_clear_working_path",
+          "report": "oblique-full2-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        },
+        "plus12": {
+          "success": false,
+          "stop_reason": "bimanual_grasp_lost",
+          "report": "oblique-full2-plus12.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0",
+            "stable_grasp_source_sha256": "73d10a4ffbc3ade5d03532f3d958d3b57fa13ccd1a8d3c55d8a7ee983bd2a26e"
+          }
+        }
+      }
+    },
+    "settle1": {
+      "complete_reports": 2,
+      "completed_tasks": 0,
+      "cases": {
+        "fresh-01": {
+          "success": false,
+          "stop_reason": "grasp_lost",
+          "report": "settle1-fresh-01.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "settled_grasp_source_sha256": "106625f2b62d2b6a6f2c457f2d96f234c88ed9ccebd41ae681255d66414c6bc0"
+          }
+        },
+        "fresh-05": {
+          "success": false,
+          "stop_reason": "strain_limit",
+          "report": "settle1-fresh-05.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "376afd9a633f45fec9a3cca8e73656093485c0dc0f5a31544d7ac940eb56ca4d",
+            "observation_source_sha256": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+            "settled_grasp_source_sha256": "106625f2b62d2b6a6f2c457f2d96f234c88ed9ccebd41ae681255d66414c6bc0"
+          }
+        }
+      }
+    },
+    "vertical8": {
+      "complete_reports": 1,
+      "completed_tasks": 0,
+      "cases": {
+        "nominal": {
+          "success": false,
+          "stop_reason": "no_clear_working_path",
+          "report": "vertical8-nominal.json",
+          "removed_edges": 0,
+          "sources": {
+            "robust_source_sha256": "f34a402826e2cd81d2ceb34fbe733ae4b959ac514d74c6b2ed4b7c0f977a2aa0"
+          }
+        }
+      }
+    }
+  }
+}

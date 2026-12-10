@@ -74,3 +74,15 @@ Se corrigió el tiempo de pequeños segmentos y se impidió abrir mordazas despu
 Cierre de matriz: 21 informes completos, controles 10/10, GUI y grabación verificadas; `integrity_verified=true` y `all_expectations_passed=false`. No quedan ensayos ni ventanas del proyecto activos.
 
 Subida comprobada: `4856ff9307cdc0c418731469c632462e22567ab0` coincide en local y `origin/main`. Revisión de sintaxis Python, analizador PowerShell, enlaces relativos y diff sin errores. El cierre posterior solo documenta esta verificación; no se repite física por cambios de documentación.
+
+## 2026-12-10: robustez de contacto y observación, matriz en curso
+
+Se preservan intentos de agarre, esfuerzo, centrado, geometría y contacto en `results/robust-development/`, con instantáneas verificables de las fuentes. Los diagnósticos cortos y las colas interrumpidas no se cuentan como tareas completas. El registro incluye el pico nativo de 1,212 N de `fresh-01` y los prototipos que no mejoraron la tarea completa.
+
+La candidata congelada `contact_stable_division.py` introduce penalización elástica 5.000 N/m y 2 N·s/m, renovación de contactos 0,5 mm, alarma de penetración de núcleo 0,4 mm, y mantiene fuerzas, deformación, paso de 1 ms y radio angular previos. Se amplían vistas, reobservación de rutas y alivio proximal sin relajar márgenes. Antes de guardar esta versión, las cuatro geometrías conocidas ya pasan en la matriz final y el control sin cerrar la pinza es correcto; también pasaron los seis controles negativos complementarios de las variantes. No se repite la física del cubo, que no cambió.
+
+Se probó GUI OpenGL con A/P/R/K/P/S, incluyendo parada desde PAUSED durante aproximación: cero enlaces cortados, grafo conectado y consignas/esfuerzo mantenidos. La ventana terminó normalmente. El primer arranque no expuso una ventana accesible y se interrumpió; no tiene informe físico completo ni cuenta como éxito. Se verificó el siguiente arranque nativo y se distingue de DIRECT. La demostración DIRECT de +12° completó 40 enlaces y elevación; se inspeccionaron imagen y gráficas.
+
+El usuario fijó cinco fases del objetivo anatómico. `FLUJO_OPERATORIO.md` registra requisitos y evidencias faltantes: acceso/puertos, exposición/liberación, meso vascular, cierre antes de sección y extracción en bolsa. Se revisó el texto de la AEC y se separó la referencia laparoscópica de la arquitectura robótica. No hay ninguna de esas fases completas validada como procedimiento clínico.
+
+Están ejecutándose diez regresiones, diez situaciones nuevas y diez controles con las mismas fuentes. No ajustar al lote nuevo ni ocultar sus detenciones. La revisión de contacto cambia el modelo y no equivale a calibración frente a hardware.

@@ -2,6 +2,10 @@
 
 Actualizado: 10 de diciembre de 2026, Europe/Madrid.
 
+## Trabajo en curso: robustez y flujo operatorio
+
+La candidata `src/contact_stable_division.py` está congelada: contacto de penalización elástico en el núcleo/mordazas, observación ampliada, alivio proximal y reobservación de rutas. [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md) detalla parámetros, cambios de modelo y límites. Las fuentes anteriores se conservan; los ensayos de `results/robust-development/` son desarrollo, no validación independiente. Están ejecutándose diez regresiones y diez controles en `results/operative-v3/`; los diez casos nuevos se ejecutarán con las mismas fuentes. La GUI A/P/R/K/P/S ya terminó por parada del operador antes del corte. El usuario ha fijado cinco fases para el objetivo de procedimiento; [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) registra requisitos, referencias y carencias físicas. No atribuir al ensayo aislado de corte control vascular, cierre del muñón ni extracción en bolsa. Las cifras siguientes siguen describiendo la última versión entregada.
+
 ## Situación actual
 
 La versión integrada usa `src/adaptive_access.py`, `src/tracking_division.py` y la GUI `src/operative_ui.py`. Hay dos PSM clásicos dVRK, un fantoma híbrido masa-muelles, cámara virtual y división local de conexiones físicas. El acceso del planificador en −18° está corregido: orientación de muñeca, rutas laterales y contacto medido permiten completar ambos contactos y 2,5 s adicionales de mantenimiento. Ese caso también completa división y elevación conservando el agarre.

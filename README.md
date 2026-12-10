@@ -1,5 +1,7 @@
 # dVRK: agarre, coordinación y división de un tubo sintético
 
+**Revisión 3 en validación:** contacto de penalización elástico y observación ampliada. Pasan las cuatro geometrías conocidas, incluida +12°; los lotes completos de regresión, situaciones nuevas y controles siguen en ejecución. `iniciar.ps1` abre la candidata `src/robust_ui.py`; `-Escena division-v2` conserva la escena anterior. [Método y límites](docs/ROBUSTEZ_V3.md), [estado](docs/ESTADO.md) y [cinco fases objetivo](docs/FLUJO_OPERATORIO.md). Las cifras y medios previos que siguen son históricos hasta cerrar la matriz.
+
 Laboratorio con dos PSM clásicos del da Vinci Research Kit y un tubo deformable masa-muelles. El primero agarra y expone; el segundo contacta un parche de ensayo y puede dividir una sección del tubo mediante una envolvente virtual de corte. Se eliminan conexiones físicas y caras, se verifica que el segmento quede desconectado y se eleva conservando el agarre. La vista principal procede de una cámara virtual. Hay autorización, pausa y parada de ambos brazos. [Modelo, pruebas y límites](docs/ACCESO_Y_CORTE_V2.md).
 
 Hay **dos PSM activos y una cámara virtual sin brazo ECM**. El corte usa la pinza original con una envolvente virtual, sin un modelo de fuerzas de tijeras. No hay cierre del muñón, vasos, hemostasia ni anatomía calibrada; no es una apendicectomía validada. El parche de contacto sigue separado del tubo; la división sí cambia la conectividad del propio tubo. Véanse [la versión bimanual anterior](docs/BIMANUAL.md) y [el fantoma](docs/APENDICE_SINTETICO.md).

@@ -97,6 +97,22 @@ Detalle: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). La división 
 
 Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md). Los hitos previos son históricos; no describen las limitaciones exactas de esta versión integrada.
 
+## Hito 4e: robustez con contacto elástico del núcleo
+
+- [x] Conservar intentos fallidos y fuentes por SHA; separar diagnósticos de agarre de tareas completas.
+- [x] Introducir contacto de penalización declarado, con alarma de penetración y sin unir tejido a herramientas.
+- [x] Ampliar vistas de contexto y sección, y reobservar rutas sin reducir márgenes de colisión.
+- [x] Añadir alivio proximal de tensión antes del trabajo, conservando exposición lateral.
+- [x] Verificar GUI A/P/R/K/P/S y parada desde PAUSED, sin corte y con consignas de ambos brazos mantenidas.
+- [x] Grabar +12° completo con física DIRECT y renderizado CPU; inspeccionar imagen y gráficas.
+- [ ] Cerrar diez regresiones, diez situaciones nuevas y diez controles, verificando fuentes y fallos.
+- [ ] Subir resultados y documentos a GitHub y comprobar igualdad con el remoto.
+- [ ] Calibrar material/contacto con fantomas y revisar el modelo con especialistas antes de atribuir relevancia quirúrgica.
+
+Detalle de esta revisión: [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md). No comparar un cambio de modelo de contacto con precisión medida en hardware.
+
 ## Hito 5: percepción o aprendizaje
+
+Antes de ampliar el procedimiento, seguir [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md): acceso/puertos, exposición y adhesiones, meso conectado y control vascular, cierre verificable antes de sección de base, y contención/extracción en bolsa. Todos son requisitos distintos; el tubo cortado no demuestra su cumplimiento. La configuración de puertos debe adaptarse a los instrumentos robóticos, sin convertir la referencia laparoscópica de tres orificios en una regla universal.
 
 Añadir reconocimiento de estructuras e incertidumbre desde la cámara, conservando el ensayo bimanual como referencia de control. Revisar Appendix300 y sus anotaciones; no contiene por sí mismo una política del dVRK. Sustituir selección de vista virtual por un ECM con trayecto válido. Comparar cualquier aprendizaje con el controlador programado y métricas fijadas. Separación de tejido, cierre y control de sangrado necesitan modelos y validaciones propios.

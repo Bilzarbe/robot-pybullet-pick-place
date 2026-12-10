@@ -1,6 +1,6 @@
 # Configuración da Vinci y generalización
 
-Actualización integrada: consultar [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
+Actualización vigente: consultar [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md), [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
 
 ## Referencia física y estado real de la escena
 
