@@ -1,5 +1,7 @@
 # Configuración da Vinci y generalización
 
+Actualización integrada: consultar [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
+
 ## Referencia física y estado real de la escena
 
 Se toma **da Vinci Xi** como referencia de arquitectura, porque el usuario no ha indicado un modelo concreto. Tiene cuatro manipuladores para hasta tres instrumentos y un endoscopio, según la [descripción de la FDA](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=219087). La [página del fabricante](https://www.intuitive.com/en-us/products-and-services/da-vinci/xi) y su [catálogo de instrumentos](https://www.intuitive.com/en-us/-/Media/ISI/Intuitive/pdf/xi-x-ina-catalog-no-pricing-us-1052082.pdf) son referencias del diseño. Esto no convierte el PSM clásico de SurRoL en un modelo Xi.

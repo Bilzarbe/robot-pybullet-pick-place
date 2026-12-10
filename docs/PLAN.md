@@ -83,6 +83,19 @@ Especificación: [BIMANUAL.md](BIMANUAL.md). No se implementan corte ni energía
 
 Detalle: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). La división no incluye hemostasia ni constituye una apendicectomía.
 
+## Hito 4d: acceso orientado y seguimiento de sección
+
+- [x] Integrar planificación y división, con búsqueda de muñeca, ingreso lateral y contacto nativo.
+- [x] Completar acceso −18° y mantener 2,5 s adicionales; completar división de ese caso.
+- [x] Seguir el puente material que quede unido y comprobar topología, sin reconstrucción tras parada.
+- [x] Medir contacto de herramienta, visibilidad de labios y superficie vecina; cámara centrada en sección.
+- [x] Congelar fuentes y evaluar 3/4 divisiones conocidas y 1/6 nuevas, preservando todos los fallos.
+- [x] Probar GUI A/P/R/K/S sin confundir su parada antes del corte con una división completa.
+- [x] Cerrar verificación de diez controles (10/10) y evidencias: 21 informes, GUI y grabación, con integridad verificada.
+- [ ] Resolver la regresión +12° y los cinco fallos nuevos de agarre/exposición; después usar otro lote independiente.
+
+Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md). Los hitos previos son históricos; no describen las limitaciones exactas de esta versión integrada.
+
 ## Hito 5: percepción o aprendizaje
 
 Añadir reconocimiento de estructuras e incertidumbre desde la cámara, conservando el ensayo bimanual como referencia de control. Revisar Appendix300 y sus anotaciones; no contiene por sí mismo una política del dVRK. Sustituir selección de vista virtual por un ECM con trayecto válido. Comparar cualquier aprendizaje con el controlador programado y métricas fijadas. Separación de tejido, cierre y control de sangrado necesitan modelos y validaciones propios.

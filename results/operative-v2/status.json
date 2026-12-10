@@ -1,0 +1,72 @@
+{
+  "verified_at_utc": "2026-12-10T13:23:11.580790+00:00",
+  "integrity_verified": true,
+  "groups": {
+    "regression": {
+      "complete": true,
+      "expected_cases": 5,
+      "passed_expectations": 4,
+      "successful_positive_tasks": 4,
+      "failed_cases": [
+        {
+          "case": "plus12",
+          "reason": "bimanual_exposure_lost"
+        }
+      ]
+    },
+    "new": {
+      "complete": true,
+      "expected_cases": 6,
+      "passed_expectations": 1,
+      "successful_positive_tasks": 1,
+      "failed_cases": [
+        {
+          "case": "fresh-01",
+          "reason": "grip_compression_limit"
+        },
+        {
+          "case": "fresh-02",
+          "reason": "strain_limit"
+        },
+        {
+          "case": "fresh-03",
+          "reason": "no_feasible_exposure_action"
+        },
+        {
+          "case": "fresh-05",
+          "reason": "grasp_lost"
+        },
+        {
+          "case": "fresh-06",
+          "reason": "no_feasible_exposure_action"
+        }
+      ]
+    },
+    "controls": {
+      "complete": true,
+      "expected_cases": 10,
+      "passed_expectations": 10,
+      "successful_positive_tasks": 0,
+      "failed_cases": []
+    }
+  },
+  "note": "Regressions, independent scenes and controls are distinct; no clinical success rate.",
+  "sources": {
+    "adaptive_access.py": "d365a3d3207ad03b64afce9a6b1c29ee690c2c90c007673291efe70ddb4e17ad",
+    "tracking_division.py": "27e7b17f93a0c3d7b6a3aa7cacbe87c5110208c1c8f2142e7ab889161c183d0b",
+    "planned_coordination.py": "4cab2ae47f7f46a46eef1b944e6f49fe496dc8459c0eef4a32628cccaa45a52b",
+    "coordinated_exposure.py": "1cdf58d9186d3336ee29332c900e1375199f5e65fc97b8aa786c8a9fb9677127",
+    "synthetic_division.py": "20f2f496fa313a5e16e16b81242e4a1fc92e29ad18b1d0ef358dfab019df9ef6",
+    "bimanual_exposure.py": "a61af783645a24322e13b6a29fb24a051deac2775b5acfd9e14df1e5b14bf2bd",
+    "adaptive_exposure.py": "ebbb5a1c5c7b00fad3d16d72a132583c3a1cd17009135f65c06732bcb6bb1701",
+    "synthetic_appendix.py": "0b02e041d9aed3a487717a7bf821b1a7d228e1ec09887b7c2f6188b4d1c0f425",
+    "dvrk_pick_place.py": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d"
+  },
+  "verified_case_reports": 21,
+  "access_minus18_passed": true,
+  "known_division_cases_completed": 3,
+  "known_division_case_count": 4,
+  "gui_authorize_pause_resume_cut_authorize_stop_verified": true,
+  "recorded_minus18_complete": true,
+  "all_expectations_passed": false
+}

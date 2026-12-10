@@ -4,10 +4,26 @@
   "actual_simulated_arm_model": "SurRoL dVRK Classic PSM",
   "patient_side_arm_count_reference": 4,
   "roles": [
-    {"role": "endoscope", "function": "endoscopic viewing", "implementation": "reframed virtual camera and stereo render pair; no ECM arm, camera path validation or depth estimator"},
-    {"role": "retraction", "function": "hold and expose synthetic target", "implementation": "one active Classic PSM with simplified grasping contact model"},
-    {"role": "working_instrument", "function": "blunt contact on a separate patch and local spring-topology division of the tube", "implementation": "second active Classic PSM, original gripper with virtual blade envelope; not a calibrated scissors or energy tool"},
-    {"role": "third_instrument", "function": "additional grasping or assistance when used", "implementation": "not loaded"}
+    {
+      "role": "endoscope",
+      "function": "endoscopic viewing",
+      "implementation": "reframed virtual camera and stereo render pair; no ECM arm, camera path validation or depth estimator"
+    },
+    {
+      "role": "retraction",
+      "function": "hold and expose synthetic target",
+      "implementation": "one active Classic PSM with simplified grasping contact model"
+    },
+    {
+      "role": "working_instrument",
+      "function": "blunt contact on a separate patch and local spring-topology division of the tube",
+      "implementation": "second active Classic PSM; wrist-aware planning and local bridge tracking, original gripper with virtual blade envelope; not calibrated scissors or energy"
+    },
+    {
+      "role": "third_instrument",
+      "function": "additional grasping or assistance when used",
+      "implementation": "not loaded"
+    }
   ],
   "instrument_families_to_model": [
     "atraumatic or fenestrated grasping forceps",
@@ -16,7 +32,18 @@
     "clip application or stapling system when clinically selected",
     "assistant suction, irrigation and specimen retrieval"
   ],
-  "not_implemented": ["full Xi patient cart", "third instrument arm", "ECM kinematics", "functional ports and abdominal wall (only visual RCM markers)", "anatomically coupled work patch", "sterile instrument exchange", "validated tissue/scissors cutting mechanics", "stump closure and vascular anatomy", "energy and hemostasis", "clinical workflow validation"],
+  "not_implemented": [
+    "full Xi patient cart",
+    "third instrument arm",
+    "ECM kinematics",
+    "functional ports and abdominal wall (only visual RCM markers)",
+    "anatomically coupled work patch",
+    "sterile instrument exchange",
+    "validated tissue/scissors cutting mechanics",
+    "stump closure and vascular anatomy",
+    "energy and hemostasis",
+    "clinical workflow validation"
+  ],
   "sources": [
     "https://www.intuitive.com/en-us/products-and-services/da-vinci/xi",
     "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=219087",

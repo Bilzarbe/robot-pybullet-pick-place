@@ -1,5 +1,7 @@
 # Agarre mantenido, planificación bimanual y división del fantoma
 
+Actualización integrada: consultar [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
+
 Actualizado: 10 de diciembre de 2026. Investigación en simulación. No es una operación sobre tejido humano ni un modelo anatómico validado.
 
 ## Qué cambió respecto al banco de dos contactos

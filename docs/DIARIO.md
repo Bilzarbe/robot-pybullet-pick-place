@@ -64,3 +64,11 @@
 - En GUI se detectaron vista vertical singular, teclas no recibidas y salida prematura en pausa. Se añadió la interfaz soportada con registro de teclas y espera de reanudación. La prueba final confirmó P/R/K/S y parada sin corte ni cambios de consignas. Todas las ventanas de prueba se cerraron.
 - `verify_research_state.py` comprobó 41 informes, huellas y criterios de conectividad y parada; la integridad es correcta y `all_tasks_passed` permanece falso. Se actualizaron estado, plan, decisiones, guía y arranque predeterminado.
 - Se subió la ampliación con informes y medios a `main`, commit `ad22ab7`, y se verificó el mismo hash local y remoto. El cierre posterior solo cambia documentación; el árbol estaba limpio tras la subida.
+
+## 2026-12-10: acceso orientado y corte con seguimiento local
+
+Se integran `AdaptiveAccess` y `TrackingDivision`, conservando los controladores anteriores. Muñeca y rutas laterales corrigen acceso −18° sin reducir márgenes. La división observa caras de la sección y, tras un paso parcial, usa un puente material aún unido; la cota de 1,5 mm se refiere a ese objetivo local, no al antiguo centro entre extremos. Se mantienen los 40 enlaces autorizados y radio de 3,5 mm. La observabilidad de caras no es comparable al antiguo objetivo del suelo. La fuerza nativa no modela fractura ni tijeras. La cámara virtual sigue la zona sin afirmar movimiento ECM.
+
+Se corrigió el tiempo de pequeños segmentos y se impidió abrir mordazas después de STOP tras un primer corte. Se congelaron fuentes antes de la matriz: acceso −18° pasa, 3/4 divisiones conocidas pasan y solo 1/6 nuevas pasa. +12° falla por exposición (cero cortes); nuevos: compresión, deformación, sin acción de exposición, éxito, agarre perdido, sin acción de exposición. No se retocó el controlador con ese lote. Los fallos y pruebas de desarrollo se conservan. Se corrigió únicamente el resumen de métricas ausentes para registrar fallos previos al corte. La GUI registró A/P/R/K/S y parada sin cortes; una demostración DIRECT de −18° sí completó división y elevación.
+
+Cierre de matriz: 21 informes completos, controles 10/10, GUI y grabación verificadas; `integrity_verified=true` y `all_expectations_passed=false`. No quedan ensayos ni ventanas del proyecto activos.

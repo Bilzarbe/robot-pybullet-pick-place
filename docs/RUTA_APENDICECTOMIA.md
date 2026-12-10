@@ -1,5 +1,7 @@
 # Ruta hacia investigación de apendicectomía robótica
 
+Actualización integrada: consultar [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
+
 Actualizado: 10 de diciembre de 2026. Estado: fantoma, dos instrumentos, mantenimiento del agarre, planificación experimental y división topológica local, con cámara e interbloqueos de operador. Resultados y límites: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
 
 ## Qué aporta el prototipo actual

@@ -59,7 +59,9 @@ La versión se congela antes de ejecutar la matriz final. `scripts/validate_oper
 
 Las pruebas de desarrollo y sus fallos se conservan en `results/access-v2/` y `results/tracking-v2/`. Se corrigió el verificador para que una detención antes de llegar al corte, con medidas de corte ausentes, se guarde como tarea fallida en vez de abortar el lote; no cambió el controlador ni los criterios del ensayo por ese ajuste.
 
-La matriz final está en curso. No confundir las pruebas de desarrollo completas con resultados independientes ni convertir las paradas de positivos en tareas completadas. Las fuentes y los informes entregados anteriormente siguen intactos.
+La matriz final está completa: acceso −18° con 2,5 s adicionales 1/1; divisiones conocidas 3/4 (nominal, invertida y −18°); casos nuevos 1/6; controles 10/10. +12° pierde exposición antes del corte (0 enlaces); es una regresión respecto a la división anterior. Las cinco nuevas tareas fallidas se detienen por compresión, deformación, falta de acción de exposición (dos) o pérdida de agarre. No convertir esas paradas en éxitos. Las fuentes y los informes entregados anteriormente siguen intactos.
+
+`scripts/verify_operative_v2.py` comprobó los 21 informes, huellas comunes y manifiestos, enlaces autorizados, distancias locales, conectividad, separación y consignas/topología tras STOP. `status.json` registra integridad verdadera y todas las expectativas falsas: no se completaron todos los positivos. Los nueve controles de no corte dejan el tubo conectado; el décimo conserva el estado alcanzado en el primer paso sin cambios posteriores. La GUI registró A/P/R/K/S, con parada antes del corte; la grabación DIRECT de −18° completó división y elevación. Ambos tipos de ejecución se documentan por separado.
 
 ## Archivos y ejecución
 
