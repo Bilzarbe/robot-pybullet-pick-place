@@ -52,6 +52,13 @@ sources=hashes()
 manifest={'seed':914027,'sources':sources,'cases':[{'name':n,'group':g,'scene':kind,'config':asdict(cfg),
  'scenario':asdict(s),'parameters':params,'expectation':expectation} for n,g,kind,cfg,s,params,expectation in selected]}
 label=args.case or args.group
+for previous_path in out.glob('manifest-*.json'):
+ previous=json.loads(previous_path.read_text(encoding='utf-8'))
+ if previous['sources']!=sources:raise SystemExit('Existing matrix has different sources; preserve it and create a new revision directory')
+ previous_cases={c['name']:c for c in previous['cases']}
+ for spec in manifest['cases']:
+  if spec['name'] in previous_cases and previous_cases[spec['name']]!=spec:
+   raise SystemExit('Existing case conditions differ; preserve the matrix and create a new revision')
 (out/f'manifest-{label}.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 summary={'measured_at_utc':datetime.now(timezone.utc).isoformat(),'expected_cases':len(selected),
  'completed':False,'all_passed':False,'sources':sources,'cases':{}}

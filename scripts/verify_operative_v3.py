@@ -67,9 +67,28 @@ demo=read(out/'demo.json')
 assert demo['success'] and demo['sources']==sources and demo['recorded_regression_case']=='plus12'
 assert demo['peak_core_contact_penetration_mm']<=.4
 for name in ('demo.gif','demo.png','measurements.png'):assert (out/name).is_file(),name
+assert demo['scenario']==records['plus12']['scenario'] and demo['config']==records['plus12']['config']
+assert demo['removed_spring_edges']==40 and not demo['base_connected_to_distal'] and demo['final_bilateral_grasp']
+aux=read(ROOT/'results/robust-development/no-grip/summary.json')
+assert aux['completed'] and aux['all_passed'] and len(aux['cases'])==6
+for n,h in aux['sources'].items():assert sha(ROOT/'src'/n)==h,('auxiliary negative',n)
+for name in aux['cases']:
+ r=read(ROOT/'results/robust-development/no-grip'/f'{name}.json')
+ assert r['validation_passed'] and not r['success'] and r['removed_spring_edges']==0 and r['base_connected_to_distal'],name
+ assert r['max_stopped_command_delta']==r['working_max_stopped_command_delta']==r['max_stopped_grip_torque_delta']==r['max_stopped_edge_count_delta']==0,name
+history=read(out/'historical-precision-audit.json')
+assert history['verification_only'] and history['no_physics_rerun'] and history['audit']['completed'] and history['audit']['all_passed']
+assert len(history['audit']['cases'])==3
+for filename,h in history['original_report_sha256'].items():assert sha(ROOT/'results/precision-v2'/filename)==h,filename
+for c in history['audit']['cases'].values():assert c['source_sha256']==sources['dvrk_pick_place.py']
+notes=read(out/'execution-notes.json')
+assert notes['unique_case_reports']==len(records)==30 and notes['repeat']['case']=='unseen-09'
+first=read(out/'summary-unseen-09.json')['cases']['unseen-09'];second=records['unseen-09']
+assert first['success'] and second['success'] and all(first[k]==second[k] for k in notes['repeat']['compared_fields'])
 
 status.update(integrity_verified=True,sources=sources,verified_case_reports=len(records),
  gui_authorize_pause_resume_cut_authorize_stop_verified=True,recorded_plus12_complete=True,
+ auxiliary_no_grip_controls_verified=6,historical_precision_batches_verified=3,
  known_division_cases_completed=sum(records[n]['success'] for n in ('nominal','mirrored','minus18','plus12')),
  known_division_case_count=4,
  previous_new_case_tasks_completed=sum(records[f'fresh-{i:02d}']['success'] for i in range(1,7)),

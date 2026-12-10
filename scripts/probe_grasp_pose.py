@@ -8,8 +8,10 @@ from synthetic_appendix import ExposureScene
 out=root/'results/grasp-pose-development';out.mkdir(exist_ok=True)
 physical=root/'src/stable_grasp_division.py';digest=hashlib.sha256(physical.read_bytes()).hexdigest()
 (root/'results/robust-development/source-snapshots'/(digest+'.py')).write_bytes(physical.read_bytes())
-parser=argparse.ArgumentParser();parser.add_argument('cases',nargs='*',default=['nominal','fresh-01','fresh-05','plus12']);parser.add_argument('--tag',default='tactile1');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('cases',nargs='*',default=['nominal','fresh-01','fresh-05','plus12']);parser.add_argument('--tag',required=True);args=parser.parse_args()
+if any(c in args.tag for c in '/\\:'):parser.error('Use a simple unused tag, without path separators')
 for name in args.cases:
+ if (out/(args.tag+'-'+name+'.json')).exists():parser.error('Report already exists; choose a new tag to preserve earlier evidence')
  spec=json.loads((root/'results/operative-v2'/f'{name}.json').read_text(encoding='utf-8'))
  s=StableGraspDivision(TissueConfig(**spec['config']),scenario=Scenario(**spec['scenario']))
  try:

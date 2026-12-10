@@ -1,6 +1,6 @@
 # Robustez de contacto, exposición y división: revisión 3
 
-10 de diciembre de 2026. La matriz final está en curso. No confundir los éxitos de desarrollo con validación independiente ni una pinza que sostiene el núcleo con una tarea completa.
+10 de diciembre de 2026. La matriz final está completa: 10/10 regresiones, 8/10 casos nuevos y 10/10 controles. No confundir los éxitos de desarrollo con validación independiente ni una pinza que sostiene el núcleo con una tarea completa.
 
 ## Modelo de contacto y alcance
 
@@ -49,3 +49,11 @@ La GUI mantiene A movimientos, K división, P/R pausa/reanudar, S parada bloquea
 ## Ruta anatómica solicitada
 
 [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) conserva las cinco fases: acceso por puertos, exposición/liberación, control del mesoapéndice, cierre antes de sección de base y extracción en bolsa. Se especifican evidencias físicas y condiciones de paso. El banco actual carece de anatomía conectada y calibrada, vasos, hemostasia, cierre de base, bolsa, puertos funcionales y ECM. No es una apendicectomía validada.
+
+## Cierre de la validación
+
+Las cuatro geometrías conocidas y los seis casos observados de la revisión previa completan ahora la tarea. En las diez situaciones nuevas, `unseen-05` y `unseen-06` se detienen después de 38 cortes; el grafo sigue conectado y el agarre se mantiene. Motivos: contacto no previsto de la herramienta y límite del seguimiento, respectivamente. Ambos son fallos de tarea y requieren recuperación supervisada aún no implementada.
+
+La auditoría final verifica treinta casos únicos y doce fuentes comunes, además de GUI y grabación. `integrity_verified=true` y `all_expectations_passed=false`. Se hicieron algunos ensayos por caso en paralelo con idéntico manifiesto. `unseen-09` se repitió al coordinar los escritores; ambas ejecuciones completaron con las mismas métricas mecánicas registradas y solo cuenta como un caso. Su primer resumen y el segundo informe se conservan; los detalles están en `execution-notes.json`. Las inicializaciones redundantes interrumpidas no se cuentan como ensayos completos.
+
+Los casos nuevos no se usaron para ajustar esta versión. Si se usan ahora para corregir, deben pasar a regresión y fijarse otros independientes. Los manifiestos y protecciones de escritura preservan fuentes/condiciones anteriores. El script de resumen solo debe ejecutarse tras terminar los escritores, y no repite física.

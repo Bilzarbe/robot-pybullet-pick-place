@@ -1,30 +1,32 @@
-# dVRK: agarre, coordinación y división de un tubo sintético
+# dVRK: exposición y división de un fantoma sintético
 
-**Revisión 3 en validación:** contacto de penalización elástico y observación ampliada. Pasan las cuatro geometrías conocidas, incluida +12°; los lotes completos de regresión, situaciones nuevas y controles siguen en ejecución. `iniciar.ps1` abre la candidata `src/robust_ui.py`; `-Escena division-v2` conserva la escena anterior. [Método y límites](docs/ROBUSTEZ_V3.md), [estado](docs/ESTADO.md) y [cinco fases objetivo](docs/FLUJO_OPERATORIO.md). Las cifras y medios previos que siguen son históricos hasta cerrar la matriz.
+Dos PSM clásicos del da Vinci Research Kit sujetan y exponen un tubo masa-muelles; el segundo contacta un parche separado y divide una sección autorizada. Se verifica separación física y agarre, con autorización, pausa y parada. La revisión 3 usa contacto de penalización elástico en núcleo y mordazas, observación ampliada y control con estado exacto del simulador. [Modelo y límites](docs/ROBUSTEZ_V3.md).
 
-Laboratorio con dos PSM clásicos del da Vinci Research Kit y un tubo deformable masa-muelles. El primero agarra y expone; el segundo contacta un parche de ensayo y puede dividir una sección del tubo mediante una envolvente virtual de corte. Se eliminan conexiones físicas y caras, se verifica que el segmento quede desconectado y se eleva conservando el agarre. La vista principal procede de una cámara virtual. Hay autorización, pausa y parada de ambos brazos. [Modelo, pruebas y límites](docs/ACCESO_Y_CORTE_V2.md).
+**Resultados: 10/10 regresiones, 8/10 situaciones nuevas y 10/10 controles.** +12° y los fallos de agarre anteriores completan ahora la tarea. Los dos fallos nuevos dejan 38/40 enlaces de sección cortados y parada: no son tareas completadas. Se conservan íntegros, sin ajustar el controlador al lote nuevo. El cambio de contacto no es calibración frente a hardware ni validación quirúrgica.
 
-Hay **dos PSM activos y una cámara virtual sin brazo ECM**. El corte usa la pinza original con una envolvente virtual, sin un modelo de fuerzas de tijeras. No hay cierre del muñón, vasos, hemostasia ni anatomía calibrada; no es una apendicectomía validada. El parche de contacto sigue separado del tubo; la división sí cambia la conectividad del propio tubo. Véanse [la versión bimanual anterior](docs/BIMANUAL.md) y [el fantoma](docs/APENDICE_SINTETICO.md).
+## Ver la escena
 
-## Ver la escena actual
+![Cámara virtual: división del fantoma en +12°](results/operative-v3/demo.gif)
 
-![Cámara virtual: división mecánica del tubo](results/operative-v2/demo.gif)
+[Animación de +12°](results/operative-v3/demo.gif), [sección separada](results/operative-v3/demo-division.png) y [mediciones](results/operative-v3/measurements.png). El vídeo usa física DIRECT, renderizado CPU y tiempo simulado; el cálculo es más lento que tiempo real.
 
-[Animación de división](results/operative-v2/demo.gif) e [imagen del segmento separado](results/operative-v2/demo.png). Se conservan la [animación bimanual anterior](results/bimanual/demo.gif) y sus [gráficas](results/bimanual/measurements.png). Los GIF usan renderizado CPU y tiempo simulado; el cálculo es más lento que tiempo real.
-
-Para abrir la ventana con controles de operador:
+## Abrir la ventana
 
 ```powershell
-.\.venv\Scripts\python.exe src\operative_ui.py
+.\.venv\Scripts\python.exe src\robust_ui.py
 ```
 
-Con la ventana enfocada: **A** autoriza movimientos, **K** autoriza la división, **P** pausa, **R** continúa y **S** enclava la parada de ambos brazos. **C/O** alterna cámara y vista general. `iniciar.ps1` abre esta interfaz y espera A y K; `-Demo` autoriza una demostración automática y `-Rapido` la ejecuta sin ventana. `-Escena bimanual` conserva la primera escena de dos contactos, `-Escena apendice` la exposición de un brazo y `-Escena precision` el cubo.
+Con la ventana enfocada: **A** autoriza movimientos; **K**, división; **P/R**, pausa/reanudar; **S**, parada bloqueada de ambos brazos; **C/O**, vistas. La parada mantiene consignas y deja evolucionar la física. La GUI se verificó con A/P/R/K/P/S antes del corte; no se atribuye a esa prueba una división completa.
 
-La referencia anterior de un brazo pasó **11/11 comprobaciones** y su suite adaptable **9/9**: seis exposiciones y tres controles. Mantuvo un **96–100 % de visibilidad geométrica**, con entre tres y nueve acciones. Se conserva como regresión: [resumen](results/appendix-adaptive/summary.json) y [animación de un brazo](results/appendix-adaptive/demo.gif). Las suites bimanuales se registran por separado y distinguen exposición del tejido, visibilidad directa con herramientas y contexto; la herramienta puede ocultar el punto de contacto. Son pruebas finitas con estado conocido, sin evidencia de autonomía quirúrgica general.
+`iniciar.ps1` abre esta interfaz. `-Demo` autoriza una demostración automática; `-Rapido` ejecuta DIRECT. `-Escena division-v2` conserva la versión previa; `bimanual`, `apendice` y `precision` conservan los bancos anteriores. [Animación v2](results/operative-v2/demo.gif) y [bimanual inicial](results/bimanual/demo.gif).
 
-La versión integrada corrige el acceso del planificador en −18° y completa **3/4 geometrías conocidas de división** (nominal, invertida y −18°). +12° se detiene por exposición antes del corte, una regresión respecto a la versión anterior. Solo **1/6 situaciones nuevas** se completa; persisten fallos de agarre, deformación y exposición. No hay autonomía general. Las huellas, condiciones y fallos se conservan en `results/operative-v2/`; los resultados históricos siguen disponibles.
+## Alcance y continuidad
 
-El segundo instrumento sigue la sección y los puentes que continúan unidos tras un corte parcial; la cámara se centra en la fase activa y se mide contacto con el fantoma. La envolvente y la pinza no equivalen a tijeras validadas. [Estado y próximos pasos](docs/ESTADO.md).
+Hay dos Classic PSM y cámara virtual sin ECM. El núcleo sigue rígido; el contacto elástico es un modelo de ingeniería sin validación de tejido. El parche no es mesoapéndice y la pinza con envolvente virtual no equivale a tijeras validadas. No hay anatomía calibrada, vasos/hemostasia, cierre del muñón, puertos funcionales ni extracción en bolsa. No es una apendicectomía validada ni una réplica Xi/da Vinci 5.
+
+Las cinco fases solicitadas están especificadas en [FLUJO_OPERATORIO.md](docs/FLUJO_OPERATORIO.md), con criterios y carencias. Para retomar: [ESTADO](docs/ESTADO.md), [PLAN](docs/PLAN.md), [DECISIONES](docs/DECISIONES.md), [DIARIO](docs/DIARIO.md) y [AGENTS.md](AGENTS.md). La próxima corrección debe abordar acceso/seguimiento tras corte parcial, antes de ampliar las subtareas destructivas.
+
+`scripts/verify_operative_v3.py` verifica treinta informes y sus fuentes, GUI y grabación sin repetir física. Integridad verdadera no significa todas las tareas superadas. Las suites `validate_operative_v3.py --group regression`, `--group new` y `--group controls` reproducen física; un lote con tareas fallidas devuelve 1. No mezclar fuentes o parámetros diferentes en la carpeta validada.
 
 ## Regresión de precisión anterior
 
@@ -86,6 +88,10 @@ El factor de tiempo real del informe mide solo el cálculo de controles y pasos 
 
 ## Estructura
 
+- `src/contact_stable_division.py` y `src/robust_ui.py`: banco actual de contacto/exposición/división e interfaz nativa.
+- `src/observed_division.py` y `src/robust_division.py`: observación, acceso y componentes de control usados por la revisión actual; los otros controladores experimentales no se promocionan sin pruebas.
+- `scripts/validate_operative_v3.py` y `scripts/verify_operative_v3.py`: reproducción física y auditoría de la matriz actual.
+- `docs/FLUJO_OPERATORIO.md`: requisitos de las cinco fases anatómicas, con capacidades aún pendientes.
 - `src/dvrk_pick_place.py`: regresión de precisión, cinemática inversa, control, grabación y evaluación del PSM.
 - `src/synthetic_appendix.py`: fantoma, muelles, medidas y supervisor; referencia programada.
 - `src/adaptive_exposure.py`: control por realimentación y escenarios geométricos.
@@ -109,7 +115,7 @@ El modelo mecánico representa un PSM del dVRK clásico y no una réplica del Xi
 .\.venv\Scripts\python.exe scripts\record_exposure.py
 ```
 
-Los JSON guardan eventos, medidas, condiciones y huellas del código. Para recrear la gráfica se usa `scripts/plot_exposure.py`, con las dependencias opcionales de `requirements-analysis.txt`. Ese entorno de análisis está separado del simulador.
+Los JSON guardan eventos, medidas, condiciones y huellas del código. La gráfica actual se recrea con `.tools/analysis/Scripts/python.exe scripts/plot_operative_v3.py`; `scripts/plot_exposure.py` conserva la gráfica de un brazo. Las dependencias opcionales de `requirements-analysis.txt` y el entorno de análisis están separados del simulador.
 
 ## Referencias
 

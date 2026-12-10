@@ -86,3 +86,13 @@ Se probó GUI OpenGL con A/P/R/K/P/S, incluyendo parada desde PAUSED durante apr
 El usuario fijó cinco fases del objetivo anatómico. `FLUJO_OPERATORIO.md` registra requisitos y evidencias faltantes: acceso/puertos, exposición/liberación, meso vascular, cierre antes de sección y extracción en bolsa. Se revisó el texto de la AEC y se separó la referencia laparoscópica de la arquitectura robótica. No hay ninguna de esas fases completas validada como procedimiento clínico.
 
 Están ejecutándose diez regresiones, diez situaciones nuevas y diez controles con las mismas fuentes. No ajustar al lote nuevo ni ocultar sus detenciones. La revisión de contacto cambia el modelo y no equivale a calibración frente a hardware.
+
+## 2026-12-10: cierre de robustez v3
+
+Matriz cerrada con doce fuentes congeladas: 10/10 regresiones (4 conocidas y 6 observadas), 8/10 nuevas independientes y 10/10 controles. `unseen-05` y `unseen-06` paran tras 38/40 enlaces cortados, con grafo conectado y agarre bilateral: contacto no previsto y límite de seguimiento. No se retocó el controlador con el lote nuevo. Auditoría de treinta casos, GUI y grabación con integridad verdadera y todas las expectativas falsas por esos dos fallos.
+
+Se ejecutaron casos finales en paralelo con el mismo manifiesto y fuentes. Al coordinar escritores, `unseen-09` llegó a repetirse; ambas ejecuciones completaron con las mismas métricas mecánicas comparadas. Se conserva primer resumen y segundo informe completo, y solo cuenta una vez. Se interrumpieron inicializaciones redundantes de `fresh-06` y `unseen-10`; sus informes válidos son los completados por los trabajadores por caso. `execution-notes.json` documenta la agregación sin inventar ensayos completos.
+
+Se verificaron los tres lotes históricos de precisión en una copia de caché usando `--summarize-only`, sin repetir física ni modificar los informes originales. Huella del controlador intacta, 100/100 y 20/20 por debajo de 2 mm, cinco negativos correctos. Auditoría nueva en `results/operative-v3/historical-precision-audit.json`.
+
+Código congelado y primer conjunto de evidencias subidos en `0b58e1410c20950bd035268bda7cd53bc3ccca4e`, con hash remoto y doce blobs de fuente verificados. El cierre completo de informes y documentación se guarda después. Todos los lotes y la ventana han terminado. Próximo paso: acceso/seguimiento y recuperación tras corte parcial; después puertos, anatomía conectada, meso vascular, cierre verificable y bolsa según las cinco fases solicitadas.

@@ -9,7 +9,8 @@ from observed_division import ObservedDivision
 from settled_grasp_division import SettledGraspDivision
 from load_aware_division import LoadAwareDivision
 from contact_stable_division import ContactStableDivision
-parser=argparse.ArgumentParser();parser.add_argument('cases',nargs='+');parser.add_argument('--tag',default='dev1');parser.add_argument('--stable',action='store_true');parser.add_argument('--camera-only',action='store_true');parser.add_argument('--settled',action='store_true');parser.add_argument('--load-aware',action='store_true');parser.add_argument('--contact-stable',action='store_true');parser.add_argument('--debug-contacts',action='store_true');parser.add_argument('--radius',type=float);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('cases',nargs='+');parser.add_argument('--tag',required=True);parser.add_argument('--stable',action='store_true');parser.add_argument('--camera-only',action='store_true');parser.add_argument('--settled',action='store_true');parser.add_argument('--load-aware',action='store_true');parser.add_argument('--contact-stable',action='store_true');parser.add_argument('--debug-contacts',action='store_true');parser.add_argument('--radius',type=float);args=parser.parse_args()
+if any(c in args.tag for c in '/\\:'):parser.error('Use a simple unused tag, without path separators')
 out=ROOT/'results/robust-development';out.mkdir(exist_ok=True)
 sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (ROOT/'src').glob('*.py')}
 archive=out/'source-snapshots';archive.mkdir(exist_ok=True)
@@ -20,6 +21,7 @@ stable=ROOT/'src/stable_grasp_division.py'
 for name in ('observed_division.py','settled_grasp_division.py','load_aware_division.py','contact_stable_division.py'):
  f=ROOT/'src'/name;(archive/(sources[name]+'.py')).write_bytes(f.read_bytes())
 for name in args.cases:
+ if (out/f'{args.tag}-{name}.json').exists():parser.error('Report already exists; choose a new tag to preserve earlier evidence')
  spec=json.loads((ROOT/'results/operative-v2'/f'{name}.json').read_text(encoding='utf-8'))
  settings={} if args.radius is None else {'angular_contact_radius_m':args.radius}
  cls=ContactStableDivision if args.contact_stable else LoadAwareDivision if args.load_aware else SettledGraspDivision if args.settled else ObservedDivision if args.camera_only else StableGraspDivision if args.stable else RobustDivision

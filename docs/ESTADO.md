@@ -2,59 +2,86 @@
 
 Actualizado: 10 de diciembre de 2026, Europe/Madrid.
 
-## Trabajo en curso: robustez y flujo operatorio
-
-La candidata `src/contact_stable_division.py` está congelada: contacto de penalización elástico en el núcleo/mordazas, observación ampliada, alivio proximal y reobservación de rutas. [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md) detalla parámetros, cambios de modelo y límites. Las fuentes anteriores se conservan; los ensayos de `results/robust-development/` son desarrollo, no validación independiente. Están ejecutándose diez regresiones y diez controles en `results/operative-v3/`; los diez casos nuevos se ejecutarán con las mismas fuentes. La GUI A/P/R/K/P/S ya terminó por parada del operador antes del corte. El usuario ha fijado cinco fases para el objetivo de procedimiento; [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) registra requisitos, referencias y carencias físicas. No atribuir al ensayo aislado de corte control vascular, cierre del muñón ni extracción en bolsa. Las cifras siguientes siguen describiendo la última versión entregada.
-
 ## Situación actual
 
-La versión integrada usa `src/adaptive_access.py`, `src/tracking_division.py` y la GUI `src/operative_ui.py`. Hay dos PSM clásicos dVRK, un fantoma híbrido masa-muelles, cámara virtual y división local de conexiones físicas. El acceso del planificador en −18° está corregido: orientación de muñeca, rutas laterales y contacto medido permiten completar ambos contactos y 2,5 s adicionales de mantenimiento. Ese caso también completa división y elevación conservando el agarre.
+La escena predeterminada usa `src/contact_stable_division.py` y la GUI `src/robust_ui.py`. Dos PSM clásicos dVRK sujetan y exponen un tubo masa-muelles, contactan un parche separado y dividen una sección autorizada del propio tubo. La cámara es virtual y el controlador utiliza el estado exacto del simulador. No hay robot físico, paciente ni validación quirúrgica.
 
-La división sigue una sección que se mueve. Tras un corte parcial apunta a un puente material autorizado que siga unido, en vez de al promedio de extremos ya separados. Solo puede eliminar los 40 enlaces de la sección autorizada, dentro de 3,5 mm; la punta debe estar a menos de 1,5 mm del objetivo local vigente. No hay fijaciones al robot ni teletransporte del tejido.
+**Corregidos en este banco: exposición/corte de +12° y los cinco fallos de los seis casos observados de la revisión anterior.** Se conserva −18° con acceso, división y 2,5 s adicionales de mantenimiento. Las cuatro geometrías conocidas y los seis casos antes nuevos completan ahora la tarea. Los diez casos verdaderamente nuevos completan 8/10; los dos fallos son cortes parciales, no operaciones completadas.
 
-## Resultados de la versión integrada
+El cambio incluye contacto de penalización elástico en núcleo y mordazas, renovación de contactos a escala milimétrica, observación más oblicua, seguimiento de puentes materiales restantes y alivio proximal de tensión. Es un cambio de modelo y control; no una calibración contra tejido o hardware. El núcleo sigue siendo rígido y las mordazas lo sostienen por contacto/fricción, sin restricciones al robot ni teletransporte.
 
-| Grupo congelado | Resultado | Límite |
+## Resultados finales, separados por grupo
+
+| Grupo congelado | Resultado | Interpretación |
 |---|---:|---|
-| Acceso −18°, con 2,5 s extra | 1/1 | Ensayo conocido |
-| División: nominal, invertido, −18°, +12° | 3/4 | +12° pierde exposición antes del corte; cero enlaces cortados |
-| Seis situaciones nuevas, semilla 247813 | 1/6 | No se ajustó el controlador tras observarlas |
-| Diez controles | 10/10 | Nueve sin corte y uno con parada tras primer paso, sin cambios posteriores |
+| Cuatro divisiones conocidas: nominal, invertida, −18°, +12° | 4/4 | Incluye el caso +12° antes fallido |
+| Seis situaciones de la revisión anterior, ahora regresión | 6/6 | Se usaron para ajustar; no son independientes |
+| Diez situaciones nuevas, semilla 914027 | 8/10 | Dos detenciones después de un corte parcial |
+| Diez controles | 10/10 | Nueve sin corte y uno con parada tras primer paso |
+| Seis negativos complementarios de variantes, sin cerrar pinza | 6/6 | No se cuentan como tareas de división |
 
-Los seis casos nuevos fallan, respectivamente: compresión del agarre, deformación, falta de acción de exposición, éxito, pérdida de agarre y falta de acción de exposición. Las detenciones de positivos son tareas fallidas. El caso +12° es una regresión respecto al controlador de división anterior, que se conserva. No sumar porcentajes entre versiones. La nueva observabilidad mide caras de los labios y superficie vecina, no el antiguo objetivo del suelo; sus porcentajes no son comparables.
+`results/operative-v3/status.json` verifica treinta informes de casos únicos, sus doce fuentes comunes, condiciones, topología, distancias, fuerzas, penetración y consignas tras parada, además de GUI y grabación. `integrity_verified=true`; **`all_expectations_passed=false`** por los dos positivos nuevos fallidos. Los controles que se detienen correctamente se cuentan aparte de los éxitos de tarea.
 
-La cámara sigue la sección y hay telemetría de contactos nativos de la herramienta con el fantoma. Son aproximaciones de simulación, no fuerzas de tijeras calibradas. Los controles comprueban falta de autorizaciones, pinza abierta, ausencia de corte, zona incorrecta, oclusión, fuerza, dominio y paradas antes/después del primer paso. Una parada tras cortar conserva la topología alcanzada: no reconstruye ficticiamente el tejido.
+Los positivos completados respetan las alarmas del ensayo. Entre ellos, máximo normal 0,467 N, máxima deformación axial 0,591 y máximo solapamiento nativo núcleo–mordazas 0,101 mm, por debajo de la cota de ingeniería de 0,4 mm. Las fuerzas son contactos nativos del motor, no fuerzas de tijeras ni daño tisular calibrados.
 
-La GUI OpenGL se probó con A/P/R/K/S: autorizar, pausar, reanudar, autorizar corte y parar. La prueba terminó antes de cortar y dejó ambas consignas y esfuerzo constantes, cero enlaces cortados y tubo conectado. No atribuirle una división completa. El vídeo de −18° sí ejecutó física completa en DIRECT con renderizado CPU y es más rápido que el cálculo real.
+## Fallos pendientes exactos
 
-## Archivos y reproducción
+| Caso nuevo | Motivo de parada | Estado conservado |
+|---|---|---|
+| `unseen-05` | `working_arm_unintended_tissue_contact` | 38/40 enlaces de sección cortados, grafo aún conectado y agarre bilateral |
+| `unseen-06` | `section_tracking_budget` | 38/40 enlaces de sección cortados, grafo aún conectado y agarre bilateral |
 
-- [Método, umbrales y límites](ACCESO_Y_CORTE_V2.md).
-- [Animación de −18°](../results/operative-v2/demo.gif), [sección separada](../results/operative-v2/demo-division.png), [mediciones](../results/operative-v2/measurements.png).
-- `results/operative-v2/`: manifiestos y resúmenes separados, informes y huellas; `scripts/verify_operative_v2.py` verifica evidencias guardadas.
-- `iniciar.ps1` abre `operative_ui.py`: A movimientos, K división, P/R pausa/reanudar, S parada bloqueada, C/O vistas. `-Demo` autoriza automáticamente; `-Rapido` ejecuta DIRECT.
-- `scripts/validate_operative_v2.py --group regression`, `--group new` y `--group controls` repiten física. Un lote con positivos fallidos devuelve 1; no ocultar esos fallos.
-- `results/access-v2/` y `tracking-v2/` conservan pruebas de desarrollo y errores previos; no son validación independiente.
+En ambos permanecen dos enlaces de la sección. Las consignas de ambos brazos y la topología quedan mantenidas tras STOP, mientras la física continúa. No hay recuperación supervisada de un corte parcial implementada ni reconstrucción ficticia del tejido. La primera alarma detecta contacto ya ocurrido: no presentarla como prevención de ese contacto.
 
-Usar `.venv/Scripts/python.exe`; dependencias fijadas en `requirements.txt`. Python 3.11.15, PyBullet 3.2.7, NumPy 2.2.6, Pillow 11.3.0. Análisis opcional en `.tools/analysis`, sin subir entornos ni cachés. El cálculo es más lento que tiempo real.
+Estos diez casos ya se han observado. Si se usan para corregir, pasan a regresión en una nueva revisión y hace falta otro lote independiente. Conservar intactos los informes v3. No se han vuelto a validar todas las geometrías amplias de versiones anteriores (+30°, +18° y otros rangos); no afirmar robustez universal.
 
-## Alcance
+## Método y parámetros
 
-Investigación en simulación: tubo masa-muelles con núcleo macizo de agarre, parche elástico separado, dos Classic PSM y cámara virtual con estado perfecto. No es un Xi/da Vinci 5 ni una apendicectomía validada. Se mantiene la pinza original con envolvente virtual de corte; faltan tijeras y contacto blando calibrados, anatomía conectada, vasos, cierre del muñón, hemostasia, percepción desde imagen, ECM y puertos funcionales. El lecho coloreado es visual. Las alarmas son reactivas y las rutas muestreadas no garantizan ausencia continua de colisiones.
+- Contacto de penalización declarado: 5.000 N/m y 2 N·s/m en núcleo y mordazas; núcleo rígido. Renovación de contactos 0,5 mm, 80 iteraciones, pasos de 1 ms y sin subpasos añadidos.
+- Se mantienen fricción, radio angular de 0,8 mm y alarmas de resultante 0,25 N, suma normal 0,8 N y deformación axial 0,65. Las alarmas son reactivas y no garantizan cotas estrictas.
+- Banco de 96 vistas virtuales, separación entre exposición sin oclusión intencional de la segunda herramienta, visibilidad directa y contexto. No hay ECM ni interpretación de imagen.
+- Dos contactos sobre parche: ≥ 1 mN durante ≥ 70 pasos cada uno. El parche sigue separado mecánicamente del tubo: no es mesoapéndice.
+- Solo se cortan los 40 enlaces de la sección autorizada, dentro de 3,5 mm; la punta debe estar a ≤ 1,5 mm del objetivo material local vigente. Se verifica grafo desconectado y aumento de separación entre anillos > 2 mm, con agarre mantenido. Tras un paso parcial se apunta a un puente restante, no a un centro abandonado por los extremos.
+- El planificador conserva muestras y márgenes; no garantiza ausencia continua de colisiones. Las rutas no disponibles se reobservan manteniendo consignas, con guardas activas.
+
+Detalles y procedencia: [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md). No sumar porcentajes entre versiones, rangos ni modelos de contacto distintos.
+
+## Interfaz, medios y reproducción
+
+La GUI OpenGL registró A/P/R/K/P/S, incluyendo parada desde PAUSED durante aproximación: cero enlaces cortados, grafo conectado y consignas/esfuerzo mantenidos. No fue una división completa en GUI. La grabación de +12° sí completó división y elevación en DIRECT con renderizado CPU; se inspeccionaron imagen y gráficas. El cálculo es más lento que tiempo real; los GIF usan tiempo simulado.
+
+- [Animación de +12°](../results/operative-v3/demo.gif), [sección separada](../results/operative-v3/demo-division.png), [mediciones](../results/operative-v3/measurements.png).
+- [Verificación final](../results/operative-v3/status.json), resúmenes y manifiestos separados en `results/operative-v3/`.
+- `iniciar.ps1`: GUI con A movimientos, K división, P/R pausa/reanudar, S parada bloqueada, C/O vistas. `-Demo` autoriza la demostración y `-Rapido` ejecuta DIRECT. `-Escena division-v2` conserva la versión anterior.
+- `.venv/Scripts/python.exe scripts/verify_operative_v3.py` comprueba evidencias sin repetir física. Un código 0 indica integridad; no equivale a todas las tareas superadas.
+- `scripts/validate_operative_v3.py --group regression`, `--group new`, `--group controls` repiten física. Un lote con positivos fallidos devuelve 1. Los manifiestos rechazan mezclar otras fuentes/condiciones en esta carpeta.
+- `scripts/summarize_operative_v3.py` solo agrega informes completos y debe usarse después de terminar los escritores. La ejecución por casos en paralelo y una repetición de `unseen-09` están documentadas en `execution-notes.json`; la repetición no se cuenta como otro caso.
+
+Se mantienen dependencias fijadas en `requirements.txt`; usar `.venv/Scripts/python.exe`. Análisis gráfico opcional con `.tools/analysis/Scripts/python.exe scripts/plot_operative_v3.py`. No subir entornos, cachés ni datos personales de la máquina.
+
+## Ruta anatómica solicitada
+
+Las cinco fases están en [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md): acceso por puertos, exposición/liberación, control del mesoapéndice, cierre antes de sección de base y extracción en bolsa. Se especifican evidencias físicas y condiciones de paso. **Aún faltan** pared y puertos funcionales, anatomía conectada y calibrada, adherencias, vasos/hemostasia, cierre y estanqueidad del muñón, bolsa y extracción. El corte actual usa la pinza original con envolvente virtual, no tijeras validadas.
+
+Hay dos Classic PSM y cámara virtual; no es una réplica Xi/da Vinci 5. La configuración Xi de cuatro funciones es una referencia, no cuatro brazos activos. El modo actual es un banco de investigación, no un procedimiento de apendicectomía completo.
 
 ## Historial preservado
 
-- División anterior `ad22ab7`: 2/4 geometrías y 5/5 controles; planificador separado 2/3 y 3/6 nuevos; mantenimiento 3/5 y 3/8 nuevos. Sus 41 informes y fuentes permanecen intactos, con `results/research-status.json` y `scripts/verify_research_state.py`.
+- Código congelado actual en `0b58e14`, con igualdad del hash local/remoto verificada; esta actualización incorpora los resultados completos y el cierre documental.
+- Revisión integrada anterior `624c1cb`/`4856ff9`: 3/4 divisiones conocidas, 1/6 nuevas y 10/10 controles. Sus fuentes originales e informes permanecen intactos en `results/operative-v2/`.
+- Versión `ad22ab7`: mantenimiento, planificación y división separados, 41 informes y fallos preservados. [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md).
 - Bimanual inicial `fc09f8a`: 4/5 y 7/7 controles. [BIMANUAL.md](BIMANUAL.md).
-- Precisión rígida v2: 100/100 nuevos y 20/20 regresiones por debajo de 2 mm, máximo de los cien inferior a 0,267 mm; cinco negativos correctos. Fuente y parámetros sin cambios, no se repitió física. [PRECISION_V2.md](PRECISION_V2.md).
+- Precisión rígida: se verificaron los tres lotes guardados y su huella sin repetir física: 100/100 nuevos y 20/20 regresiones por debajo de 2 mm; cinco negativos correctos. [Auditoría histórica](../results/operative-v3/historical-precision-audit.json), [PRECISION_V2.md](PRECISION_V2.md). Es otro objetivo y otro modelo.
 - Fantoma de un brazo: 11/11 controles de referencia y 9/9 de exposición adaptable. [APENDICE_SINTETICO.md](APENDICE_SINTETICO.md).
-- Modelo externo SurRoL Classic PSM fijado a `a903fa6de40b41e1cad12ddd2d4a6758ec78e817`; licencia y huellas conservadas en `assets/dvrk_psm/PROVENANCE.json`.
+- SurRoL Classic PSM fijado a `a903fa6de40b41e1cad12ddd2d4a6758ec78e817`; licencia y huellas conservadas en `assets/dvrk_psm/PROVENANCE.json`.
+- Intentos de desarrollo, fallos e instantáneas de fuentes en `results/robust-development/`; su resumen no es validación independiente. No promover los prototipos alternativos al controlador vigente sin nuevas pruebas.
 
 ## Próximo paso exacto
 
-1. Resolver agarre y exposición de los cinco fallos nuevos y la pérdida de exposición +12° sin relajar alarmas para elevar el porcentaje. Al usarlos para ajustar pasan a ser regresiones; congelar otro conjunto independiente.
-2. Planificar reobservación de la sección durante el acceso y recuperación supervisada tras corte parcial. No reanudar automáticamente una parada bloqueada.
-3. Definir anatomía y criterios con especialistas; validar contacto blando, instrumento y física de corte, estructuras conectadas y cierre antes de atribuir relevancia quirúrgica.
-4. Incorporar incertidumbre y percepción desde cámara, ECM y puertos con trayectos válidos.
+1. Reproducir `unseen-05` y `unseen-06` como regresiones: acceso al puente que queda tras 38 cortes, concordancia entre colisiones físicas y geometría del planificador, y seguimiento de la sección. Registrar contactos detallados antes de decidir una corrección. No aumentar envolvente, relajar alarmas ni contar un corte parcial como éxito.
+2. Diseñar recuperación supervisada tras corte parcial, preservando topología y sin reanudar automáticamente una parada bloqueada. Congelar otra muestra independiente después de corregir.
+3. Implementar espacio abdominal/puertos y anatomía conectada con meso y continuidad vascular sintética observable. Definir materiales y criterios con especialistas y fantomas; evaluar otro motor si este híbrido no aporta contacto adecuado.
+4. Añadir cierre verificable de base/luz y prueba de fuga antes de sección; después contención y extracción en bolsa. No sustituir pruebas físicas por indicadores escritos por el propio planificador.
+5. Sustituir estado perfecto y cámara virtual por percepción con incertidumbre y un ECM con trayectos válidos antes de atribuir generalización fuera del simulador.
 
-GitHub privado: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), rama `main`. Controlador congelado en `624c1cb`; evidencias y documentación subidas en `4856ff9`, con igualdad del hash local y remoto verificada. El cierre posterior solo modifica documentación. Verificación final de 21 informes, GUI y grabación en `results/operative-v2/status.json`: integridad verdadera y todas las expectativas falsas por los seis positivos fallidos. Los lotes y la ventana han terminado. Para retomar: leer este estado, [PLAN.md](PLAN.md), [DECISIONES.md](DECISIONES.md), [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md), comprobar git, resúmenes y huellas.
+GitHub privado: [Bilzarbe/robot-pybullet-pick-place](https://github.com/Bilzarbe/robot-pybullet-pick-place), rama `main`. Todos los lotes y la ventana han terminado. Para retomar: leer este estado, [PLAN.md](PLAN.md), [DECISIONES.md](DECISIONES.md), [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md) y [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md); comprobar git, resúmenes y fuentes.

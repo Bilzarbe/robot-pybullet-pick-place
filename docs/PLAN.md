@@ -93,7 +93,7 @@ Detalle: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). La división 
 - [x] Probar GUI A/P/R/K/S sin confundir su parada antes del corte con una división completa.
 - [x] Cerrar verificación de diez controles (10/10) y evidencias: 21 informes, GUI y grabación, con integridad verificada.
 - [x] Subir código y evidencias al repositorio privado: `4856ff9`, hash local y remoto comprobados.
-- [ ] Resolver la regresión +12° y los cinco fallos nuevos de agarre/exposición; después usar otro lote independiente.
+- [x] Resolver +12° y los cinco fallos de los seis casos observados, dentro de la revisión 3 de contacto; evaluar otro lote independiente: 8/10 nuevas, con dos cortes parciales pendientes.
 
 Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md). Los hitos previos son históricos; no describen las limitaciones exactas de esta versión integrada.
 
@@ -105,13 +105,23 @@ Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.
 - [x] Añadir alivio proximal de tensión antes del trabajo, conservando exposición lateral.
 - [x] Verificar GUI A/P/R/K/P/S y parada desde PAUSED, sin corte y con consignas de ambos brazos mantenidas.
 - [x] Grabar +12° completo con física DIRECT y renderizado CPU; inspeccionar imagen y gráficas.
-- [ ] Cerrar diez regresiones, diez situaciones nuevas y diez controles, verificando fuentes y fallos.
+- [x] Cerrar diez regresiones (10/10), diez situaciones nuevas (8/10) y diez controles (10/10), con fuentes y fallos verificados.
 - [ ] Subir resultados y documentos a GitHub y comprobar igualdad con el remoto.
 - [ ] Calibrar material/contacto con fantomas y revisar el modelo con especialistas antes de atribuir relevancia quirúrgica.
 
 Detalle de esta revisión: [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md). No comparar un cambio de modelo de contacto con precisión medida en hardware.
 
-## Hito 5: percepción o aprendizaje
+## Hito 5: anatomía conectada y flujo supervisado
+
+- [ ] Acceso: pared con capas, espacio de trabajo y puertos funcionales; el módulo de apertura/insuflación requiere física propia y supervisión.
+- [ ] Exposición/liberación: ciego, base, referencias anatómicas, geometrías ocultas y adherencias con propiedades declaradas.
+- [ ] Mesoapéndice: lámina conectada y continuidad vascular sintética; control verificable antes de división, sin llamar meso al parche aislado.
+- [ ] Base: lumen y cierre verificables, prueba de fuga y sección condicionada al cierre; familias de lazos/clips/grapadora pendientes de modelar y revisar.
+- [ ] Extracción: bolsa con contención, cierre y paso por puerto, midiendo contactos, rotura y fuga como proxies físicos.
+
+Primero cerrar acceso/seguimiento tras corte parcial de `unseen-05/06` y diseñar recuperación supervisada. No restaurar ficticiamente topología ni reanudar automáticamente STOP. [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) especifica estas cinco fases; aún no existe un procedimiento completo validado.
+
+## Hito 6: percepción o aprendizaje
 
 Antes de ampliar el procedimiento, seguir [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md): acceso/puertos, exposición y adhesiones, meso conectado y control vascular, cierre verificable antes de sección de base, y contención/extracción en bolsa. Todos son requisitos distintos; el tubo cortado no demuestra su cumplimiento. La configuración de puertos debe adaptarse a los instrumentos robóticos, sin convertir la referencia laparoscópica de tres orificios en una regla universal.
 
