@@ -92,6 +92,7 @@ Detalle: [COORDINACION_Y_DIVISION.md](COORDINACION_Y_DIVISION.md). La división 
 - [x] Congelar fuentes y evaluar 3/4 divisiones conocidas y 1/6 nuevas, preservando todos los fallos.
 - [x] Probar GUI A/P/R/K/S sin confundir su parada antes del corte con una división completa.
 - [x] Cerrar verificación de diez controles (10/10) y evidencias: 21 informes, GUI y grabación, con integridad verificada.
+- [x] Subir código y evidencias al repositorio privado: `4856ff9`, hash local y remoto comprobados.
 - [ ] Resolver la regresión +12° y los cinco fallos nuevos de agarre/exposición; después usar otro lote independiente.
 
 Detalle y semántica de las métricas: [ACCESO_Y_CORTE_V2.md](ACCESO_Y_CORTE_V2.md). Los hitos previos son históricos; no describen las limitaciones exactas de esta versión integrada.
