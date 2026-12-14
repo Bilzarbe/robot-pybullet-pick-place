@@ -2,6 +2,14 @@
 
 Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
+## Último avance: agarre observado y acceso v2
+
+`observed_grasp_workspace.py` corrige el establecimiento de agarre del antiguo `independent-04` observando el centro antes de cerrar y evitando una aproximación demasiado baja. Sin cambiar fricción/esfuerzo, la matriz congelada completa **6/6 regresiones, 5/8 nuevas y 4/4 controles**. Nuevos `new-03/05/06` agotan el presupuesto de alineación y son fallos de tarea. `results/workspace-v2/status.json`: integridad verdadera, todas las expectativas falsas. [Detalle y reproducción](AGARRE_OBSERVADO_Y_ACCESO_V2.md).
+
+También pasan cuatro controles físicos de paso/bloqueo con sonda actuada y dos inyecciones de contacto de cámara. Se corrigió la interferencia de hojas con el collar elevando el alojamiento. La cámara limita cambios de consignas y detecta contacto con el fantoma. El control de contacto llegó a ~2,04 N: la alarma reactiva y el enclavamiento no garantizan una cota segura de fuerza.
+
+La inserción probada usa sonda, no PSM completo. Se confirmó que la malla nativa no cubre todo el vástago; un control lejano no produce contacto, mientras el control junto a la herramienta sí lo detecta. Es una limitación pendiente, no cobertura total validada. Próximo paso: los tres fallos nuevos, geometría completa e inserción real del modelo. Anatomía continua/calibrada, visión, gas/sellado, vasos, cierre y bolsa siguen pendientes. Lanzador v3 sin cambios; no hay GUI ni vídeo nuevos. Las secciones siguientes son historia.
+
 ## Último avance: cavidad rígida y cámara motorizada
 
 `workspace_exposure.py` integra techo/suelo/cuatro paredes con colisiones, tres entradas con hojas articuladas de retorno y una cámara propia de tres ejes con motores y vástago físico. Es un prototipo de ingeniería: **no una pared abdominal calibrada, válvula estanca ni réplica del ECM dVRK**. La cámara observa desde la posición/orientación medidas del eslabón. Instrumentos y cámara comienzan insertados antes de autorización; no hay entrada automática validada.

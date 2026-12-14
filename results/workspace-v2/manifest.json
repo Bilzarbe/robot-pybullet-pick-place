@@ -1,0 +1,593 @@
+{
+  "sources": {
+    "src/contact_stable_division.py": "8b902533c2f8619fedd39fe3c57d2f1196113976c95b88e45ebd62cb1c22f9d8",
+    "src/observed_division.py": "5c2749d0e4b9b2ab9de9cb56b4356cc5daad48493d403b6e91472ef3d6127131",
+    "src/robust_division.py": "d3bf93af44a6187b3f939442b374ca98a088c6e7bb70aa2425e147ac8b722069",
+    "src/adaptive_access.py": "d365a3d3207ad03b64afce9a6b1c29ee690c2c90c007673291efe70ddb4e17ad",
+    "src/tracking_division.py": "27e7b17f93a0c3d7b6a3aa7cacbe87c5110208c1c8f2142e7ab889161c183d0b",
+    "src/planned_coordination.py": "4cab2ae47f7f46a46eef1b944e6f49fe496dc8459c0eef4a32628cccaa45a52b",
+    "src/coordinated_exposure.py": "1cdf58d9186d3336ee29332c900e1375199f5e65fc97b8aa786c8a9fb9677127",
+    "src/synthetic_division.py": "20f2f496fa313a5e16e16b81242e4a1fc92e29ad18b1d0ef358dfab019df9ef6",
+    "src/bimanual_exposure.py": "a61af783645a24322e13b6a29fb24a051deac2775b5acfd9e14df1e5b14bf2bd",
+    "src/adaptive_exposure.py": "ebbb5a1c5c7b00fad3d16d72a132583c3a1cd17009135f65c06732bcb6bb1701",
+    "src/synthetic_appendix.py": "0b02e041d9aed3a487717a7bf821b1a7d228e1ec09887b7c2f6188b4d1c0f425",
+    "src/dvrk_pick_place.py": "59c656b0e3b842be97d6ef4f432c550416a25bb7df868588c2d54e20838d626d",
+    "src/observed_grasp_workspace.py": "c6cd4afe71a448daadb5000bd1315b5984406952332e57a50ec50dd7142a3522",
+    "src/access_refinement.py": "c77065ab06ec3655bcb80528ca76478821036ef586ece1f162c288b5ef01906d",
+    "src/workspace_exposure.py": "748ec21af43929913295f3dd30c393a52ab4929dfc79b216baef8d034870aca4",
+    "src/workspace_mechanics.py": "38a98d83df919dd9ba01cb4f417ba80877408b4c1489d20fef6b65854531ea23",
+    "src/gentle_exposure.py": "5005987be078c25bb8b38ac63e80feaf47c50d39339ad96b0b2a36381533d2db",
+    "src/port_exposure.py": "247f11bbda0833693b69fbdb12fef11e644c934cda514e962748328f42391241",
+    "src/access_ports.py": "0111feb19c5caf2b1d679ab089e70b15711a62a0fe0b7177272907d4f004477c",
+    "src/connected_anatomy.py": "302814e344690a4d9749a5fa14a926d31c84d22170b8a228931620d7fe3c7ee0",
+    "scripts/validate_workspace_v2.py": "64713780cbb7884305ff401be88adc9cc8ad9ec35cea73dcc7c007deca511e65"
+  },
+  "seed": 926041,
+  "cases": [
+    {
+      "name": "reg-frozen-yaw-0-nogrip-False-stop-None",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "reg-frozen-yaw--18.0-nogrip-False-stop-None",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": -18.0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "reg-independent-01",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 2.013637112941794,
+        "translate_x_m": -0.0005424012321387118,
+        "translate_y_m": -0.0001440457873595959,
+        "target_along_m": 0.0002415659626306783,
+        "target_across_m": -0.00029887353910851966,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "reg-independent-02",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": -9.89643682696025,
+        "translate_x_m": -0.0006571074859054289,
+        "translate_y_m": 0.0006577823796752067,
+        "target_along_m": 0.0007771805965862931,
+        "target_across_m": -0.00029351112704043074,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "reg-independent-03",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": -7.532257700573915,
+        "translate_x_m": -4.530318758218645e-05,
+        "translate_y_m": 0.00032375291110982383,
+        "target_along_m": 0.0008570996331269186,
+        "target_across_m": -0.0001635325353138594,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "reg-independent-04",
+      "group": "regression",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 15.738231174386826,
+        "translate_x_m": -8.595849289457045e-05,
+        "translate_y_m": -0.0003368680334392893,
+        "target_along_m": 0.00018242311358587652,
+        "target_across_m": 0.0002194595158199996,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-01",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.031196735094827944,
+        "radius_m": 0.0023952150280108398,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0009569951754043336,
+        "spring_n_per_m": 1.7304654487868127,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 2.879533229069942,
+        "translate_x_m": 0.00010510047860797108,
+        "translate_y_m": -0.0005196009919263519,
+        "target_along_m": 0.0009393971803291095,
+        "target_across_m": -0.00015992645275613365,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-02",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.029508455853076297,
+        "radius_m": 0.00253363597723488,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0009521810504452522,
+        "spring_n_per_m": 1.9302663660955477,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 4.272372340273353,
+        "translate_x_m": 0.0004862330744547996,
+        "translate_y_m": -6.113444999608316e-05,
+        "target_along_m": -0.0005057645569164802,
+        "target_across_m": -0.00028004970339409773,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-03",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.031335240796339967,
+        "radius_m": 0.0025256413120196925,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0010294559514876845,
+        "spring_n_per_m": 1.8056967759750213,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 14.852639363128333,
+        "translate_x_m": -0.00012162770576998924,
+        "translate_y_m": 0.0005171928076224108,
+        "target_along_m": 0.0007526427723028178,
+        "target_across_m": 8.545174731237404e-05,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-04",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.02967839520701098,
+        "radius_m": 0.0024380981429145765,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0009752875576593382,
+        "spring_n_per_m": 1.9343856552185184,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 4.294844581221746,
+        "translate_x_m": -0.0002717300443808844,
+        "translate_y_m": -0.0005660669650653643,
+        "target_along_m": 9.914169073325214e-05,
+        "target_across_m": -0.00010996983550956026,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-05",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.030963998437686158,
+        "radius_m": 0.0025457321524985084,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0009630613280960424,
+        "spring_n_per_m": 1.7372501975486074,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 17.21701044612435,
+        "translate_x_m": -0.0004451339772171442,
+        "translate_y_m": 0.0001508991363877581,
+        "target_along_m": -0.0003093406646664281,
+        "target_across_m": -0.0002665035476631194,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-06",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.030673762267844372,
+        "radius_m": 0.002620823305867795,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001014380722813091,
+        "spring_n_per_m": 1.8182007185075084,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 2.5364958492842327,
+        "translate_x_m": -0.0006235042496874827,
+        "translate_y_m": 5.877044906324913e-06,
+        "target_along_m": 4.3899109172136196e-05,
+        "target_across_m": 1.419642398582465e-05,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-07",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.030427883795238083,
+        "radius_m": 0.0026027298765791624,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0009552659993875584,
+        "spring_n_per_m": 1.8793625098992057,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": -3.664894277329722,
+        "translate_x_m": -0.000679063362082994,
+        "translate_y_m": 4.1336577327562816e-05,
+        "target_along_m": 0.00016865338653603056,
+        "target_across_m": 8.300385133277728e-05,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "new-08",
+      "group": "new",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.029740004104822172,
+        "radius_m": 0.0024053929867754054,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.0010203962540333298,
+        "spring_n_per_m": 1.9469683400285978,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": -9.950507702435031,
+        "translate_x_m": 7.2761093334989e-05,
+        "translate_y_m": 0.00037473874542797304,
+        "target_along_m": 8.069301599887861e-05,
+        "target_across_m": -0.00012734122473652675,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "exposure"
+    },
+    {
+      "name": "no-grip",
+      "group": "controls",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {
+        "no_grip": true
+      },
+      "expectation": "grasp_not_established"
+    },
+    {
+      "name": "stop",
+      "group": "controls",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {
+        "stop_at": 2
+      },
+      "expectation": "scripted_connected_operator_stop"
+    },
+    {
+      "name": "occluded",
+      "group": "controls",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {
+        "optical_fault": true
+      },
+      "expectation": "occlusion"
+    },
+    {
+      "name": "no-auth",
+      "group": "controls",
+      "config": {
+        "rings": 11,
+        "sectors": 8,
+        "length_m": 0.03,
+        "radius_m": 0.0025,
+        "particle_radius_m": 0.001,
+        "mass_kg": 0.001,
+        "spring_n_per_m": 1.8,
+        "damping_ns_per_m": 0.0015,
+        "force_limit_n": 0.25,
+        "normal_force_limit_n": 0.8,
+        "strain_limit": 0.65,
+        "visibility_goal": 0.8,
+        "shift_y_m": 0.0
+      },
+      "scenario": {
+        "yaw_deg": 0,
+        "translate_x_m": 0,
+        "translate_y_m": 0,
+        "target_along_m": 0,
+        "target_across_m": 0,
+        "protected_side": -1,
+        "camera_offset_x_m": 0,
+        "camera_offset_y_m": 0
+      },
+      "parameters": {},
+      "expectation": "wait"
+    }
+  ],
+  "note": "Known cases now regression; eight fresh geometries and four controls. State-based synthetic research, no clinical validation."
+}

@@ -1,5 +1,17 @@
 # Plan de trabajo
 
+## Agarre y acceso v2, 14 de diciembre
+
+- [x] Corregir el agarre de `independent-04` con observación previa y ajuste de altura/posición.
+- [x] Evaluar seis regresiones (6/6), ocho nuevas con variaciones geométricas/materiales (5/8) y cuatro controles (4/4).
+- [x] Comprobar paso y retirada de sonda por hojas/collar: dos positivos y dos bloqueos correctos.
+- [x] Incorporar guarda cámara–fantoma, suavizar consignas y comprobar contactos con tejido sintético/herramienta; no equivalen a fuerza segura.
+- [ ] Investigar `new-03/05/06`, ahora observados; fijar otro conjunto independiente después de ajustar.
+- [ ] Ampliar colisión del vástago PSM y comprobar inserción completa. La sonda no sustituye esa validación.
+- [ ] Calibrar respuesta de contacto y política de parada física; continuar luego con superficie anatómica continua y revisión especializada.
+
+Detalle: [AGARRE_OBSERVADO_Y_ACCESO_V2.md](AGARRE_OBSERVADO_Y_ACCESO_V2.md).
+
 ## Cavidad y cámara motorizada, 14 de diciembre
 
 - [x] Corregir el acercamiento girado y completar −18° conectado, conservando los fallos anteriores.

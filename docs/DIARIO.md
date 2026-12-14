@@ -1,5 +1,11 @@
 # Diario del proyecto
 
+## 2026-12-14: agarre observado y matriz ampliada de acceso
+
+Se conservan fallos de seguimiento de orientación completa (fuerza) y seguimiento de centro demasiado bajo (alineación). La candidata observa el centro, mantiene orientación y eleva la aproximación; pasa el antiguo `independent-04`. Se congela una matriz de 18 casos con 21 fuentes: 6/6 regresiones, 5/8 nuevas y 4/4 controles. Tres nuevas geometrías agotan alineación y no se retocan. Auditoría posterior a todos los escritores, con integridad verdadera y expectativas falsas por esos tres positivos.
+
+La sonda física revela interferencia hoja/collar; hojas reducidas pasan solo por el centro. Al elevar el alojamiento pasan centro y borde y se bloquean sonda descentrada y excesiva. Cámara–tejido y cámara–herramienta detectan contacto y enclavan consignas. Se conserva el primer ensayo lejano sin contacto: la malla PSM no cubre ese tramo de vástago. El pico del control de tejido ~2,04 N impide cualquier afirmación de contacto seguro. Fuentes históricas intactas, sin cambios durante escritores; pruebas DIRECT sin GUI/vídeo nuevos. Pendientes: alineación nueva, cobertura de colisión, inserción PSM completa y calibración antes de ampliar anatomía.
+
 ## 2026-12-14: cavidad, hojas y cámara física simulada
 
 Se conservan los intentos de pasos pequeños y elevación previa, que no corrigen −18°. Se corrige el desplazamiento de aproximación, que no giraba con la orientación del fantoma, y se completa ese caso sin aumentar fricción ni esfuerzo. `workspace_mechanics.py` añade techo/suelo/paredes, hojas articuladas y cámara propia de tres ejes. Cinco controles físicos aislados pasan. Integración congelada: 2/2 regresiones, 3/4 nuevas semilla 740913 y 2/2 controles. Nuevo `independent-04` falla por no establecer agarre; no se ajusta con ese lote. Fuente y fallos quedan guardados.

@@ -1,0 +1,46 @@
+"""Observe the moving grip core before closure; simulator-state research only."""
+import hashlib,math
+from pathlib import Path
+import numpy as np
+import pybullet as p
+from workspace_exposure import WorkspaceExposure
+from synthetic_appendix import ExposureScene
+
+
+class ObservedGraspWorkspace(WorkspaceExposure):
+    def __init__(self,*args,**kwargs):
+        self.grasp_alignment=[];self.peak_scope_tissue_force=0.
+        super().__init__(*args,**kwargs)
+
+    def move(self,point,seconds):
+        if self.phase!='Aproximar':return super().move(point,seconds)
+        inverse_yaw=p.getQuaternionFromEuler([0,0,-math.radians(self.scenario.yaw_deg)])
+        reference=p.multiplyTransforms([0,0,0],inverse_yaw,[0,0,0],self.orientation)[1]
+        for attempt in range(7):
+            if self.supervisor.state!='RUNNING':return
+            center,rotation=p.getBasePositionAndOrientation(self.grip_core)
+            target=p.multiplyTransforms(center,rotation,[-.001,0,-.0012],[0,0,0,1])[0]
+            self.orientation=p.multiplyTransforms([0,0,0],rotation,[0,0,0],reference)[1]
+            error=float(np.linalg.norm(np.array(self.tip())-target))
+            self.grasp_alignment.append({'step':self.steps,'core_m':list(center),'core_orientation':list(rotation),
+                'target_m':list(target),'tip_error_mm':error*1000})
+            if attempt and error<.00015:return
+            ExposureScene.move(self,list(target),seconds if attempt==0 else .15)
+            if self.supervisor.state=='RUNNING':self.advance(30)
+        if self.supervisor.state=='RUNNING':self.stop('observed_grasp_alignment_budget')
+
+    def read_metrics(self):
+        contacts=super().read_metrics()
+        if self.scope is not None:
+            tissue=self.node_set|{self.grip_core}|set(self.ribbon_nodes)
+            force=sum(c[9] for c in p.getContactPoints(bodyA=self.scope.body) if c[2] in tissue)
+            self.peak_scope_tissue_force=max(self.peak_scope_tissue_force,force)
+            if self.supervisor.state in ('RUNNING','PAUSED') and force>.002:
+                self.stop('camera_tissue_contact')
+        return contacts
+
+    def run(self,auto_authorize=False):
+        r=super().run(auto_authorize)
+        r.update(observed_grasp_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            observed_grasp_alignment=self.grasp_alignment,peak_scope_tissue_normal_n=self.peak_scope_tissue_force)
+        return r

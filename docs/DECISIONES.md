@@ -1,5 +1,9 @@
 # Decisiones del proyecto
 
+## 2026-12-14: observar el agarre y separar cobertura de colisión
+
+Se reobserva el centro del núcleo antes del cierre y se conserva la orientación de mordazas del escenario; seguir la orientación completa generaba fuerzas excesivas y se descarta. Se eleva el objetivo de acercamiento y se acotan correcciones. Para válvulas se eleva el alojamiento: hojas pequeñas dejaban pasar el centro pero bloqueaban el borde. La cámara limita variación de consignas y consulta contacto de tejido antes de otras guardas. Se declara el pico ~2,04 N de la inyección: STOP no garantiza fuerza segura. El ensayo cercano de herramienta no sustituye la cobertura de todo el vástago ausente de la malla nativa. Los nuevos fallos de alineación permanecen y no se usan para ajustar esta matriz.
+
 ## 2026-12-14: mecanismo de cámara y cavidad de ingeniería
 
 Se mantiene la referencia histórica intacta y se incorpora otro módulo experimental. El acercamiento gira el desplazamiento en el mismo sistema que mordazas/fantoma; pasos menores y exposición asentada completan −18°. El suelo/techo/paredes de una caja rígida y las hojas articuladas aportan colisión real, pero no calibración de pared abdominal ni estanqueidad. La cámara tiene mecanismo propio de tres ejes con motores y vástago; su pose se mide desde la física, sin afirmar réplica ECM dVRK. Los instrumentos empiezan insertados antes de autorización. Se conserva un fallo de agarre en cuatro nuevos casos y se excluyen diagnósticos con huella incoherente por edición durante escritores; la matriz final congela y comprueba fuentes antes/después.
