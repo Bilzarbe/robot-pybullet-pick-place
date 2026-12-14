@@ -1,5 +1,9 @@
 # Decisiones del proyecto
 
+## 2026-12-14: exposición conectada separada de división
+
+Se incorpora una cinta masa-muelles que carga físicamente el tubo; no se renombra el parche histórico como mesoapéndice. El experimento de exposición no exige acceso del segundo PSM al parche ni ejecuta corte. Se conservan primer fallo, éxitos nominal/+12° y pérdida de agarre −18°. Se registra aparte la inyección de parada inicialmente ignorada por el avance heredado y su guarda explícita en el nuevo módulo. No se modifica la referencia v3 ni las fuentes congeladas v4. Puertos, flujo vascular, cierre/luz, bolsa y percepción siguen siendo módulos pendientes, no efectos visuales que aparenten una operación.
+
 ## 2026-12-09: PyBullet en lugar de Isaac Sim
 
 El ordenador tiene 8 GB de RAM y una Intel UHD 620 integrada. PyBullet permite empezar con física en CPU y visualización sencilla sin comprar hardware. La viabilidad de la GUI se verificará ejecutándola, no solo leyendo requisitos.

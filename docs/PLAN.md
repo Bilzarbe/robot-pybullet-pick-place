@@ -12,9 +12,9 @@ Entregables y criterios de aceptación: [DESARROLLO_ANATOMICO.md](DESARROLLO_ANA
 
 ## Revisión en curso, 11 de diciembre: puentes y recuperación
 
-- [ ] Cerrar los cortes parciales v3 `unseen-05/06` sin ampliar el alcance autorizado.
-- [ ] Comprobar revisión con nueva autorización, negativa de consentimiento y S, preservando consignas y topología.
-- [ ] Congelar v4 y ejecutar doce regresiones seleccionadas, seis geometrías independientes y doce controles.
+- [x] Cerrar los cortes parciales v3 `unseen-05/06` sin ampliar el alcance autorizado.
+- [x] Comprobar revisión con nueva autorización, negativa de consentimiento y parada programada, preservando consignas y topología. Teclado nativo pendiente.
+- [x] Congelar v4 y ejecutar doce regresiones seleccionadas (12/12), seis geometrías independientes (6/6) y doce controles (12/12).
 - [ ] Revisar GUI, evidencias, documentación y guardar en el repositorio privado.
 - [x] Desglosar las cinco fases en `configs/appendectomy_requirements.json`; mantenerlas separadas del banco de división aislada.
 

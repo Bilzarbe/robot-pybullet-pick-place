@@ -5,11 +5,12 @@ import pybullet as p
 from connected_anatomy import ConnectedAnatomy
 from contact_stable_division import Scenario
 parser=argparse.ArgumentParser();parser.add_argument('--yaw',type=float,default=0)
-parser.add_argument('--no-grip',action='store_true');args=parser.parse_args()
-out=ROOT/'results/connected-development'/f'exposure-only-yaw-{args.yaw}-nogrip-{args.no_grip}.json'
+parser.add_argument('--no-grip',action='store_true');parser.add_argument('--stop-at',type=float);args=parser.parse_args()
+suffix='' if args.stop_at is None else f'-stop-{args.stop_at}'
+out=ROOT/'results/connected-development'/f'guarded-exposure-yaw-{args.yaw}-nogrip-{args.no_grip}{suffix}.json'
 out.parent.mkdir(exist_ok=True)
 if out.exists():raise SystemExit('Preserve existing report')
-scene=ConnectedAnatomy(scenario=Scenario(yaw_deg=args.yaw),no_grip=args.no_grip)
+scene=ConnectedAnatomy(scenario=Scenario(yaw_deg=args.yaw),no_grip=args.no_grip,stop_at=args.stop_at)
 try:
     r=scene.run(True);out.write_text(json.dumps(r,indent=2,allow_nan=False),encoding='utf-8')
     print({k:r[k] for k in ('exposure_success','state','stop_reason','ribbon_peak_spring_force_n')})

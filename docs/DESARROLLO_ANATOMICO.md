@@ -24,6 +24,12 @@ La rigidez inicial de 0,15 N/m es una elección de desarrollo sin calibrar. Las 
 
 Este módulo no se promociona al lanzador principal hasta ejecutar positivos variados, negativo sin agarre, auditoría de fuerzas/energía y comprobación de parada. Sus fallos deben conservarse. La matriz v4 permanece separada y sus fuentes no se modifican durante los ensayos.
 
+## Desarrollo observado el 14 de diciembre
+
+La primera exposición falló porque el controlador de división seguía preparando acceso al parche histórico. La variante de exposición sola evita ese requisito y completó nominal y +12° con diez muestras de mantenimiento al 100 %. −18° perdió agarre: son 2/3 casos de desarrollo, no validación independiente. El negativo sin agarre se detuvo correctamente. Se conservan las dos fuentes exactas y todos los informes.
+
+Una inyección `--stop-at 2` reveló que el avance coordinado heredado no consume ese parámetro: el ensayo terminó, por tanto la comprobación de parada falló aunque `exposure_success` fuera verdadero. Se añade una guarda explícita por paso al módulo conectado y se repiten nominal, sin agarre y parada. No confundir éxito de exposición con éxito del control de parada. Las cotas son de ingeniería, reactivas y sin calibración tisular.
+
 ## Revisión con especialista pendiente
 
 Preparar una revisión con un cirujano con experiencia robótica y una persona especializada en simulación de tejidos. Aún no se ha contactado a nadie. Para esa revisión hacen falta: imágenes del modelo con escala, instrumentos realmente disponibles, distribución de puertos, estructuras que deben identificarse, variantes y complicaciones prioritarias, medidas que constituyan daño/fuga/contención y propiedades que necesitan calibración.

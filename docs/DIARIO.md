@@ -1,5 +1,11 @@
 # Diario del proyecto
 
+## 2026-12-14: cierre de matriz v4 y controles del prototipo conectado
+
+V4 completa 12/12 regresiones seleccionadas, 6/6 nuevas y 12/12 controles. Auditoría posterior a todos los escritores: 30 informes, catorce fuentes, integridad y expectativas verdaderas. Ambos cortes parciales pasan, con revisión y autorización nuevas; negativas y parada mantienen 38/40 y grafo conectado. No se modificaron fuentes durante el lote. La GUI sigue pendiente y no se cambia el lanzador v3.
+
+Exposición conectada: al separar el requisito de acceso al parche histórico pasan nominal y +12°, pero −18° pierde agarre (2/3 desarrollo). Una parada programada fue ignorada por el avance heredado: se conserva como fallo. Una guarda explícita por paso corrige la inyección; la fuente actual pasa nominal, negativo sin agarre y parada, con ambas consignas/esfuerzo/topología constantes. Auditoría e instantáneas separan las versiones. Pendientes: −18°, balance mecánico y calibración, GUI, más geometrías, puertos y las fases vasculares/cierre/bolsa/percepción.
+
 ## 2026-12-14: reanudación y primer componente conectado
 
 Se retoma la matriz v4 tras una interrupción sin informes completos, manteniendo fuentes y manifiesto. Tres escritores usan particiones disjuntas. Se añade `ConnectedAnatomy`: nueve nodos dinámicos, nueve anclajes y 26 muelles que transmiten carga al tubo. El primer positivo se detiene por falta de acción de exposición factible; el negativo sin agarre se detiene antes de tracción. Ambos informes completos se conservan; no hay división, vasculatura ni validación anatómica. Se documenta el desarrollo completo por módulos y las evidencias necesarias, incluyendo revisión especializada pendiente. La GUI nueva sigue sin verificar y el lanzador permanece en v3.

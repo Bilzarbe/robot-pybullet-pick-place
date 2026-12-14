@@ -59,6 +59,8 @@ class ConnectedAnatomy(ContactStableDivision):
 
     def read_metrics(self):
         contacts=super().read_metrics()
+        if self.supervisor.state in ('RUNNING','PAUSED') and self.stop_at is not None and self.steps*.001>=self.stop_at:
+            self.stop('scripted_connected_operator_stop')
         if self.supervisor.state in ('RUNNING','PAUSED'):
             for robot in (self.robot,self.worker.robot if self.worker else self.robot):
                 if any(c[9]>.005 and c[2] in self.ribbon_nodes for c in p.getContactPoints(bodyA=robot)):

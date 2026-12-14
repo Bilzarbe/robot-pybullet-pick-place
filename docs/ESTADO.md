@@ -2,7 +2,15 @@
 
 Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
-## Trabajo en curso: recuperación v4
+## Avance comprobado el 14 de diciembre: v4 y unión conectada
+
+**Matriz v4 cerrada: 12/12 regresiones seleccionadas, 6/6 geometrías nuevas y 12/12 controles.** `results/operative-v4/status.json` verifica los 30 informes completos, las catorce fuentes, alcance y enlaces autorizados, consignas/esfuerzo/topología tras STOP y revisión. Ambos cortes parciales anteriores completan ahora con nuevo consentimiento registrado. Las seis nuevas usan semilla 631904; no se ajustó el controlador a ellas. Los ocho restantes casos nuevos v3 no se han revalidado en v4. Detalle: [RECUPERACION_V4.md](RECUPERACION_V4.md).
+
+El prototipo conectado se amplió a exposición sola: nominal y +12° completaron; −18° perdió agarre (2/3 desarrollo, versión previa). Tras corregir una inyección de parada ignorada, la fuente actual completa nominal y dos controles, sin agarre y parada programada, con consignas de ambos brazos y topología mantenidas. `results/connected-development/status.json` separa las versiones, conserva fallos y verifica fuentes. No hay GUI nueva verificada, percepción desde imagen ni fase anatómica completa. El lanzador continúa usando la referencia v3.
+
+**Pendientes prioritarios:** agarre/exposición conectada en −18°, reacción y calibración mecánica, más geometrías independientes y GUI; después puertos/cámara restringida, superficie anatómica continua y adherencias, vascularización, cierre/luz/fuga y bolsa. No se ha contactado a especialistas ni implementado esos módulos como si estuvieran validados.
+
+Los párrafos siguientes conservan el registro previo y la referencia histórica v3; no sustituyen este resumen vigente.
 
 La primera ejecución de la matriz se interrumpió sin informes completos. Se ha retomado con tres escritores separados por `--shard 0/1/2` y el mismo manifiesto congelado; no contabilizar inicializaciones como resultados. La GUI de recuperación no llegó a comprobarse: no hay informe de teclado nuevo. El lanzador continúa en v3.
 
