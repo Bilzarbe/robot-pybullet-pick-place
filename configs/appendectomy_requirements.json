@@ -1,0 +1,60 @@
+{
+  "scope": "Supervised synthetic simulation requirements; not a clinical protocol",
+  "reference_platform": "Xi functions as architecture only; current assets are Classic dVRK PSM",
+  "current_mode": "isolated_exposure_and_division_benchmark",
+  "complete_procedure_available": false,
+  "phases": [
+    {
+      "id": "access",
+      "label": "Acceso y espacio de trabajo",
+      "status": "not_implemented",
+      "requirements": ["skin", "fat", "aponeurosis", "muscle", "peritoneum", "supervised_opening", "trocar_valve", "port_constraints", "insufflated_workspace", "wall_and_organ_collisions"],
+      "user_reference": "Three laparoscopic openings of 5–12 mm; not a universal robotic port layout",
+      "measurements": ["layer_damage", "port_clearance", "rcm_error", "organ_contact", "workspace_volume"],
+      "variants": ["wall_thickness", "port_layout", "obstructed_view", "insufficient_workspace"],
+      "completion_evidence": ["physical_access_report", "port_and_collision_checks"]
+    },
+    {
+      "id": "expose",
+      "label": "Identificar, sujetar y liberar",
+      "status": "partial_benchmark_only",
+      "requirements": ["cecum", "taeniae_landmarks", "appendix_base", "hidden_geometry", "retrocecal_geometry", "coupled_adhesions", "variable_fragility", "atraumatic_grasp_model"],
+      "measurements": ["identification_uncertainty", "grasp_contact", "slip", "force", "strain", "direct_visibility", "context_visibility", "adhesion_release"],
+      "variants": ["orientation", "location", "stiffness", "occlusion", "adhesion_distribution", "fragility"],
+      "completion_evidence": ["anatomical_identification_report", "exposure_and_release_report"]
+    },
+    {
+      "id": "vascular_control",
+      "label": "Control del mesoapéndice sintético",
+      "status": "not_implemented",
+      "requirements": ["mechanically_coupled_mesentery", "vascular_network", "flow_continuity", "local_control_before_division", "thermal_or_mechanical_damage_model"],
+      "measurements": ["residual_flow", "leakage", "collateral_damage", "tissue_separation", "force"],
+      "variants": ["vessel_geometry", "incomplete_control", "hidden_branch", "coupled_motion"],
+      "completion_evidence": ["vascular_continuity_and_control_report"],
+      "note": "The separate elastic contact patch is not mesoappendix"
+    },
+    {
+      "id": "base_closure_and_division",
+      "label": "Cerrar, verificar y seccionar la base",
+      "status": "not_implemented",
+      "requirements": ["cecum_connected_lumen", "retained_side_closure", "specimen_side_control", "closure_verification_before_division", "post_division_leak_test"],
+      "future_tool_families": ["loop", "polymer_clip", "stapler"],
+      "measurements": ["closure_integrity", "leak_rate", "retained_lumen_integrity", "division_graph", "fragment_separation"],
+      "variants": ["base_diameter", "fragility", "incomplete_closure", "leak", "partial_division"],
+      "completion_evidence": ["closure_report", "authorized_division_report", "post_division_leak_report"],
+      "note": "A successful isolated 40-spring division does not satisfy closure or leak evidence"
+    },
+    {
+      "id": "contained_extraction",
+      "label": "Embolsar y extraer por un puerto",
+      "status": "not_implemented",
+      "requirements": ["deployable_bag", "specimen_containment", "bag_closure", "compatible_port", "wall_contact_and_bag_failure_model"],
+      "measurements": ["specimen_inside_fraction", "closure_integrity", "wall_contact", "bag_tear", "leakage", "extraction_force"],
+      "variants": ["specimen_size", "port_clearance", "bag_tear", "incomplete_containment"],
+      "completion_evidence": ["containment_report", "port_extraction_report"],
+      "note": "Lifting the divided segment is not bagging or abdominal extraction"
+    }
+  ],
+  "cross_phase_requirements": ["fresh_operator_authorization", "observable_target", "uncertainty_handling", "live_guard_checks", "latched_stop", "auditable_partial_recovery", "independent_test_geometries"],
+  "next_anatomical_module": "Port-constrained workspace, followed by coupled anatomy; supervised wall entry requires separate physics and validation"
+}

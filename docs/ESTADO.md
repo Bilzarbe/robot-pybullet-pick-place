@@ -1,8 +1,20 @@
 # Estado del proyecto
 
-Actualizado: 10 de diciembre de 2026, Europe/Madrid.
+Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
-## Situación actual
+## Trabajo en curso: recuperación v4
+
+La primera ejecución de la matriz se interrumpió sin informes completos. Se ha retomado con tres escritores separados por `--shard 0/1/2` y el mismo manifiesto congelado; no contabilizar inicializaciones como resultados. La GUI de recuperación no llegó a comprobarse: no hay informe de teclado nuevo. El lanzador continúa en v3.
+
+Nuevo experimento: `src/connected_anatomy.py`, descrito en [DESARROLLO_ANATOMICO.md](DESARROLLO_ANATOMICO.md). Una cinta elástica transmite carga al tubo mediante 26 muelles, sin unión al robot. Primer positivo fallido por `no_feasible_exposure_action`; negativo sin agarre detenido por `grasp_not_established`, cero división. Evidencias en `results/connected-development/`. No se promociona este módulo: faltan exposición viable, superficie continua, calibración y pruebas de parada. Puertos funcionales, vasos, cierre, bolsa y percepción siguen pendientes.
+
+Se está probando `src/supervised_bridge.py`, sin sustituir todavía el lanzador v3. La recuperación se solicita antes de seguir un corte parcial: pausa de revisión, nueva autorización U, comprobaciones medidas y presupuesto de seguimiento. S continúa siendo terminal; R no libera la revisión. No se restauran enlaces ni posiciones.
+
+Diagnóstico: el objetivo por máxima extensión alternaba entre dos puentes en `unseen-06`; en `unseen-05` el vástago alcanzaba partículas proximales que la malla del planificador no representaba. Se conserva la topología y se ensayan selección persistente de enlace, aproximación desde el lado actual y partículas no permitidas en la copia cinemática. Los resultados de desarrollo no sustituyen la matriz final pendiente.
+
+Las cinco fases aportadas por el usuario están desglosadas en `configs/appendectomy_requirements.json` y `FLUJO_OPERATORIO.md`. Son requisitos pendientes y una exposición parcial, no una operación implementada.
+
+## Referencia comprobada v3
 
 La escena predeterminada usa `src/contact_stable_division.py` y la GUI `src/robust_ui.py`. Dos PSM clásicos dVRK sujetan y exponen un tubo masa-muelles, contactan un parche separado y dividen una sección autorizada del propio tubo. La cámara es virtual y el controlador utiliza el estado exacto del simulador. No hay robot físico, paciente ni validación quirúrgica.
 

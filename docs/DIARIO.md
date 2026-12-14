@@ -1,5 +1,15 @@
 # Diario del proyecto
 
+## 2026-12-14: reanudación y primer componente conectado
+
+Se retoma la matriz v4 tras una interrupción sin informes completos, manteniendo fuentes y manifiesto. Tres escritores usan particiones disjuntas. Se añade `ConnectedAnatomy`: nueve nodos dinámicos, nueve anclajes y 26 muelles que transmiten carga al tubo. El primer positivo se detiene por falta de acción de exposición factible; el negativo sin agarre se detiene antes de tracción. Ambos informes completos se conservan; no hay división, vasculatura ni validación anatómica. Se documenta el desarrollo completo por módulos y las evidencias necesarias, incluyendo revisión especializada pendiente. La GUI nueva sigue sin verificar y el lanzador permanece en v3.
+
+## 2026-12-11: diagnóstico de puentes y revisión previa a recuperación
+
+Se preserva v3. Los diagnósticos identifican alternancia entre puentes en `unseen-06` y colisión del vástago con partículas proximales en `unseen-05`. Las primeras aproximaciones desde arriba y al enlace más próximo fallan; se conservan informes e instantáneas exactas. La candidata mantiene un enlace material por pasada, prioriza el puente distal, incorpora las partículas no permitidas en la copia cinemática y se detiene dentro del alcance original de 1,5 mm, con reserva de 0,05 mm.
+
+Ambos casos completan en desarrollo. Un ensayo sin nueva autorización mantiene 38/40 y grafo conectado; el control sin agarre mantiene cero cortes. Se añade revisión PAUSED antes de seguir, U para nuevo consentimiento sujeto a medidas, R bloqueada en revisión y S terminal. No se reanuda un STOP previo ni se restaura tejido. La matriz final aún está pendiente. Las cinco fases se desglosan en una especificación estructurada, sin afirmar nuevas capacidades anatómicas.
+
 ## 9 de diciembre de 2026
 
 - Se concretó el primer alcance: pinza virtual que recoge y coloca un objeto rígido.

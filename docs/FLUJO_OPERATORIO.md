@@ -2,6 +2,8 @@
 
 Petición incorporada el 10 de diciembre de 2026. Especificación de desarrollo en simulación, no instrucciones para intervenir a una persona ni protocolo clínico validado.
 
+Reconfirmada el 11 de diciembre. `configs/appendectomy_requirements.json` desglosa las cinco fases en estructuras necesarias, medidas, variantes y evidencias de finalización. Es una especificación legible por herramientas, no un motor de procedimiento ni evidencia de que existan vasos, cierre o bolsa. Incluye capas de pared y válvulas, referencias del ciego, adherencias y fragilidad, continuidad vascular, cierre/fuga y contención/extracción por puerto. La ampliación de puentes conserva el ensayo de división aislado; no permite saltar esos requisitos.
+
 El usuario solicita cinco fases: entrar, sujetar/despegar, controlar el mesoapéndice, cerrar/seccionar la base y extraer en bolsa. Se adoptan como escenario de referencia supervisado. No se impone una trayectoria única ni se considera que completar la división del tubo actual complete estas fases.
 
 ## Correspondencia con lo que existe

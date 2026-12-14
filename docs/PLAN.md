@@ -1,5 +1,23 @@
 # Plan de trabajo
 
+## Ampliación autorizada el 14 de diciembre
+
+- [x] Iniciar un componente elástico conectado al tubo y ejecutar positivo y negativo sin agarre; positivo fallido, no promocionado.
+- [ ] Adaptar el predictor/control a las cargas de la unión y verificar exposición sostenida en varias geometrías.
+- [ ] Comprobar fuerza de reacción y balance mecánico de la cinta, antes de añadir superficie continua y adherencias.
+- [ ] Implementar puertos funcionales y restricciones de cámara; después avanzar por los módulos vasculares, cierre y bolsa con evidencias independientes.
+- [ ] Añadir percepción con incertidumbre y preparar revisión con especialista. No se ha contactado a terceros.
+
+Entregables y criterios de aceptación: [DESARROLLO_ANATOMICO.md](DESARROLLO_ANATOMICO.md). La petición de completar el proyecto no convierte estos pendientes en capacidades existentes.
+
+## Revisión en curso, 11 de diciembre: puentes y recuperación
+
+- [ ] Cerrar los cortes parciales v3 `unseen-05/06` sin ampliar el alcance autorizado.
+- [ ] Comprobar revisión con nueva autorización, negativa de consentimiento y S, preservando consignas y topología.
+- [ ] Congelar v4 y ejecutar doce regresiones seleccionadas, seis geometrías independientes y doce controles.
+- [ ] Revisar GUI, evidencias, documentación y guardar en el repositorio privado.
+- [x] Desglosar las cinco fases en `configs/appendectomy_requirements.json`; mantenerlas separadas del banco de división aislada.
+
 ## Hito 1: entorno y prueba de viabilidad
 
 - [x] Revisar el hardware y seleccionar un simulador ligero.
