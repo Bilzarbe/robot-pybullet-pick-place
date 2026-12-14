@@ -2,6 +2,12 @@
 
 Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
+## Último avance: acceso restringido experimental
+
+`src/port_exposure.py` añade dos collares con colisiones reales en los RCM nativos, holgura del vástago que considera inclinación/espesor y guardas de contacto. La cámara virtual se restringe a una entrada y un cono, sin banco libre de vistas. **Dos exposiciones de desarrollo completadas (nominal/+12°), tres controles correctos (sin agarre, puerto descentrado, parada) y tres comprobaciones físicas de abertura/bordes correctas.** Auditoría en `results/access-development/status.json`; detalle en [PUERTOS_Y_CAMARA.md](PUERTOS_Y_CAMARA.md).
+
+Los collares no son una pared abdominal completa ni una geometría clínica de puertos. No hay válvula, apertura, gas, ECM físico ni percepción desde imagen. No se resuelve todavía −18° de la exposición conectada. El módulo permanece experimental, DIRECT, sin GUI nueva verificada; el lanzador v3 no cambia. Próximo paso: ampliar acceso/inserción y corregir el agarre conectado antes de pared/cavidad y superficie anatómica continua. Las fases vasculares, cierre y bolsa siguen pendientes.
+
 ## Avance comprobado el 14 de diciembre: v4 y unión conectada
 
 **Matriz v4 cerrada: 12/12 regresiones seleccionadas, 6/6 geometrías nuevas y 12/12 controles.** `results/operative-v4/status.json` verifica los 30 informes completos, las catorce fuentes, alcance y enlaces autorizados, consignas/esfuerzo/topología tras STOP y revisión. Ambos cortes parciales anteriores completan ahora con nuevo consentimiento registrado. Las seis nuevas usan semilla 631904; no se ajustó el controlador a ellas. Los ocho restantes casos nuevos v3 no se han revalidado en v4. Detalle: [RECUPERACION_V4.md](RECUPERACION_V4.md).

@@ -1,5 +1,7 @@
 # Flujo objetivo de la simulación de apendicectomía
 
+Avance experimental del 14 de diciembre: [PUERTOS_Y_CAMARA.md](PUERTOS_Y_CAMARA.md) añade collares físicos y una entrada geométrica de cámara. No completa la fila de acceso: siguen faltando pared por capas, apertura, válvulas e insuflación; tampoco hay ECM físico. La tabla siguiente conserva los requisitos de fase completa.
+
 Petición incorporada el 10 de diciembre de 2026. Especificación de desarrollo en simulación, no instrucciones para intervenir a una persona ni protocolo clínico validado.
 
 Reconfirmada el 11 de diciembre. `configs/appendectomy_requirements.json` desglosa las cinco fases en estructuras necesarias, medidas, variantes y evidencias de finalización. Es una especificación legible por herramientas, no un motor de procedimiento ni evidencia de que existan vasos, cierre o bolsa. Incluye capas de pared y válvulas, referencias del ciego, adherencias y fragilidad, continuidad vascular, cierre/fuga y contención/extracción por puerto. La ampliación de puentes conserva el ensayo de división aislado; no permite saltar esos requisitos.

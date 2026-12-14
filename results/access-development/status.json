@@ -1,0 +1,54 @@
+{
+  "integrity_verified": true,
+  "all_expectations_passed": true,
+  "cases": [
+    {
+      "report": "entry-ray-yaw-0-nogrip-False-offset-0-stop-2.0.json",
+      "expectation": "scripted_connected_operator_stop",
+      "passed": true,
+      "exposure_success": false,
+      "stop_reason": "scripted_connected_operator_stop",
+      "minimum_port_clearance_mm": 3.2008435151576866
+    },
+    {
+      "report": "entry-ray-yaw-0-nogrip-False-offset-0-stop-None.json",
+      "expectation": "exposure",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "minimum_port_clearance_mm": 3.2008435151576866
+    },
+    {
+      "report": "entry-ray-yaw-0-nogrip-False-offset-0.008-stop-None.json",
+      "expectation": "shaft_outside_access_port",
+      "passed": true,
+      "exposure_success": false,
+      "stop_reason": "shaft_outside_access_port",
+      "minimum_port_clearance_mm": -4.7991562820818805
+    },
+    {
+      "report": "entry-ray-yaw-0-nogrip-True-offset-0-stop-None.json",
+      "expectation": "grasp_not_established",
+      "passed": true,
+      "exposure_success": false,
+      "stop_reason": "grasp_not_established",
+      "minimum_port_clearance_mm": 3.2008435151576866
+    },
+    {
+      "report": "entry-ray-yaw-12.0-nogrip-False-offset-0-stop-None.json",
+      "expectation": "exposure",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "minimum_port_clearance_mm": 3.2008435151576866
+    }
+  ],
+  "sources": {
+    "port_exposure.py": "247f11bbda0833693b69fbdb12fef11e644c934cda514e962748328f42391241",
+    "access_ports.py": "0111feb19c5caf2b1d679ab089e70b15711a62a0fe0b7177272907d4f004477c"
+  },
+  "physical_geometry_controls": "3/3 center passage, two rim obstructions",
+  "connected_source_sha256": "302814e344690a4d9749a5fa14a926d31c84d22170b8a228931620d7fe3c7ee0",
+  "historical_base_sources_unchanged": true,
+  "scope": "Rigid collars and constrained virtual camera ray. No full abdominal wall, valve, insufflation, ECM or anatomical calibration."
+}

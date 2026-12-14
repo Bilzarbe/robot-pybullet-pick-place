@@ -1,5 +1,15 @@
 # Plan de trabajo
 
+## Acceso experimental, 14 de diciembre
+
+- [x] Añadir collares con geometría de colisión, holgura de vástago y guardas de contacto.
+- [x] Restringir la cámara virtual a una entrada; separar acceso de exposición inicial.
+- [x] Ejecutar dos positivos y tres controles integrados, más tres comprobaciones físicas de abertura/bordes; conservar fallos previos.
+- [ ] Ampliar geometrías independientes, inserción/retirada y pruebas de choque del instrumento; GUI y calibración pendientes.
+- [ ] Integrar pared/cavidad y cámara ECM física. Los collares aislados no completan la fase de entrada.
+
+Detalles y límites: [PUERTOS_Y_CAMARA.md](PUERTOS_Y_CAMARA.md).
+
 ## Ampliación autorizada el 14 de diciembre
 
 - [x] Iniciar un componente elástico conectado al tubo y ejecutar positivo y negativo sin agarre; positivo fallido, no promocionado.

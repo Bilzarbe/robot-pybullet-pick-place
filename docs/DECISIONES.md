@@ -1,5 +1,9 @@
 # Decisiones del proyecto
 
+## 2026-12-14: puertos rígidos y entrada virtual de cámara
+
+Se añaden collares de colisión en los centros remotos nativos, sin cambiar escala ni poses del robot para aparentar abdomen. La holgura considera eje real del eslabón de rotación, radio declarado, inclinación y espesor. Las guardas geométricas y de fuerza son distintas. La cámara queda sobre una entrada fija, sin afirmar ECM físico. Se conserva el primer fallo de exigir exposición antes de tracción: acceso geométrico y observabilidad de tarea deben medirse por separado. El módulo es experimental; no sustituye al lanzador ni valida pared, válvula, insuflación o anatomía.
+
 ## 2026-12-14: exposición conectada separada de división
 
 Se incorpora una cinta masa-muelles que carga físicamente el tubo; no se renombra el parche histórico como mesoapéndice. El experimento de exposición no exige acceso del segundo PSM al parche ni ejecuta corte. Se conservan primer fallo, éxitos nominal/+12° y pérdida de agarre −18°. Se registra aparte la inyección de parada inicialmente ignorada por el avance heredado y su guarda explícita en el nuevo módulo. No se modifica la referencia v3 ni las fuentes congeladas v4. Puertos, flujo vascular, cierre/luz, bolsa y percepción siguen siendo módulos pendientes, no efectos visuales que aparenten una operación.

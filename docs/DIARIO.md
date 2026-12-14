@@ -1,5 +1,9 @@
 # Diario del proyecto
 
+## 2026-12-14: collares físicos y cámara restringida
+
+Se implementan `AccessPort` y `PortExposure`, con dos collares rígidos en centros remotos y holgura del vástago. Puerto desplazado 8 mm produce STOP. Tres ensayos físicos de esfera prueban paso central y bloqueo/contacto sobre ambos bordes. La primera cámara con guarda de exposición inicial se detuvo en tres casos: fallos preservados. La candidata separa acceso de exposición y restringe las vistas a una recta por entrada fija y cono. Nominal y +12° completan, controles sin agarre, descentrado y parada pasan; auditoría de cinco informes con fuentes idénticas, base histórica intacta y consignas/esfuerzo/topología mantenidos. No hay GUI nueva, pared completa, válvulas, gas ni ECM; −18° conectado sigue pendiente. No se modifica v3/v4 ni el lanzador soportado.
+
 ## 2026-12-14: cierre de matriz v4 y controles del prototipo conectado
 
 V4 completa 12/12 regresiones seleccionadas, 6/6 nuevas y 12/12 controles. Auditoría posterior a todos los escritores: 30 informes, catorce fuentes, integridad y expectativas verdaderas. Ambos cortes parciales pasan, con revisión y autorización nuevas; negativas y parada mantienen 38/40 y grafo conectado. No se modificaron fuentes durante el lote. La GUI sigue pendiente y no se cambia el lanzador v3.
