@@ -1,5 +1,9 @@
 # Decisiones del proyecto
 
+## 2026-12-14: extensión física de colisión y aproximación por arriba
+
+Se crea un URDF derivado, conservando upstream y licencia, para añadir el vástago al eslabón real sin un cuerpo teletransportado ni restricciones de tejido. No se amplían límites articulares. La inercia que infiere Bullet cambia aunque se mantengan los valores declarados; se audita y no se llama calibración. La aproximación desde arriba y apertura intermedia evitan empujar el núcleo; más iteraciones y subir solo la punta no bastaban. Se conserva la retirada pasiva enganchada y se prueba apertura programada antes de retirar. El banco axial se desplaza 40 mm bajo RCM para poder salir sin alterar límites: no representa docking/pivote. El pico negativo ~110 N impide cualquier afirmación de fuerza segura. Matriz final separada: 14/14 regresiones, 6/6 nuevas, 4/4 controles.
+
 ## 2026-12-14: observar el agarre y separar cobertura de colisión
 
 Se reobserva el centro del núcleo antes del cierre y se conserva la orientación de mordazas del escenario; seguir la orientación completa generaba fuerzas excesivas y se descarta. Se eleva el objetivo de acercamiento y se acotan correcciones. Para válvulas se eleva el alojamiento: hojas pequeñas dejaban pasar el centro pero bloqueaban el borde. La cámara limita variación de consignas y consulta contacto de tejido antes de otras guardas. Se declara el pico ~2,04 N de la inyección: STOP no garantiza fuerza segura. El ensayo cercano de herramienta no sustituye la cobertura de todo el vástago ausente de la malla nativa. Los nuevos fallos de alineación permanecen y no se usan para ajustar esta matriz.

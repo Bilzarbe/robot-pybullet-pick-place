@@ -1,5 +1,17 @@
 # Diario del proyecto
 
+## 2026-12-14: cierre de workspace-v3
+
+Matriz completa después de terminar los tres escritores: 24 informes con 25 fuentes/activos, 14/14 regresiones, 6/6 independientes semilla 508219 y 4/4 controles. Integridad y expectativas verdaderas. La versión congelada no se ajustó al lote nuevo. Contacto cámara–vástago sobre el tramo ampliado y cámara–tejido sintético enclavan correctamente; se conservan todos los fallos previos.
+
+El banco axial del PSM derivado completa el positivo con apertura programada de hojas y detecta el descentrado; se comprueban recorrido y 250 pasos de consignas constantes tras parada. No es inserción en RCM: la entrada está 40 mm por debajo. La inercia transversal calculada aumenta ~146× y el negativo tiene pico ~110 N; dinámica y control de interacción requieren calibración y nueva política antes de atribuir seguridad. Fuentes históricas intactas, sin GUI/vídeo nuevos ni procedimiento completo.
+
+## 2026-12-14: extensión de vástago y matriz en curso
+
+Se deriva el URDF sin alterar upstream: colisión cilíndrica de 2,5 mm de radio y 260 mm de largo en el eslabón de rotación, masas/inercia declaradas y límites originales. Se corrige carga relativa por incompatibilidad de la ruta absoluta acentuada; esas tres inicializaciones fallidas no son ensayos completos. La cámara detecta contacto en el tramo antes ausente. Más iteraciones y subir la punta no corrigen los tres fallos; una entrada desde arriba y apertura intermedia sí los completa en desarrollo. Todo permanece por contacto y fricción, sin uniones de tejido al robot.
+
+La primera retirada axial se engancha en hojas; la variante con apertura supervisada pasa el positivo y el negativo descentrado detecta choque. La entrada se sitúa 40 mm bajo RCM para permitir salida sin extender límites: no acredita docking/pivote. Los picos del negativo son grandes y no prueban fuerza segura. Se congela una matriz nueva de 24 casos, con las 14 geometrías observadas como regresión y otras seis independientes; pendiente de cierre al escribir esta entrada.
+
 ## 2026-12-14: agarre observado y matriz ampliada de acceso
 
 Se conservan fallos de seguimiento de orientación completa (fuerza) y seguimiento de centro demasiado bajo (alineación). La candidata observa el centro, mantiene orientación y eleva la aproximación; pasa el antiguo `independent-04`. Se congela una matriz de 18 casos con 21 fuentes: 6/6 regresiones, 5/8 nuevas y 4/4 controles. Tres nuevas geometrías agotan alineación y no se retocan. Auditoría posterior a todos los escritores, con integridad verdadera y expectativas falsas por esos tres positivos.

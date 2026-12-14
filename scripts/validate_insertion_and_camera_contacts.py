@@ -9,8 +9,8 @@ from workspace_mechanics import LeafletValve
 from access_refinement import ClearanceLeaflet
 from observed_grasp_workspace import ObservedGraspWorkspace
 parser=argparse.ArgumentParser();parser.add_argument('mode',choices=('insertion','tissue','instrument'))
-parser.add_argument('--near-tool',action='store_true');args=parser.parse_args()
-OUT=ROOT/'results/access-roundtrip';OUT.mkdir(exist_ok=True);path=OUT/('housing-'+args.mode+('-near-tool' if args.near_tool else '')+'.json')
+parser.add_argument('--near-tool',action='store_true');parser.add_argument('--shaft',action='store_true');args=parser.parse_args()
+OUT=ROOT/'results/access-roundtrip';OUT.mkdir(exist_ok=True);path=OUT/('housing-'+args.mode+('-near-tool' if args.near_tool else '')+('-shaft' if args.shaft else '')+'.json')
 if path.exists():raise SystemExit('Preserve existing report')
 if args.mode=='insertion':
     cases=[]
@@ -40,7 +40,10 @@ if args.mode=='insertion':
         finally:p.disconnect(client)
     report={'cases':cases,'all_passed':all(t['passed'] for t in cases),'scope':'Actuated cylindrical probe, not full PSM insertion or leak validation'}
 else:
-    scene=ObservedGraspWorkspace()
+    if args.shaft:
+        from shaft_workspace import ShaftWorkspace
+        scene=ShaftWorkspace()
+    else:scene=ObservedGraspWorkspace()
     try:
         scene.setup()
         if args.mode=='tissue':
@@ -68,5 +71,7 @@ else:
     finally:
         if p.isConnected(scene.client):p.disconnect(scene.client)
 report['source_hashes']={n:hashlib.sha256((ROOT/'src'/n).read_bytes()).hexdigest() for n in ('observed_grasp_workspace.py','access_refinement.py','workspace_exposure.py','workspace_mechanics.py','access_ports.py')}
+if args.shaft:
+    report['shaft_model_sha256']=hashlib.sha256((ROOT/'assets/psm_shaft/psm.urdf').read_bytes()).hexdigest()
 path.write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8');print({k:v for k,v in report.items() if k not in ('cases','samples','source_hashes')})
 if args.mode=='insertion':print([(c['name'],c['passed'],c['minimum_z_m']) for c in report['cases']])

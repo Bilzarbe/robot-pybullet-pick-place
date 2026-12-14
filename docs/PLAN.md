@@ -1,5 +1,18 @@
 # Plan de trabajo
 
+## Vástago derivado y aproximación vertical, validación cerrada
+
+- [x] Añadir colisión al vástago sin modificar los activos upstream ni límites articulares; preservar atribución/licencia.
+- [x] Detectar contacto cámara–vástago en el tramo antes no cubierto.
+- [x] Completar tres fallos de alineación en desarrollo con entrada desde arriba y apertura intermedia.
+- [x] Probar recorrido axial del PSM derivado y apertura supervisada de hojas antes de retirada; banco desplazado del RCM, sin validación de pivote/docking.
+- [x] Terminar catorce regresiones (14/14), seis independientes (6/6) y cuatro controles (4/4), con auditoría de fuentes y modelo.
+- [ ] Calibrar dinámica/contacto y comprobar una respuesta de fuerza: el negativo axial actual tiene picos no seguros y las alarmas son reactivas.
+- [ ] Modelar acoplamiento al RCM correcto y comprobar entrada/retirada con orientación variable; el banco axial desplazado no lo valida.
+- [ ] Mantener pendientes GUI, anatomía continua/calibrada, vasos, cierre, fuga, bolsa y percepción.
+
+Detalle de esta revisión: [VASTAGO_Y_ACCESO_V3.md](VASTAGO_Y_ACCESO_V3.md).
+
 ## Agarre y acceso v2, 14 de diciembre
 
 - [x] Corregir el agarre de `independent-04` con observación previa y ajuste de altura/posición.

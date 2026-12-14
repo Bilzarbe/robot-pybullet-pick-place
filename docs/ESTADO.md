@@ -2,6 +2,16 @@
 
 Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
+## Último avance: vástago con colisión y aproximación vertical
+
+Modelo derivado en `assets/psm_shaft/`: añade un cilindro de colisión al eslabón de rotación y conserva los activos originales, licencia y límites articulares. El control de contacto de cámara sobre el tramo antes ausente detecta ahora colisión. La aproximación desde arriba con apertura intermedia completa en desarrollo los tres antiguos fallos de alineación; las variantes de más iteraciones y mayor altura solas no bastaron y se conservan.
+
+El banco axial usa el PSM derivado real (vástago/muñeca/mordazas) y completa inserción/retirada al abrir las hojas antes de retirar; la retirada pasiva anterior se enganchaba. La entrada del banco está 40 mm por debajo del RCM para poder salir con los límites articulares originales: no valida pivote ni acoplamiento quirúrgico. El negativo descentrado produce fuerzas grandes antes de la parada; no hay garantía de fuerza segura.
+
+Matriz `results/workspace-v3/` terminada y auditada: **14/14 regresiones, 6/6 nuevas y 4/4 controles**, con 25 fuentes/activos congelados antes/después. Todos los tres antiguos fallos de alineación completan; los seis nuevos no se usaron para ajustar. Integridad y expectativas verdaderas. Los controles de cámara con vástago y tejido sintético también pasan. [Detalle y límites](VASTAGO_Y_ACCESO_V3.md).
+
+Advertencias comprobadas del modelo: la inercia transversal calculada por Bullet cambia unas 146 veces al ampliar la colisión, pese a conservar masa/inercia declaradas. El negativo axial alcanza ~110 N antes/durante enclavamiento; la alarma no garantiza fuerza segura. El paso axial usa entrada 40 mm bajo RCM y apertura programada de hojas antes de retirar: no valida acoplamiento/pivote clínico. Próximo paso: dinámica, respuesta de fuerza y acceso en RCM correcto antes de ampliar anatomía/corte. Lanzador v3 histórico intacto; todos los escritores han terminado, sin GUI/vídeo nuevos. Las secciones siguientes son historia.
+
 ## Último avance: agarre observado y acceso v2
 
 `observed_grasp_workspace.py` corrige el establecimiento de agarre del antiguo `independent-04` observando el centro antes de cerrar y evitando una aproximación demasiado baja. Sin cambiar fricción/esfuerzo, la matriz congelada completa **6/6 regresiones, 5/8 nuevas y 4/4 controles**. Nuevos `new-03/05/06` agotan el presupuesto de alineación y son fallos de tarea. `results/workspace-v2/status.json`: integridad verdadera, todas las expectativas falsas. [Detalle y reproducción](AGARRE_OBSERVADO_Y_ACCESO_V2.md).

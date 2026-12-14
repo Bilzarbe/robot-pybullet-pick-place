@@ -1,5 +1,7 @@
 # Configuración da Vinci y generalización
 
+Ampliación experimental del 14 de diciembre: [VASTAGO_Y_ACCESO_V3.md](VASTAGO_Y_ACCESO_V3.md) utiliza un derivado PSM con colisión de vástago, cavidad rígida, hojas y cámara motorizada propia. La revisión de exposición no se ha promocionado al lanzador ni valida el carro, docking, ECM del fabricante o procedimiento completo. El archivo de referencia Xi y las descripciones siguientes conservan la arquitectura base/histórica; no convierten los prototipos en una réplica Xi.
+
 Actualización vigente: consultar [ROBUSTEZ_V3.md](ROBUSTEZ_V3.md), [FLUJO_OPERATORIO.md](FLUJO_OPERATORIO.md) y [ESTADO.md](ESTADO.md). Los resultados previos de esta guía son históricos y se conservan por versión.
 
 ## Referencia física y estado real de la escena
