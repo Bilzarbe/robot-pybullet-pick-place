@@ -1,0 +1,100 @@
+{
+  "integrity_verified": true,
+  "all_expectations_passed": false,
+  "groups": {
+    "regression": {
+      "passed": 2,
+      "count": 2,
+      "failed": []
+    },
+    "independent": {
+      "passed": 3,
+      "count": 4,
+      "failed": [
+        "independent-04.json"
+      ]
+    },
+    "controls": {
+      "passed": 2,
+      "count": 2,
+      "failed": []
+    }
+  },
+  "component_checks": "5/5 isolated mechanical checks",
+  "sources": {
+    "workspace_exposure.py": "748ec21af43929913295f3dd30c393a52ab4929dfc79b216baef8d034870aca4",
+    "workspace_mechanics.py": "38a98d83df919dd9ba01cb4f417ba80877408b4c1489d20fef6b65854531ea23",
+    "gentle_exposure.py": "5005987be078c25bb8b38ac63e80feaf47c50d39339ad96b0b2a36381533d2db",
+    "port_exposure.py": "247f11bbda0833693b69fbdb12fef11e644c934cda514e962748328f42391241",
+    "access_ports.py": "0111feb19c5caf2b1d679ab089e70b15711a62a0fe0b7177272907d4f004477c",
+    "connected_anatomy.py": "302814e344690a4d9749a5fa14a926d31c84d22170b8a228931620d7fe3c7ee0"
+  },
+  "cases": [
+    {
+      "report": "frozen-yaw--18.0-nogrip-False-stop-None.json",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029917880841997535
+    },
+    {
+      "report": "frozen-yaw-0-nogrip-False-stop-2.0.json",
+      "passed": true,
+      "exposure_success": false,
+      "stop_reason": "scripted_connected_operator_stop",
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029917880841997535
+    },
+    {
+      "report": "frozen-yaw-0-nogrip-False-stop-None.json",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029917880841997535
+    },
+    {
+      "report": "frozen-yaw-0-nogrip-True-stop-None.json",
+      "passed": true,
+      "exposure_success": false,
+      "stop_reason": "grasp_not_established",
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029917880841997535
+    },
+    {
+      "report": "independent-01.json",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029875670877309453
+    },
+    {
+      "report": "independent-02.json",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.002992170438941912
+    },
+    {
+      "report": "independent-03.json",
+      "passed": true,
+      "exposure_success": true,
+      "stop_reason": null,
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0030017547894395607
+    },
+    {
+      "report": "independent-04.json",
+      "passed": false,
+      "exposure_success": false,
+      "stop_reason": "grasp_not_established",
+      "wall_peak_n": 0.0,
+      "valve_peak_n": 0.0029914028123979182
+    }
+  ],
+  "initial_reports_excluded": "See execution-notes.json; edited shared source during first diagnostic writers",
+  "scope": "Rigid engineered cavity, passive leaflet surrogates, motorized camera with original three-axis mechanism. No calibrated abdomen, leak validation, OEM ECM, GUI or complete appendectomy."
+}

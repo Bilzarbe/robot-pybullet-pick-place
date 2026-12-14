@@ -2,6 +2,14 @@
 
 Actualizado: 14 de diciembre de 2026, Europe/Madrid.
 
+## Último avance: cavidad rígida y cámara motorizada
+
+`workspace_exposure.py` integra techo/suelo/cuatro paredes con colisiones, tres entradas con hojas articuladas de retorno y una cámara propia de tres ejes con motores y vástago físico. Es un prototipo de ingeniería: **no una pared abdominal calibrada, válvula estanca ni réplica del ECM dVRK**. La cámara observa desde la posición/orientación medidas del eslabón. Instrumentos y cámara comienzan insertados antes de autorización; no hay entrada automática validada.
+
+Corregido −18° conectado mediante coherencia de coordenadas del acercamiento, sin cambiar fricción ni esfuerzo de agarre, junto a tracción en pasos pequeños y asentamiento al objetivo del 80 %. **2/2 regresiones (nominal/−18°), 3/4 nuevas y 2/2 controles; 5/5 componentes aislados.** `independent-04`, aproximadamente +15,74°, no establece agarre y sigue siendo fallo de tarea. Auditoría en `results/workspace-development/status.json`: integridad verdadera y todas las expectativas falsas. [Detalle, límites y reproducción](CAVIDAD_VALVULAS_CAMARA.md).
+
+Se preservan intentos fallidos y tres diagnósticos iniciales excluidos por edición compartida durante ejecución (`execution-notes.json`). Los ocho ensayos finales tienen huellas verificadas antes/después y fuentes sin cambios durante el lote. El lanzador soportado sigue en v3; no hay GUI ni vídeo nuevo. Próximo paso: establecimiento de agarre del caso nuevo, acceso/inserción y calibración; siguen pendientes gas/sellado, anatomía continua, vasos, cierre, bolsa y percepción. Las secciones siguientes son historia de etapas previas.
+
 ## Último avance: acceso restringido experimental
 
 `src/port_exposure.py` añade dos collares con colisiones reales en los RCM nativos, holgura del vástago que considera inclinación/espesor y guardas de contacto. La cámara virtual se restringe a una entrada y un cono, sin banco libre de vistas. **Dos exposiciones de desarrollo completadas (nominal/+12°), tres controles correctos (sin agarre, puerto descentrado, parada) y tres comprobaciones físicas de abertura/bordes correctas.** Auditoría en `results/access-development/status.json`; detalle en [PUERTOS_Y_CAMARA.md](PUERTOS_Y_CAMARA.md).

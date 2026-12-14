@@ -1,5 +1,7 @@
 # Flujo objetivo de la simulación de apendicectomía
 
+Prototipo posterior del 14 de diciembre: [CAVIDAD_VALVULAS_CAMARA.md](CAVIDAD_VALVULAS_CAMARA.md) añade una cavidad rígida, hojas de válvula y cámara motorizada de ingeniería. Los instrumentos empiezan insertados; no implementa acceso por capas ni insuflación/sellado. El mecanismo de cámara es propio y no representa un ECM dVRK validado. La fase clínica completa de acceso sigue pendiente.
+
 Avance experimental del 14 de diciembre: [PUERTOS_Y_CAMARA.md](PUERTOS_Y_CAMARA.md) añade collares físicos y una entrada geométrica de cámara. No completa la fila de acceso: siguen faltando pared por capas, apertura, válvulas e insuflación; tampoco hay ECM físico. La tabla siguiente conserva los requisitos de fase completa.
 
 Petición incorporada el 10 de diciembre de 2026. Especificación de desarrollo en simulación, no instrucciones para intervenir a una persona ni protocolo clínico validado.

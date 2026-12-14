@@ -1,5 +1,9 @@
 # Decisiones del proyecto
 
+## 2026-12-14: mecanismo de cámara y cavidad de ingeniería
+
+Se mantiene la referencia histórica intacta y se incorpora otro módulo experimental. El acercamiento gira el desplazamiento en el mismo sistema que mordazas/fantoma; pasos menores y exposición asentada completan −18°. El suelo/techo/paredes de una caja rígida y las hojas articuladas aportan colisión real, pero no calibración de pared abdominal ni estanqueidad. La cámara tiene mecanismo propio de tres ejes con motores y vástago; su pose se mide desde la física, sin afirmar réplica ECM dVRK. Los instrumentos empiezan insertados antes de autorización. Se conserva un fallo de agarre en cuatro nuevos casos y se excluyen diagnósticos con huella incoherente por edición durante escritores; la matriz final congela y comprueba fuentes antes/después.
+
 ## 2026-12-14: puertos rígidos y entrada virtual de cámara
 
 Se añaden collares de colisión en los centros remotos nativos, sin cambiar escala ni poses del robot para aparentar abdomen. La holgura considera eje real del eslabón de rotación, radio declarado, inclinación y espesor. Las guardas geométricas y de fuerza son distintas. La cámara queda sobre una entrada fija, sin afirmar ECM físico. Se conserva el primer fallo de exigir exposición antes de tracción: acceso geométrico y observabilidad de tarea deben medirse por separado. El módulo es experimental; no sustituye al lanzador ni valida pared, válvula, insuflación o anatomía.

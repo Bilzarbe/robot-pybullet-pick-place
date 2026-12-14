@@ -1,5 +1,11 @@
 # Diario del proyecto
 
+## 2026-12-14: cavidad, hojas y cámara física simulada
+
+Se conservan los intentos de pasos pequeños y elevación previa, que no corrigen −18°. Se corrige el desplazamiento de aproximación, que no giraba con la orientación del fantoma, y se completa ese caso sin aumentar fricción ni esfuerzo. `workspace_mechanics.py` añade techo/suelo/paredes, hojas articuladas y cámara propia de tres ejes. Cinco controles físicos aislados pasan. Integración congelada: 2/2 regresiones, 3/4 nuevas semilla 740913 y 2/2 controles. Nuevo `independent-04` falla por no establecer agarre; no se ajusta con ese lote. Fuente y fallos quedan guardados.
+
+Se detectó edición de un módulo compartido antes de terminar tres diagnósticos iniciales; sus huellas al retornar no identificaban la versión cargada. Se documentan y excluyen de la validación. Ocho informes finales con huellas antes/después, sin cambios durante ejecución, se auditan tras acabar escritores. El estado verifica integridad, pero no todas las expectativas. Las referencias anteriores y el lanzador permanecen intactos. No hay paciente, pared calibrada, sellado de gas validado, ECM comercial, GUI ni grabación nuevos.
+
 ## 2026-12-14: collares físicos y cámara restringida
 
 Se implementan `AccessPort` y `PortExposure`, con dos collares rígidos en centros remotos y holgura del vástago. Puerto desplazado 8 mm produce STOP. Tres ensayos físicos de esfera prueban paso central y bloqueo/contacto sobre ambos bordes. La primera cámara con guarda de exposición inicial se detuvo en tres casos: fallos preservados. La candidata separa acceso de exposición y restringe las vistas a una recta por entrada fija y cono. Nominal y +12° completan, controles sin agarre, descentrado y parada pasan; auditoría de cinco informes con fuentes idénticas, base histórica intacta y consignas/esfuerzo/topología mantenidos. No hay GUI nueva, pared completa, válvulas, gas ni ECM; −18° conectado sigue pendiente. No se modifica v3/v4 ni el lanzador soportado.

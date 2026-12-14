@@ -1,5 +1,17 @@
 # Plan de trabajo
 
+## Cavidad y cámara motorizada, 14 de diciembre
+
+- [x] Corregir el acercamiento girado y completar −18° conectado, conservando los fallos anteriores.
+- [x] Incorporar cavidad rígida cerrada salvo tres aberturas; no es pared anatómica por capas.
+- [x] Modelar hojas articuladas con contacto y retorno al cierre; presión/estanqueidad pendientes.
+- [x] Incorporar cámara motorizada de tres ejes y vástago con colisiones, usando su pose física; modelo propio, ECM dVRK exacto pendiente.
+- [x] Ejecutar dos regresiones (2/2), cuatro nuevas (3/4), dos controles (2/2) y cinco pruebas de componentes (5/5), con auditoría y fallos conservados.
+- [ ] Corregir establecimiento de agarre en `independent-04`, ahora observado; fijar otro lote independiente después.
+- [ ] Validar inserción/retirada, presión/fuga y calibración; GUI pendiente antes de promover el módulo.
+
+Detalle: [CAVIDAD_VALVULAS_CAMARA.md](CAVIDAD_VALVULAS_CAMARA.md). No sumar tasas entre revisiones ni considerar una cavidad de caja como anatomía validada.
+
 ## Acceso experimental, 14 de diciembre
 
 - [x] Añadir collares con geometría de colisión, holgura de vástago y guardas de contacto.
